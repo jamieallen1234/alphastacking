@@ -46,6 +46,7 @@ export const US_UPRO_PREMIA_STACK_PRESET_ID = 'us-upro-premia-stack-v2'
 export const US_INTL_PRESET_ID = 'us-intl-v2'
 export const US_ADVANCED_PRESET_ID = 'us-advanced-v1'
 export const US_CORE_BH_PRESET_ID = 'us-core-bh-v4'
+export const US_FACTOR_GROWTH_VALUE_PRESET_ID = 'us-factor-growth-value-v1'
 export const US_GDE_CLSE_BLEND_PRESET_ID = 'us-gde-clse-blend-v3'
 export const CA_INTL_PRESET_ID = 'ca-intl-v10'
 export const CA_CORE_BH_PRESET_ID = 'ca-core-bh-v6'
@@ -54,6 +55,7 @@ export const CA_SSO_DGLM_RGBM_ARB_PRESET_ID = 'ca-sso-dglm-rgbm-arb-v3'
 export const US_ALPHA_STACK_PRESET_ID = 'us-alpha-stack-v2'
 export const CA_ALPHA_STACK_PRESET_ID = 'ca-alpha-stack-v7'
 export const CA_FACTOR_FCMO_PRESET_ID = 'ca-factor-fcmo-v4'
+export const CA_FACTOR_GROWTH_VALUE_PRESET_ID = 'ca-factor-growth-value-v1'
 export const US_RISK_PARITY_PRESET_ID = 'us-risk-parity-v4'
 export const US_LONG_SHORT_EQUITY_PRESET_ID = 'us-long-short-equity-v1'
 export const US_LETF_STACK_2X_PRESET_ID = 'us-letf-stack-2x-v1'
@@ -99,6 +101,15 @@ export const usCoreBuyHoldHoldings: PresetHolding[] = [
   { ticker: 'SPMO', weightPct: 30, beta: 1.1, blurb: 'S&P 500 momentum factor.' },
 ]
 
+/** Equity beta inputs use matched daily returns versus SPY from May 2025 to December 2026. */
+export const usFactorGrowthValueHoldings: PresetHolding[] = [
+  { ticker: 'QLD', weightPct: 20, beta: 2.78, blurb: 'Growth. Targets twice the daily return of the Nasdaq-100 before fees and expenses.' },
+  { ticker: 'ORR', weightPct: 20, beta: 0.47, blurb: 'Value side. Global long/short equity adds a lower-beta stock-selection sleeve.' },
+  { ticker: 'VFLO', weightPct: 20, beta: 0.65, blurb: 'Value. U.S. large-cap stocks selected for free cash flow yield.' },
+  { ticker: 'RNIN', weightPct: 20, beta: 0.63, blurb: 'Value. Active U.S. small- and mid-cap stocks selected for cash flow, profitability and valuation.' },
+  { ticker: 'COPY', weightPct: 20, beta: 0.62, blurb: 'Value. U.S. and foreign stocks selected for valuation and backed by insider buying or company buybacks.' },
+]
+
 export const usGdeClseBlendHoldings: PresetHolding[] = [
   { ticker: 'GDE', weightPct: 25, beta: 1.02, blurb: 'Capital-efficient U.S. equity plus gold futures overlay.' },
   { ticker: 'CLSE', weightPct: 25, beta: 0.6, blurb: 'U.S. long/short equity diversifier.' },
@@ -132,6 +143,14 @@ export const caFactorFcmoHoldings: PresetHolding[] = [
   { ticker: 'QQQL.TO', weightPct: 25, beta: 1.25, blurb: '1.25× Nasdaq-100 (charts: 1.25× QQQ TR in CAD + Canadian borrow on extra 0.25× notional).' },
   { ticker: 'ZLB.TO', weightPct: 25, beta: 0.63, blurb: 'BMO Low Volatility Canadian Equity, a defensive low-beta anchor.' },
   { ticker: 'VFLO', weightPct: 20, beta: 0.75, blurb: 'Large-cap free-cash-flow quality tilt — value factor via high-FCF yield selection.' },
+]
+
+export const caFactorGrowthValueHoldings: PresetHolding[] = [
+  { ticker: 'QQQL.TO', weightPct: 30, beta: 1.25, blurb: 'Growth. Enhanced Nasdaq-100 exposure at about 1.25×.' },
+  { ticker: 'FINN.NE', weightPct: 20, beta: 1.53, blurb: 'Growth. Active global equity focused on innovative companies.' },
+  { ticker: 'ORR', weightPct: 20, beta: 0.55, blurb: 'Value side. Global long/short equity adds a lower-beta stock-selection sleeve.' },
+  { ticker: 'VFLO', weightPct: 15, beta: 0.75, blurb: 'Value. U.S. large-cap stocks selected for free cash flow yield.' },
+  { ticker: 'RNIN', weightPct: 15, beta: 0.59, blurb: 'Value. Active U.S. small- and mid-cap stocks selected for cash flow, profitability and valuation.' },
 ]
 
 /** 50 / 25 / 15 / 10 buy-and-hold: levered US large-cap + NDX + Canadian long/short sleeves. */
@@ -266,14 +285,15 @@ export const usBondAltHoldings: PresetHolding[] = [
   { ticker: 'ILS', weightPct: 10, beta: 0.05, blurb: 'Catastrophe-bond and insurance-linked-securities sleeve, introducing insured-event risk separate from macro assets.' },
 ]
 
-/** 15 / 15 / 30 / 15 / 10 / 15 buy-and-hold: low-beta return sources and Canadian convertible bonds, benchmarked against XBB.TO. FOXY and VAMO were excluded for carrying outsized historical drawdowns at meaningful weight. CVD.TO replaces half of the prior ARB.TO allocation while preserving a sub-0.15 model beta and a shallow historical drawdown. */
+/** Buy-and-hold mix of low-beta alternatives, Canadian convertible bonds, and catastrophe bonds, benchmarked against XBB.TO. */
 export const caBondAltHoldings: PresetHolding[] = [
   { ticker: 'DBMF', weightPct: 15, beta: 0.05, blurb: 'iMGP diversified trend-following managed futures, flat-to-positive in sustained equity drawdowns.' },
   { ticker: 'FLSP', weightPct: 15, beta: 0, blurb: 'Systematic long/short equity and style premia, value, carry, and momentum harvested market-neutral.' },
-  { ticker: 'PFMN.TO', weightPct: 30, beta: 0.12, blurb: 'Market-neutral long/short equity, a beta-neutral premia complement to the trend and carry sleeves.' },
+  { ticker: 'PFMN.TO', weightPct: 20, beta: 0.12, blurb: 'Market-neutral long/short equity, a beta-neutral premia complement to the trend and carry sleeves.' },
   { ticker: 'ARB.TO', weightPct: 15, beta: 0.05, blurb: 'Event-driven merger and SPAC arbitrage, retained as a low-beta diversifier.' },
   { ticker: 'PFLS.TO', weightPct: 10, beta: 0.48, blurb: 'Global long/short equity with moderate net exposure, a Canadian-listed diversifier alongside the market-neutral and arbitrage sleeves.' },
   { ticker: 'CVD.TO', weightPct: 15, beta: 0.12, blurb: 'Canadian convertible bonds, an income sleeve with lower duration than broad bond funds.' },
+  { ticker: 'ILS', weightPct: 10, beta: 0.05, blurb: 'Catastrophe bonds and other insurance-linked securities that earn premiums and can lose principal when insured events trigger payouts.' },
 ]
 
 /** 20 / 15 / 15 / 15 / 10 / 10 / 10 / 5 buy-and-hold, benchmarked against AOR. No leveraged equity; MATE anchors the growth sleeve, VFLO adds value-factor equity, CLSE/ORR add long/short, and low-beta alternatives include a catastrophe-bond sleeve. Weighted beta ~0.50. */
@@ -374,6 +394,14 @@ export const PRESET_DEFINITIONS: PresetDefinition[] = [
     extraCacheKeyTags: ['buy-hold'],
   },
   {
+    id: US_FACTOR_GROWTH_VALUE_PRESET_ID,
+    region: 'us',
+    cadDenominated: false,
+    rebalanceSchedule: 'none',
+    holdings: usFactorGrowthValueHoldings,
+    extraCacheKeyTags: ['buy-hold'],
+  },
+  {
     id: US_GDE_CLSE_BLEND_PRESET_ID,
     region: 'us',
     cadDenominated: false,
@@ -416,6 +444,14 @@ export const PRESET_DEFINITIONS: PresetDefinition[] = [
     rebalanceSchedule: 'none',
     holdings: caFactorFcmoHoldings,
     extraCacheKeyTags: ['buy-hold', 'finn-fcmo-ne-qqql-zlb-vflo-v2'],
+  },
+  {
+    id: CA_FACTOR_GROWTH_VALUE_PRESET_ID,
+    region: 'ca',
+    cadDenominated: true,
+    rebalanceSchedule: 'none',
+    holdings: caFactorGrowthValueHoldings,
+    extraCacheKeyTags: ['buy-hold'],
   },
   {
     id: CA_USSL_QQQL_HDGE_PRESET_ID,
@@ -524,7 +560,7 @@ export const PRESET_DEFINITIONS: PresetDefinition[] = [
     rebalanceSchedule: 'none',
     holdings: caBondAltHoldings,
     benchmarkSymbol: 'XBB.TO',
-    extraCacheKeyTags: ['buy-hold', 'dbmf-flsp-pfmn-arb-pfls-cvd-v4'],
+    extraCacheKeyTags: ['buy-hold', 'dbmf-flsp-pfmn-arb-pfls-cvd-ils-v5'],
   },
   {
     id: US_SIXTY_FORTY_PRESET_ID,

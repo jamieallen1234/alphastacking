@@ -1,4 +1,5 @@
 import { portfolios } from '@/lib/portfolios'
+import { caFactorGrowthValueHoldings, usFactorGrowthValueHoldings, weightedBeta } from '@/lib/presets'
 
 export type PortfolioPageKind = 'live' | 'placeholder' | 'stub'
 
@@ -94,6 +95,17 @@ export const usPortfolioRoutes: PortfolioRouteDef[] = [
     featured: true,
     addedAt: '2026-04-15',
     weightedBeta: 0.915,
+  },
+  {
+    slug: 'us-factor-growth-value',
+    region: 'us',
+    kind: 'live',
+    hubSection: 'factor',
+    rebalance: 'none',
+    title: 'Factor - Growth & Value',
+    description: 'A buy-and-hold model pairing daily leveraged Nasdaq-100 exposure with global long/short equity and three value funds across market caps and geographies.',
+    addedAt: '2026-12-23',
+    weightedBeta: weightedBeta(usFactorGrowthValueHoldings),
   },
   {
     slug: 'us-gde-clse-blend',
@@ -273,6 +285,17 @@ export const caPortfolioRoutes: PortfolioRouteDef[] = [
     weightedBeta: 0.92,
   },
   {
+    slug: 'ca-factor-growth-value',
+    region: 'ca',
+    kind: 'live',
+    hubSection: 'factor',
+    rebalance: 'none',
+    title: 'Factor - Growth & Value',
+    description: 'A buy-and-hold portfolio split evenly between growth and value. Nasdaq-100 and active global growth sit alongside U.S. value across market caps and a global long/short sleeve.',
+    addedAt: '2026-12-23',
+    weightedBeta: weightedBeta(caFactorGrowthValueHoldings),
+  },
+  {
     slug: 'ca-ussl-qqql-hdge',
     region: 'ca',
     kind: 'live',
@@ -338,9 +361,9 @@ export const caPortfolioRoutes: PortfolioRouteDef[] = [
     hubSection: 'retirement',
     rebalance: 'none',
     title: 'Bond Alternative',
-    description: 'Five low-beta, non-equity-directional strategies built to outrun the aggregate bond index without equity-level risk.',
+    description: 'A low-equity-beta alternative to Canadian aggregate bonds that pairs trend, premia, long/short equity and merger arbitrage with convertible and catastrophe bonds.',
     addedAt: '2026-08-14',
-    weightedBeta: 0.117,
+    weightedBeta: 0.110,
     hubOrder: 1,
   },
   {

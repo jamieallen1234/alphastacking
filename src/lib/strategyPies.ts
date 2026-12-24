@@ -322,6 +322,24 @@ const CUSTOM_PIE_CONFIG: Record<string, PieConfig> = {
  * category pie from its holdings, so new portfolios get a pie automatically.
  */
 export function pieConfigForPreset(slug: string, holdings: HoldingInput[]): PieConfig {
+  if (slug === 'ca-factor-growth-value' || slug === 'us-factor-growth-value') {
+    const isUs = slug === 'us-factor-growth-value'
+    const groups = [
+      { label: 'Growth', tickers: isUs ? ['QLD'] : ['QQQL.TO', 'FINN.NE'], color: SLICE_PALETTE[0] },
+      { label: 'Value', tickers: isUs ? ['ORR', 'VFLO', 'RNIN', 'COPY'] : ['ORR', 'VFLO', 'RNIN'], color: SLICE_PALETTE[1] },
+    ]
+    return {
+      centerLabel: 'Factor',
+      centerSubLabel: 'Growth & Value',
+      slices: groups.map(({ label, tickers, color }) => ({
+        label,
+        color,
+        weightPct: holdings.filter((holding) => tickers.includes(holding.ticker))
+          .reduce((sum, holding) => sum + holding.weightPct, 0),
+        description: tickers.join(', '),
+      })),
+    }
+  }
   const custom = CUSTOM_PIE_CONFIG[slug]
   if (custom) return custom
   return { slices: buildPairedSlices(holdings), centerLabel: 'Growth', centerSubLabel: 'shared core' }

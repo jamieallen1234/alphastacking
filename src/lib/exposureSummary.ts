@@ -36,6 +36,8 @@ const EXPOSURE_BY_TICKER: Record<string, ExposureModel> = {
   QQQ: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
   SPMO: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
   VFLO: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
+  RNIN: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
+  COPY: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
   AVUV: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
   AVDV: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
   COWZ: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },

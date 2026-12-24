@@ -970,6 +970,46 @@ export const US_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
     officialLabel: 'Avantis (AVUV)',
   },
 
+  rnin: {
+    yahooSymbol: 'RNIN',
+    hubCategoryId: 'factor-value',
+    badge: 'Factor - Value',
+    h1Title: 'RNIN - Bushido Capital US SMID Cap Equity ETF',
+    displayTicker: 'RNIN',
+    issuer: 'Bushido Capital / Sepio Capital',
+    inception: 'May 14, 2025',
+    addedToSite: '2026-12-23',
+    structure: 'Active US SMID value equity',
+    mer: '0.69%',
+    aum: '~$213M',
+    pageTitle: 'RNIN ETF - Alpha Stacking',
+    description:
+      'Bushido Capital US SMID Cap Equity ETF (RNIN): active U.S. small- and mid-cap value equity selected for free cash flow, return on capital, and valuation.',
+    contentFormat: 'html',
+    lede:
+      'RNIN is an active <strong>U.S. SMID value</strong> ETF that pairs quantitative screens with bottom-up research to own profitable companies trading below the manager\'s estimate of intrinsic value.',
+    strategyParas: [
+      'RNIN normally invests at least 80% of net assets in U.S. small- and mid-cap equities, generally companies between $1 billion and $50 billion in market value. Sepio Capital screens out financials and unprofitable firms, then ranks the remaining universe on free-cash-flow generation, returns on invested capital, valuation, and management\'s capital-allocation record. It narrows that work to roughly 80 to 125 holdings using financial-statement, transcript, and discounted-cash-flow analysis.',
+      'This is a <strong>high-active-share value book</strong>, not a broad small-cap index. The fund can use ETFs when the manager wants diversified exposure, and its 181% turnover in the fiscal year ended July 2026 shows that the portfolio may move much faster than a buy-and-hold value screen. Cheap stocks can stay cheap when their cash flows erode or the market continues to favor expensive growth.',
+    ],
+    pedigreeParas: ped(
+      '<strong>Sepio Capital, LP</strong> is RNIN\'s sub-adviser; John Beatson, Sepio\'s partner and chief investment officer, has managed the fund since inception and its related Bushido Capital Fund private partnership since 2008. Empowered Funds LLC, doing business as ETF Architect, is the investment adviser and operating platform, while PINE Distributors handles distribution.',
+      'RNIN launched in May 2025 and has about $213 million in net assets, so the listed ETF has a short public record despite the manager\'s longer private-fund experience. The concentrated operational chain is clear, but it is still a young active fund with less market-cycle evidence than established small-value index products.'
+    ),
+    outperfParas: [
+      'Favorable tape: <strong>profitable SMID value re-rates</strong>, with broad earnings dispersion, stable funding conditions, and investors rewarding free cash flow and disciplined capital allocation rather than paying up for distant growth.',
+      'Hostile tape: <strong>growth-led multiple expansion</strong>, or a small-cap liquidity and credit shock that makes low valuations reflect permanent impairment. The fund can also lag when a concentrated sector overweight or faster turnover misses the market\'s leadership.'
+    ],
+    officialUrl: 'https://bushidoetf.com/rnin/',
+    officialLabel: 'Bushido Capital (RNIN)',
+    sources: [
+      {
+        label: 'SEC summary prospectus (RNIN)',
+        url: 'https://www.sec.gov/Archives/edgar/data/1592900/000159290026005275/bushidocapitalussmidcapequ.htm',
+      },
+    ],
+  },
+
   afos: {
     yahooSymbol: 'AFOS',
     hubCategoryId: 'factor',

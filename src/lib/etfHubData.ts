@@ -283,6 +283,12 @@ export const ETF_HUB_US: Record<EtfHubCategoryId, EtfHubListItem[]> = {
       usPath('avuv')
     ),
     us(
+      'rnin',
+      'RNIN - Bushido Capital US SMID Cap Equity ETF',
+      'Active U.S. SMID value: free-cash-flow, return-on-capital, and valuation screens paired with bottom-up research.',
+      usPath('rnin')
+    ),
+    us(
       'cowz',
       'COWZ — Pacer U.S. Cash Cows 100 ETF',
       'Rules-based U.S. large-cap free-cash-flow yield factor sleeve.',

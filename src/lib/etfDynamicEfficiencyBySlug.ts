@@ -379,6 +379,13 @@ export const US_ETF_DYNAMIC_EFFICIENCY: Record<string, EtfDynamicEfficiencyDef> 
       ),
     },
   },
+  rnin: {
+    capital: {
+      tooltip: capitalEfficiencyTooltip(
+        'RNIN is an active U.S. small- and mid-cap value sleeve, selected for free cash flow, returns on capital, management capital allocation, and valuation. The grade compares its live equity return with SPY after costs.'
+      ),
+    },
+  },
   afos: {
     capital: {
       tooltip: insufficientHistoryTooltip(

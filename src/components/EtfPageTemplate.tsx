@@ -49,6 +49,8 @@ export type EtfPageTemplateProps = {
   tagChips?: string[]
   /** When true, `lede` is a trusted HTML string (inline tags only). */
   ledeHtml?: boolean
+  /** Optional content directly above the chart. */
+  beforeChart?: ReactNode
   /** Optional note directly under the chart (e.g. model-portfolio proxy). */
   belowChart?: ReactNode
   children: ReactNode
@@ -66,6 +68,7 @@ export default function EtfPageTemplate({
   metaExtras,
   tagChips,
   ledeHtml,
+  beforeChart,
   belowChart,
   children,
 }: EtfPageTemplateProps) {
@@ -159,6 +162,7 @@ export default function EtfPageTemplate({
           </ul>
         )}
         {metaExtras}
+        {beforeChart}
 
         <h2 className={styles.chartHeading}>{chart.displayLabel} {chart.headingLabel ?? 'price history'}</h2>
         <EtfChartPanel symbol={chart.yahooSymbol} initialPayload={chart.payload} />

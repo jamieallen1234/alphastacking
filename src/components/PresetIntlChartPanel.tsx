@@ -104,6 +104,10 @@ export default function PresetIntlChartPanel({
       .then((data: PortfolioChartPayload) => setMaxPayload(data))
       .catch(() => undefined)
 
+    // In development, only fetch the other ranges when selected. Hot reloads can
+    // otherwise start several full backtests for every open portfolio tab.
+    if (process.env.NODE_ENV === 'development') return
+
     const toWarm = rangeOptions
       .filter(({ disabled, range }) => !disabled && range !== initialRange && range !== 'max')
       .map(({ range }) => range)

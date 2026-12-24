@@ -200,15 +200,14 @@ export const us54321Holdings: PresetHolding[] = [
   { ticker: 'ZROZ', weightPct: 5, beta: -0.35, blurb: 'Long-duration zero-coupon Treasuries are the deflation hedge.' },
 ]
 
-/** 25 / 25 / 20 / 15 / 5 / 5 / 5 buy-and-hold: net-long L/S equity core with capital-efficient international equity overlay and cross-asset diversifiers. Weighted beta ~0.82. */
+/** Buy-and-hold model with leveraged S&P 500 exposure and four long/short strategies. */
 export const usLongShortEquityHoldings: PresetHolding[] = [
-  { ticker: 'CLSE', weightPct: 25, beta: 0.6, blurb: 'Convergence US net-long L/S equity (~110% long / 60% short gross) — systematic US long/short core.' },
-  { ticker: 'NTSD', weightPct: 25, beta: 1.6, blurb: '90/60 U.S. large-cap + developed international equity overlay — adds regional equity breadth to the long book.' },
-  { ticker: 'WTLS', weightPct: 20, beta: 0.85, blurb: 'WisdomTree 90% U.S. large-cap + 90% ML-driven L/S overlay — capital-efficient L/S in one wrapper.' },
-  { ticker: 'ORR', weightPct: 15, beta: 0.55, blurb: 'Militia global L/S equity — fundamental stock selection across regions as the international L/S complement.' },
-  { ticker: 'DBMF', weightPct: 5, beta: 0.05, blurb: 'iMGP managed futures — long/short across rates, currencies, and commodities as a cross-asset diversifier.' },
-  { ticker: 'HARD', weightPct: 5, beta: 0.2, blurb: 'Simplify systematic L/S commodity futures — commodity long/short sleeve.' },
-  { ticker: 'FOXY', weightPct: 5, beta: 0.05, blurb: 'Rareview currency carry and mean-reversion — uncorrelated FX alpha source.' },
+  // GATR uses its predecessor's five-year beta versus the S&P 500, as of September 30, 2026.
+  { ticker: 'GATR', weightPct: 10, beta: 0.72, blurb: 'Long/short equity focused on small- and mid-cap stocks, with a net-long bias and a tilt toward financials.' },
+  { ticker: 'CLSE', weightPct: 20, beta: 0.6, blurb: 'Systematic U.S. long/short equity with a net-long bias.' },
+  { ticker: 'ORR', weightPct: 30, beta: 0.55, blurb: 'Global long/short equity based on fundamental stock selection.' },
+  { ticker: 'DBMF', weightPct: 10, beta: 0.05, blurb: 'Long and short positions across equities, currencies, commodities, and bonds.' },
+  { ticker: 'SSO', weightPct: 30, beta: 2, blurb: '2× daily S&P 500 exposure raises equity beta.' },
 ]
 
 export const caSsoDglmRgbmArbHoldings: PresetHolding[] = [
@@ -222,16 +221,16 @@ export const caSsoDglmRgbmArbHoldings: PresetHolding[] = [
 
 /**
  * 4 Alpha Quadrants (US), annual rebalance: four 25% sleeves, each pairing a shared
- * growth-beta engine with a distinct alpha source. Weighted beta ~0.99.
+ * growth-beta engine with a distinct alpha source. Weighted beta ~1.00.
  */
 export const usFourAlphaQuadrantsHoldings: PresetHolding[] = [
   { ticker: 'CLSE', weightPct: 17.5, beta: 0.6, blurb: '[Alpha] US long/short equity, security selection and dispersion, low-net-correlation drawdown buffer.' },
   { ticker: 'SSO', weightPct: 7.5, beta: 2, blurb: '[Growth] 2x S&P 500, leveraged beta paired with the long/short alpha sleeve.' },
   { ticker: 'SPMO', weightPct: 15, beta: 1.1, blurb: '[Growth] S&P 500 momentum factor, equity growth engine for this quadrant.' },
   { ticker: 'VFLO', weightPct: 10, beta: 0.75, blurb: '[Alpha] Large-cap free-cash-flow value tilt, factor-premia alpha alongside momentum.' },
-  { ticker: 'UPRO', weightPct: 7, beta: 3, blurb: '[Growth] 3x S&P 500, high-conviction leveraged beta paired with the systematic premia sleeve.' },
+  { ticker: 'TQQQ', weightPct: 5, beta: 4.26, blurb: '[Growth] 3× daily Nasdaq-100 exposure paired with the systematic premia sleeve.' },
   { ticker: 'FLSP', weightPct: 9, beta: 0, blurb: '[Alpha] Systematic long/short equity and style premia sleeve.' },
-  { ticker: 'IALT', weightPct: 9, beta: 0.35, blurb: '[Alpha] Systematic multi-strategy alternatives sleeve, carry and premia complement to FLSP.' },
+  { ticker: 'IALT', weightPct: 11, beta: 0.35, blurb: '[Alpha] Systematic multi-strategy alternatives sleeve, carry and premia complement to FLSP.' },
   { ticker: 'MATE', weightPct: 25, beta: 1, blurb: '[Growth + Alpha] Return-stacked 100% S&P 500 + 100% managed futures, growth core and trend-following alpha in one fund.' },
 ]
 
@@ -460,7 +459,7 @@ export const PRESET_DEFINITIONS: PresetDefinition[] = [
     cadDenominated: false,
     rebalanceSchedule: 'none',
     holdings: usLongShortEquityHoldings,
-    extraCacheKeyTags: ['buy-hold', 'clse-ntsd-wtls-orr-dbmf-hard-foxy-v1'],
+    extraCacheKeyTags: ['buy-hold', 'gatr-clse-orr-dbmf-sso-v6'],
   },
   {
     id: CA_SSO_DGLM_RGBM_ARB_PRESET_ID,
@@ -481,7 +480,7 @@ export const PRESET_DEFINITIONS: PresetDefinition[] = [
     cadDenominated: false,
     rebalanceSchedule: 'annual',
     holdings: usFourAlphaQuadrantsHoldings,
-    extraCacheKeyTags: ['annual-rebal', 'clse-sso-spmo-vflo-upro-flsp-ialt-mate-v1', 'mate-kmlm-chain-v1'],
+    extraCacheKeyTags: ['annual-rebal', 'clse-sso-spmo-vflo-tqqq-flsp-ialt-mate-v2', 'mate-kmlm-chain-v1'],
   },
   {
     id: CA_FOUR_ALPHA_QUADRANTS_PRESET_ID,

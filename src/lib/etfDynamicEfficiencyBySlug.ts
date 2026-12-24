@@ -451,7 +451,7 @@ export const US_ETF_DYNAMIC_EFFICIENCY: Record<string, EtfDynamicEfficiencyDef> 
   gatr: {
     capital: {
       tooltip: capitalEfficiencyTooltip(
-        'GATR runs a net-long book of small- and mid-cap stocks with single-name shorts and a financials tilt. Capital efficiency compares live ETF returns with SPY.'
+        'GATR runs a long/short equity strategy focused on small- and mid-cap stocks, with a net-long bias and a tilt toward financials. Capital efficiency compares live ETF returns with SPY.'
       ),
     },
   },

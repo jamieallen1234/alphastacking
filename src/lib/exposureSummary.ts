@@ -74,6 +74,8 @@ const EXPOSURE_BY_TICKER: Record<string, ExposureModel> = {
   // ORR requested baseline by user in chat context.
   ORR: { longEquityPct: 150, shortEquityPct: 100, alphaPct: 0 },
   CLSE: { longEquityPct: 110, shortEquityPct: 50, alphaPct: 0 },
+  // Rounded common-stock exposure in the predecessor's October 31, 2026 shareholder report.
+  GATR: { longEquityPct: 81, shortEquityPct: 19, alphaPct: 0 },
   'HDGE.TO': { longEquityPct: 110, shortEquityPct: 50, alphaPct: 0 },
   'PFLS.TO': { longEquityPct: 160, shortEquityPct: 100, alphaPct: 0 },
   'PFMN.TO': { longEquityPct: 100, shortEquityPct: 100, alphaPct: 0 },

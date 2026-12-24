@@ -182,6 +182,28 @@
   color: var(--color-gold-hover);
 }
 
+.comparisonTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.comparisonTable th,
+.comparisonTable td {
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--color-border-faint);
+  text-align: left;
+  vertical-align: top;
+}
+
+.comparisonTable th {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
 .defChart {
   margin: 0.25rem 0 0;
   padding: 0;

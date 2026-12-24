@@ -34,6 +34,13 @@ export type ProxyDef = {
   legReturnScale?: number
 }
 
+export const ORR_PROXY_BLEND: BlendComponent[] = [
+  { symbol: GATR_PREDECESSOR_SYMBOL, weight: 0.25 },
+  { symbol: 'CLSE', weight: 0.25 },
+  { symbol: 'AVDV', weight: 0.5 },
+  { symbol: 'IWM', weight: -0.25 },
+]
+
 /**
  * Explicit proxy definitions for portfolio / builder chart (pre-inception stack merge).
  * Manual entries override auto resolution from `ETF_STACK_EXPOSURE_BY_SLUG`.
@@ -101,11 +108,8 @@ export const CHART_STACK_PRODUCT_PROXY_LEGS: Record<string, ProxyDef> = {
   'BAAA.TO': { legs: ['JAAA'] },
   /** Pre-listing: Victory Pioneer CAT Bond Fund Class Y, a dedicated catastrophe-bond mutual fund. */
   ILS: { legs: ['CBYYX'], grossExposurePct: 100 },
-  /** Pre-listing: 50% Convergence long/short + 50% international small-cap value, net of a 25% small-cap-beta short (IWM) to approximate ORR's long/short net exposure; extends joint history before ORR's inception. */
-  ORR: {
-    legs: [{ blend: [{ symbol: 'CLSE', weight: 0.5 }, { symbol: 'AVDV', weight: 0.5 }, { symbol: 'IWM', weight: -0.25 }] }],
-    grossExposurePct: 100,
-  },
+  /** Pre-listing: two long/short managers, international small-cap value, and a Russell 2000 hedge. */
+  ORR: { legs: [{ blend: ORR_PROXY_BLEND }], grossExposurePct: 100 },
 }
 
 /** CME-style bitcoin futures exposure → BITO; otherwise spot-style proxy → IBIT (see sleeve `name` in stack map). */

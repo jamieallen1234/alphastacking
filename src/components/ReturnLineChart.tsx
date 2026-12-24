@@ -18,6 +18,8 @@ interface ReturnLineChartProps {
   height?: number
   /** Tooltip / display currency for large notionals (default USD). */
   chartCurrency?: 'USD' | 'CAD'
+  sharePrice?: boolean
+  ariaLabel?: string
 }
 
 /** Default chart height in px (140 × 1.4). */
@@ -32,12 +34,12 @@ const PAD_TOP = 0.5
 /** Bottom inset; keeps a little floor for the area fill. */
 const PAD_BOTTOM = 2
 
-function formatTooltipValue(v: number, chartCurrency: 'USD' | 'CAD'): string {
-  if (Math.abs(v) >= 100) {
+function formatTooltipValue(v: number, chartCurrency: 'USD' | 'CAD', sharePrice: boolean): string {
+  if (sharePrice || Math.abs(v) >= 100) {
     return new Intl.NumberFormat('en-CA', {
       style: 'currency',
       currency: chartCurrency,
-      maximumFractionDigits: 0,
+      maximumFractionDigits: sharePrice ? 2 : 0,
     }).format(v)
   }
   return v.toFixed(4)
@@ -59,6 +61,8 @@ export default function ReturnLineChart({
   timestampsSec,
   height = RETURN_LINE_CHART_HEIGHT,
   chartCurrency = 'USD',
+  sharePrice = false,
+  ariaLabel = 'Portfolio and benchmark over time',
 }: ReturnLineChartProps) {
   const wrapRef = useRef<HTMLDivElement>(null)
   const [hover, setHover] = useState<{
@@ -179,7 +183,7 @@ export default function ReturnLineChart({
         preserveAspectRatio="none"
         style={{ width: '100%', height: '100%', display: 'block' }}
         role="img"
-        aria-label="Portfolio and benchmark over time"
+        aria-label={ariaLabel}
       >
         <polyline
           points={`${firstPoints} ${W - PAD_X},${plotBottom} ${PAD_X},${plotBottom}`}
@@ -237,7 +241,7 @@ export default function ReturnLineChart({
             <div key={s.label} className={styles.tooltipRow}>
               <span className={styles.tooltipLabel}>{s.label}</span>
               <span className={styles.tooltipVal}>
-                {formatTooltipValue(s.values[alignedIndex(s.values, hi)]!, chartCurrency)}
+                {formatTooltipValue(s.values[alignedIndex(s.values, hi)]!, chartCurrency, sharePrice)}
               </span>
             </div>
           ))}

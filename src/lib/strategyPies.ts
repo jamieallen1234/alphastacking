@@ -51,6 +51,7 @@ const GROWTH_FUNDS: Record<string, string> = {
   'USSL.TO': 'S&P 500',
   QQQ: 'Nasdaq-100',
   QLD: 'Nasdaq-100',
+  TQQQ: 'Nasdaq-100',
   'QQQL.TO': 'Nasdaq-100',
   'HEQL.TO': 'Global',
   NTSD: 'S&P 500/Intl',
@@ -60,6 +61,7 @@ const GROWTH_FUNDS: Record<string, string> = {
 /** Leverage multiple per growth fund (drives high-vs-moderate pairing). */
 const LEVERAGE: Record<string, number> = {
   UPRO: 3,
+  TQQQ: 3,
   SSO: 2,
   QLD: 2,
   NTSD: 1.5,
@@ -72,6 +74,7 @@ const LEVERAGE: Record<string, number> = {
 /** Pure-alpha funds: ticker → ETF hub alpha category. */
 const ALPHA_FUNDS: Record<string, string> = {
   CLSE: 'Long/short',
+  GATR: 'Long/short',
   ORR: 'Long/short',
   'HDGE.TO': 'Long/short',
   'PFAE.TO': 'Long/short',
@@ -337,5 +340,12 @@ export function pieConfigForPreset(slug: string, holdings: HoldingInput[]): PieC
   }
   const custom = CUSTOM_PIE_CONFIG[slug]
   if (custom) return custom
-  return { slices: buildPairedSlices(holdings), centerLabel: 'Growth', centerSubLabel: 'shared core' }
+  const slices = buildPairedSlices(holdings)
+  if (slug === 'long-short-equity') {
+    const dbmf = slices.find((slice) => slice.label === 'Managed futures')
+    if (dbmf) {
+      dbmf.alpha = 'Long and short positions across equities, currencies, commodities, and bonds (DBMF)'
+    }
+  }
+  return { slices, centerLabel: 'Growth', centerSubLabel: 'shared core' }
 }

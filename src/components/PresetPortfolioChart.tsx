@@ -18,6 +18,7 @@ import {
 import {
   findSlugByYahooSymbol,
   grossExposureForChartProxy,
+  ORR_PROXY_BLEND,
   resolveChartProxyLegs,
 } from '@/lib/portfolioChartProxyLegs'
 import {
@@ -199,6 +200,21 @@ function SyntheticModelingLine({
       )
     case 'stacked_product_proxy':
     case 'stacked_product_proxy_preinception': {
+      if (m.slotSymbol.toUpperCase() === 'ORR') {
+        if (!m.stackedProxySpliced) return null
+        return (
+          <p key={`orr-${m.firstRealNyDay}`} className={styles.disclaimerDetail}>
+            Before {when}, the chart uses a daily blend of{' '}
+            {ORR_PROXY_BLEND.map(({ symbol, weight }, index) => (
+              <span key={symbol}>
+                {index > 0 ? (weight < 0 ? ' − ' : ' + ') : null}
+                {Math.abs(weight) * 100}% <ProxyLink ticker={symbol} hubBase={hubBase}>{symbol}</ProxyLink>
+              </span>
+            ))}
+            . ORR’s own returns take over on {when}.
+          </p>
+        )
+      }
       if (m.slotSymbol.toUpperCase() === 'GATR' && m.stackedProxySpliced) {
         return (
           <p key={`gatr-${m.firstRealNyDay}`} className={styles.disclaimerDetail}>

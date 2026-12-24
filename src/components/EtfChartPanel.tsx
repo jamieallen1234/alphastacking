@@ -62,6 +62,13 @@ export default function EtfChartPanel({ symbol, initialPayload }: EtfChartPanelP
   }
 
   const trClass = payload.totalReturnPercent != null && payload.totalReturnPercent >= 0 ? styles.metricPos : ''
+  const sharePrice = payload.valueBasis === 'adjusted-share-price'
+  const seriesLabel = sharePrice ? `${payload.symbol} adjusted share price` : payload.symbol
+  const lastTimestamp = payload.timestamps.at(-1)
+  const chartEndDate = lastTimestamp == null ? null : new Date(lastTimestamp * 1000).toLocaleDateString(
+    'en-CA',
+    { timeZone: 'America/New_York' }
+  )
 
   return (
     <div className={styles.chartBlock}>
@@ -101,18 +108,23 @@ export default function EtfChartPanel({ symbol, initialPayload }: EtfChartPanelP
               ? `${payload.totalReturnPercent >= 0 ? '+' : ''}${payload.totalReturnPercent.toFixed(2)}%`
               : '—'}
           </div>
-          <div className={styles.metricSub}>Total return ({payload.range.toUpperCase()})</div>
+          <div className={styles.metricSub}>
+            Total return ({payload.range.toUpperCase()})
+            {sharePrice && chartEndDate ? ` · ${payload.chartStartDate} to ${chartEndDate}` : null}
+          </div>
         </div>
       </div>
 
       <div className={styles.legendChartWrap}>
         <div className={styles.legend}>
           <span className={styles.legendSwatch} aria-hidden="true" />
-          {payload.symbol}
+          {seriesLabel}
         </div>
         <ReturnLineChart
-          series={[{ values: payload.values, color: 'var(--color-gold)', label: payload.symbol }]}
+          series={[{ values: payload.values, color: 'var(--color-gold)', label: seriesLabel }]}
           timestampsSec={payload.timestamps}
+          sharePrice={sharePrice}
+          ariaLabel={`${seriesLabel} over time`}
           chartCurrency={
             symbol.toUpperCase().endsWith('.TO') || symbol.toUpperCase().endsWith('.NE')
               ? 'CAD'
@@ -122,8 +134,10 @@ export default function EtfChartPanel({ symbol, initialPayload }: EtfChartPanelP
       </div>
 
       <p className={styles.disclaimer}>
-        Total return (Yahoo adjusted close—dividends and splits per Yahoo), normalized to $10,000 at first
-        available trade date. Educational only.
+        {sharePrice
+          ? 'Daily closing price per share, adjusted for splits and distributions by Yahoo Finance. Total return is cumulative for the dates shown.'
+          : 'Growth of $10,000 from the first session shown, using Yahoo Finance closes adjusted for splits and distributions.'}
+        {' '}Educational only.
       </p>
     </div>
   )

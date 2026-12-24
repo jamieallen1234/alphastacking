@@ -239,6 +239,16 @@ export default function EtfDynamicPageLayout({
   const hubLabel = hubBase === '/ca/etfs' ? 'CA ETFs' : 'US ETFs'
   const strategyGuide = slug ? getStrategyGuideForEtf(slug, def.hubCategoryId) : undefined
   const hasReturnStackingGuide = slug === 'rgbm'
+  const portfolioFirst = slug === 'tqqq'
+  const usPortfolioSection = portfolioMemberships != null ? (
+    <PortfolioMembershipSection
+      heading={portfolioFirst
+        ? `Portfolios that hold ${def.displayTicker}`
+        : `Top ${isCaHub ? 'US ' : ''}portfolios that hold ${def.displayTicker}`}
+      memberships={portfolioMemberships}
+      portfolioBase={`${isCaHub ? '/ca' : ''}/portfolios`}
+    />
+  ) : null
   const sourceLinks = [
     { label: def.officialLabel, url: def.officialUrl },
     ...(def.sources ?? []),
@@ -283,6 +293,7 @@ export default function EtfDynamicPageLayout({
         yahooSymbol: def.yahooSymbol,
         payload: chart,
       }}
+      beforeChart={portfolioFirst ? usPortfolioSection : undefined}
       belowChart={
         def.belowChart ? (
           <p
@@ -410,13 +421,7 @@ export default function EtfDynamicPageLayout({
         </div>
       ) : null}
 
-      {portfolioMemberships != null ? (
-        <PortfolioMembershipSection
-          heading={`Top ${isCaHub ? 'US ' : ''}portfolios that hold ${def.displayTicker}`}
-          memberships={portfolioMemberships}
-          portfolioBase={`${isCaHub ? '/ca' : ''}/portfolios`}
-        />
-      ) : null}
+      {portfolioFirst ? null : usPortfolioSection}
       {canadianPortfolioMemberships != null ? (
         <PortfolioMembershipSection
           heading={`Top Canadian portfolios that hold ${def.displayTicker}`}

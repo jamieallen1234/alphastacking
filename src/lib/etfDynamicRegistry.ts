@@ -782,8 +782,8 @@ export const US_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
     structure: '3x daily Nasdaq-100 leverage',
     mer: '0.86%',
     aum: '~$23B',
-    pageTitle: 'TQQQ ETF — Alpha Stacking',
-    description: 'ProShares UltraPro QQQ (TQQQ): 3x daily Nasdaq-100 leverage.',
+    pageTitle: 'TQQQ ETF | Portfolio Allocations and Price History',
+    description: 'See how Alpha Quadrants uses a 5% TQQQ position, what it pairs with, and how the annually rebalanced portfolio has performed.',
     contentFormat: 'html',
     lede:
       'TQQQ targets three times the daily return of the Nasdaq-100 Index, before fees and expenses, via derivative exposure and daily rebalancing.',

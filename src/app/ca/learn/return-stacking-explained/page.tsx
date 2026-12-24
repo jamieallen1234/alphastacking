@@ -5,9 +5,9 @@ import { RETURN_STACKING_EXPLAINED_SLUG } from '@/lib/learnArticles'
 import { pairedAlternates } from '@/lib/seoAlternates'
 
 export const metadata: Metadata = {
-  title: 'What Is Return Stacking? The Tool Behind Alpha Stacking Canada',
+  title: 'What Is Return Stacking? ETF Examples, Costs, and Risks | Canada',
   description:
-    'Return stacking layers two investment exposures on one dollar using futures, swaps, or other derivatives. It is the capital-efficiency tool that alpha stacking uses to add independent return sources.',
+    'See what $100 buys in U.S.-listed RSST, RSSB, and NTSX. Compare what each ETF stacks and when it can lose money.',
   alternates: pairedAlternates('/learn/return-stacking-explained', '/ca/learn/return-stacking-explained', 'ca'),
 }
 

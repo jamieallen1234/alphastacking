@@ -4,7 +4,9 @@ import {
   uproPremaStackHoldings,
   us54321Holdings,
   usFactorGrowthValueHoldings,
+  usFourAlphaQuadrantsHoldings,
   usGdeClseBlendHoldings,
+  usLongShortEquityHoldings,
   weightedBeta,
 } from '@/lib/presets'
 
@@ -175,9 +177,9 @@ export const usPortfolioRoutes: PortfolioRouteDef[] = [
     hubSection: 'long-short',
     rebalance: 'none',
     title: 'Long/Short Equity',
-    description: 'Net-long long/short equity across US and global markets, paired with capital-efficient international equity overlay and cross-asset diversifiers in managed futures, commodities, and currencies.',
+    description: 'ORR, CLSE, and GATR select stocks for long and short positions. SSO adds leveraged S&P 500 exposure. DBMF goes long and short across equities, currencies, commodities, and bonds.',
     addedAt: '2026-05-24',
-    weightedBeta: 0.818,
+    weightedBeta: weightedBeta(usLongShortEquityHoldings),
   },
   {
     slug: 'four-alpha-quadrants',
@@ -187,9 +189,9 @@ export const usPortfolioRoutes: PortfolioRouteDef[] = [
     rebalance: 'annual',
     title: 'Alpha Quadrants',
     badge: 'Advanced',
-    description: 'Advanced four-sleeve model, each pairing a shared growth-beta engine with a distinct alpha source: long/short equity, factor premia, systematic premia, and managed futures.',
+    description: 'Four sleeves pair equity growth with long/short stock selection, factor premia, systematic premia, and managed futures. A 5% TQQQ allocation adds Nasdaq-100 exposure to the systematic premia sleeve.',
     addedAt: '2026-06-14',
-    weightedBeta: 0.99,
+    weightedBeta: weightedBeta(usFourAlphaQuadrantsHoldings),
   },
   {
     slug: 'us-bond-alternative',

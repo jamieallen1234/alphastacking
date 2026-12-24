@@ -353,7 +353,7 @@ export const ETF_HUB_US: Record<EtfHubCategoryId, EtfHubListItem[]> = {
     us(
       'gatr',
       'GATR - Gator Capital Long/Short ETF',
-      'Long-biased small- and mid-cap equity with single-name shorts and a financials tilt.',
+      'Long/short equity focused on small- and mid-cap stocks, with a net-long bias and a tilt toward financials.',
       usPath('gatr')
     ),
     us(

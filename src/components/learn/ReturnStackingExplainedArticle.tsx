@@ -22,22 +22,42 @@ export default function ReturnStackingExplainedArticle({ edition }: { edition: '
         </div>
         <h1 className={styles.title}>What is return stacking?</h1>
         <p className={styles.deck}>
-          Return stacking puts two investment exposures on the same dollar. Alpha stacking uses that
-          capital-efficiency tool to build beyond one overlay, with several return sources that must
-          justify their place in the portfolio.
+          Return stacking uses leverage to layer a second investment exposure onto the money already
+          invested in the first. In some ETFs, $100 can give you $100 of stock exposure plus another
+          $100 of exposure to bonds or managed futures.
         </p>
       </header>
 
-      <section className={styles.section} aria-labelledby="s1">
-        <h2 id="s1" className={styles.sectionTitle}>
-          Return stacking in one sentence
+      <section className={styles.section} aria-labelledby="etf-examples">
+        <h2 id="etf-examples" className={styles.sectionTitle}>
+          What $100 buys in a return stacked ETF
         </h2>
-        <p className={styles.body}>
-          Return stacking uses leverage to layer a second investment return on top of a core
-          allocation, so one dollar of capital supports more than one dollar of market exposure.
-          Instead of selling stocks to make room for a diversifier, an investor can keep the stock
-          exposure and add the diversifier through a capital-efficient fund.
-        </p>
+        <table className={styles.comparisonTable} aria-labelledby="etf-examples">
+          <thead>
+            <tr>
+              <th scope="col">ETF</th>
+              <th scope="col">Target exposure</th>
+              <th scope="col">What can go wrong</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><Link href={rsstHref} className={styles.inlineLink}>RSST</Link></th>
+              <td>$100 U.S. stocks + $100 managed futures</td>
+              <td>Repeated reversals can cause losses in the trend-following strategy.</td>
+            </tr>
+            <tr>
+              <th scope="row"><Link href={rssbHref} className={styles.inlineLink}>RSSB</Link></th>
+              <td>$100 global stocks + $100 U.S. Treasuries</td>
+              <td>Stocks and bonds can fall together.</td>
+            </tr>
+            <tr>
+              <th scope="row"><Link href={ntsxHref} className={styles.inlineLink}>NTSX</Link></th>
+              <td>$90 U.S. stocks + $60 U.S. Treasury futures</td>
+              <td>Rising yields can hurt the Treasury sleeve during a stock selloff.</td>
+            </tr>
+          </tbody>
+        </table>
       </section>
 
       <section className={styles.section} aria-labelledby="s2">
@@ -45,39 +65,14 @@ export default function ReturnStackingExplainedArticle({ edition }: { edition: '
           How return stacked ETFs work
         </h2>
         <p className={styles.body}>
-          A return stacked ETF commonly uses futures, swaps, and cash collateral to create its
-          exposures. The fund may target $1 of stock exposure and $1 of managed-futures exposure for
-          every $1 invested. You own one fund, but its economic exposure is closer to two sleeves
-          than one.
+          A return stacked ETF commonly uses futures or swaps to add exposure. Futures contracts
+          require only part of the amount they control, called the notional value, to be posted as
+          collateral. That lets one fund carry both stock exposure and an overlay.
         </p>
         <p className={styles.body}>
-          The futures contracts need only a fraction of their notional value as collateral. That is
-          what makes the structure capital efficient. It also means the fund has financing, roll,
-          trading, and management costs that a plain unlevered index fund does not have.
-        </p>
-      </section>
-
-      <section className={styles.section} aria-labelledby="s3">
-        <h2 id="s3" className={styles.sectionTitle}>
-          Common return stacking structures
-        </h2>
-        <p className={styles.body}>
-          <strong>100/100 funds</strong> target a full core sleeve plus a full second sleeve. For
-          example, <Link href={rsstHref} className={styles.inlineLink}>RSST</Link> combines U.S.
-          stocks with managed futures, while <Link href={rssbHref} className={styles.inlineLink}>RSSB</Link>{' '}
-          combines global stocks with bonds. The extra sleeve is meaningful, but so are its costs and
-          risks.
-        </p>
-        <p className={styles.body}>
-          <strong>Lower-ratio funds</strong> use less leverage. <Link href={ntsxHref} className={styles.inlineLink}>NTSX</Link>{' '}
-          targets roughly 90% U.S. equities with a 60% Treasury futures sleeve. A lower ratio reduces
-          the size of the overlay, which can reduce both its benefit and its drag.
-        </p>
-        <p className={styles.body}>
-          <strong>Do-it-yourself stacks</strong> combine separate funds, such as a leveraged equity
-          ETF and a managed-futures ETF. This gives the investor control over weights, but it also
-          requires tracking total equity exposure, rebalancing, taxes, and the distinct risks of each
-          fund. It is not automatically equivalent to a single return stacked ETF.
+          You can also combine separate funds, such as a leveraged equity ETF and a managed futures
+          ETF. With separate funds, you choose the weights, track your total stock exposure, and
+          handle rebalancing and any resulting taxes.
         </p>
       </section>
 

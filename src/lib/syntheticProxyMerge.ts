@@ -3,6 +3,7 @@ import { dayKeyToUtcNoonUnix, nyTradingDayKey, seriesToNyDayPriceMap } from '@/l
 import { STACKED_PRODUCT_PROXY_ANNUAL_BORROW_PER_OVERLAY_SLICE } from '@/lib/syntheticChartConstants'
 import type { PriceSeries } from '@/lib/yahooFinance'
 import { fetchFirstTradeDateSec } from '@/lib/yahooFinance'
+import { GATR_PREDECESSOR_START_SEC, GATR_PREDECESSOR_SYMBOL } from '@/lib/gatrPredecessorHistory'
 
 export interface SyntheticProxyModeling {
   firstRealNyDay: string
@@ -200,7 +201,9 @@ export async function qqqlSyntheticOverlapFirstTradeSec(): Promise<number> {
 
 /** Joint start for multi-leg stacked-product chart proxies (IBIT+GLD, etc.): latest first listing among legs. */
 export async function stackedProductProxyOverlapFirstTradeSec(legSymbols: string[]): Promise<number> {
-  const secs = await Promise.all(legSymbols.map((s) => fetchFirstTradeDateSec(s)))
+  const secs = await Promise.all(legSymbols.map((s) =>
+    s === GATR_PREDECESSOR_SYMBOL ? GATR_PREDECESSOR_START_SEC : fetchFirstTradeDateSec(s)
+  ))
   return Math.max(...secs)
 }
 

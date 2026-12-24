@@ -11,9 +11,12 @@ export interface PortfolioSeriesPoint {
   nyDay?: string
 }
 
+// Reuse the formatter across the thousands of observations in each portfolio backtest.
+const nyTradingDayFormatter = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' })
+
 /** NY trading calendar date YYYY-MM-DD (for aligning Yahoo bars that use different unix seconds). */
 export function nyTradingDayKey(tsSec: number): string {
-  return new Date(tsSec * 1000).toLocaleDateString('en-CA', { timeZone: 'America/New_York' })
+  return nyTradingDayFormatter.format(tsSec * 1000)
 }
 
 /** Last bar per NY day wins (Yahoo sometimes has multiple entries per calendar day). */

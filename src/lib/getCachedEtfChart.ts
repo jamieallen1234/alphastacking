@@ -19,6 +19,8 @@ export interface EtfChartPayload {
   chartStartDate: string
   timestamps: number[]
   values: number[]
+  /** Values are in dollars per share instead of dollars per $10,000 invested. */
+  valueBasis?: 'adjusted-share-price'
   totalReturnPercent: number | null
   /** 1y OLS beta (listing benchmark). */
   beta1y: number | null
@@ -70,20 +72,28 @@ async function buildEtfChartPayload(
   let effectiveRange: YahooRange = range
   let listedSeries: PriceSeries
   const hasPredecessor = yahooSymbol === 'GATR'
-  const listedWindow = hasPredecessor
-    ? { fromSec: GATR_LISTING_SEC, toSec: Math.floor(Date.now() / 1000) }
-    : undefined
+  const showSharePrice = yahooSymbol === 'TQQQ'
+  const firstListed = fetchFirstTradeDateSec(yahooSymbol).catch((): null => null)
+  async function loadListedSeries(requestedRange: YahooRange): Promise<PriceSeries> {
+    if (requestedRange !== 'max') return fetchDailySeries(yahooSymbol, requestedRange)
+    const fromSec = hasPredecessor ? GATR_LISTING_SEC : showSharePrice ? await firstListed : null
+    if (fromSec == null) return fetchDailySeries(yahooSymbol, requestedRange)
+    return fetchDailySeries(yahooSymbol, requestedRange, {
+      fromSec,
+      toSec: Math.floor(Date.now() / 1000),
+    })
+  }
   try {
-    listedSeries = await fetchDailySeries(yahooSymbol, range, listedWindow)
+    listedSeries = await loadListedSeries(range)
   } catch (err) {
     if (range === 'max' || !isRecoverableEmptySeriesError(err)) throw err
-    listedSeries = await fetchDailySeries(yahooSymbol, 'max', listedWindow)
+    listedSeries = await loadListedSeries('max')
     effectiveRange = 'max'
   }
   const benchmark = betaBenchmarkSymbol.trim().toUpperCase() || defaultBetaBenchmarkForSymbol(yahooSymbol)
   const [benchmarkSeries, firstListedTsSec, predecessor] = await Promise.all([
     fetchDailySeries(benchmark, '1y'),
-    fetchFirstTradeDateSec(yahooSymbol).catch((): null => null),
+    firstListed,
     hasPredecessor ? fetchGatrPredecessorHistory(effectiveRange).catch(() => null) : null,
   ])
   const series = predecessor
@@ -93,8 +103,9 @@ async function buildEtfChartPayload(
   const first = series.prices[0]
   const last = series.prices[series.prices.length - 1]
 
-  const values =
-    first && first > 0 ? series.prices.map((p) => (p / first) * START_NOTIONAL) : []
+  const values = !showSharePrice && first && first > 0
+    ? series.prices.map((price) => (price / first) * START_NOTIONAL)
+    : series.prices
 
   const beta1y = computeBetaVsBenchmark(listedSeries, benchmarkSeries)
 
@@ -104,6 +115,7 @@ async function buildEtfChartPayload(
     chartStartDate: formatNyDate(series.timestamps[0]!),
     timestamps: series.timestamps,
     values,
+    ...(showSharePrice ? { valueBasis: 'adjusted-share-price' as const } : {}),
     totalReturnPercent: first && last && first > 0 ? ((last / first - 1) * 100) : null,
     beta1y,
     firstListedTsSec,
@@ -124,7 +136,9 @@ function getEtfChartCachedLoader(
   if (!loader) {
     loader = unstable_cache(
       async () => buildEtfChartPayload(sym, range, benchmark),
-      ['etf-chart', 'v6-beta-benchmark', 'v5-first-listed', 'notional-10k', 'adj-close', 'beta-1y', sym, range, benchmark],
+      ['etf-chart', 'v6-beta-benchmark', 'v5-first-listed', 'notional-10k', 'adj-close', 'beta-1y', sym, range, benchmark,
+        ...(sym === 'TQQQ' ? ['daily-adjusted-share-price'] : []),
+      ],
       { revalidate: DAY }
     )
     etfChartLoaderBySymbolRange.set(k, loader)

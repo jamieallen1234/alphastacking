@@ -184,7 +184,7 @@ const DAY = 86400
 
 export const getCachedPortfolioBuilderOptionsUs = unstable_cache(
   async () => buildOptionsForUniverse('us'),
-  ['portfolio-builder-options-v14-dividends', 'us'],
+  ['portfolio-builder-options-v15-gmix', 'us'],
   { revalidate: DAY }
 )
 
@@ -196,6 +196,6 @@ export const getCachedPortfolioBuilderOptionsCa = unstable_cache(
     ])
     return [...ca, ...us].sort((a, b) => a.displayTicker.localeCompare(b.displayTicker))
   },
-  ['portfolio-builder-options-v14-dividends', 'ca'],
+  ['portfolio-builder-options-v15-gmix', 'ca'],
   { revalidate: DAY }
 )

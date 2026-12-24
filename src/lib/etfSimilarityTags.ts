@@ -66,6 +66,7 @@ export const ETF_SIMILARITY_TAGS_BY_SLUG_US: Record<string, EtfSimilarityTagBund
   gdt: bundle(['inflation_linked_bonds', 'long_duration', 'return_stacked', '1.8x_leveraged'], ['gold'], 'sleeve'),
   rssx: bundle(['us', 'large_cap', 'return_stacked', '2x_leveraged'], ['gold', 'bitcoin', 'ethereum'], 'sleeve'),
   asgm: bundle(['global', 'return_stacked', '1.5x_leveraged'], ['global_macro'], 'sleeve'),
+  gmix: bundle(['us', 'large_cap', 'return_stacked'], ['global_macro'], 'manual'),
   hfgm: bundle(['us', 'large_cap', 'return_stacked', '1.5x_leveraged'], ['global_macro'], 'sleeve'),
   btgd: bundle(['bitcoin', 'return_stacked', '2x_leveraged'], ['gold'], 'sleeve'),
   ooqb: bundle(['us', 'large_cap', 'growth', 'return_stacked', '2x_leveraged'], ['bitcoin'], 'sleeve'),

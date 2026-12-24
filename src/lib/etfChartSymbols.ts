@@ -53,6 +53,7 @@ export const ETF_CHART_SYMBOLS = [
   'HOLD',
   'ORR',
   'ASGM',
+  'GMIX',
   'HFGM',
   'HSU.TO',
   'QQU.TO',

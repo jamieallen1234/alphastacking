@@ -331,6 +331,7 @@ export function resolveSimilarEtfProxyDef(yahooSymbol: string, now: number = Dat
 
   const tagMap = hit.universe === 'us' ? ETF_SIMILARITY_TAGS_BY_SLUG_US : ETF_SIMILARITY_TAGS_BY_SLUG_CA
   const registry = hit.universe === 'us' ? US_ETF_DYNAMIC_REGISTRY : CA_ETF_DYNAMIC_REGISTRY
+  if (registry[hit.slug]?.useSimilarEtfProxy === false) return null
   const targetGross = grossExposurePctForSlug(hit.slug) ?? 100
   const peers = similarEtfSlugsFor(hit.slug, hit.universe, Object.keys(tagMap))
   for (const peerSlug of peers) {

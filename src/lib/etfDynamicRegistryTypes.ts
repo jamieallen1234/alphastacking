@@ -59,6 +59,8 @@ export type EtfDynamicDef = {
    * @default true
    */
   monthlyGradeRecompute?: boolean
+  /** Disable automatic peer backfills when a similar ETF has a materially different exposure mix. */
+  useSimilarEtfProxy?: boolean
   /**
    * Optional exposure split (percent notional) used for stacked capital-efficiency normalization.
    * Capital usage fraction is computed as:

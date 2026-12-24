@@ -389,6 +389,12 @@ export const ETF_HUB_US: Record<EtfHubCategoryId, EtfHubListItem[]> = {
   ],
   'global-macro': [
     us(
+      'gmix',
+      'GMIX - iShares Macro AlphaBeta Active ETF',
+      'Roughly 100% U.S. equity exposure alongside tactical long/short positions across global stocks, bonds, currencies, and commodities.',
+      usPath('gmix')
+    ),
+    us(
       'hfgm',
       'HFGM — Unlimited HFGM Global Macro ETF',
       'Active global macro sleeve targeting hedge-fund-sector return dynamics with ETFs and futures.',

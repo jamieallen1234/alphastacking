@@ -474,6 +474,14 @@ export const US_ETF_DYNAMIC_EFFICIENCY: Record<string, EtfDynamicEfficiencyDef> 
       ),
     },
   },
+  gmix: {
+    capital: {
+      tooltip: insufficientHistoryTooltip('GMIX targets U.S. large-cap equity exposure. Its live history is too short to grade capital efficiency.'),
+    },
+    alpha: {
+      tooltip: insufficientHistoryTooltip('The global macro sleeve takes long and short positions across asset classes. Its exposure varies with the managers’ views.'),
+    },
+  },
   asgm: {
     capital: {
       tooltip: capitalEfficiencyTooltip(

@@ -1559,6 +1559,57 @@ export const US_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
     officialLabel: 'Militia Long/Short Equity ETF (ORR)',
   },
 
+  gmix: {
+    yahooSymbol: 'GMIX',
+    hubCategoryId: 'global-macro',
+    badge: 'Global macro',
+    h1Title: 'GMIX - iShares Macro AlphaBeta Active ETF',
+    displayTicker: 'GMIX',
+    issuer: 'BlackRock / iShares',
+    inception: 'Nov 17, 2026',
+    addedToSite: '2026-12-24',
+    structure: 'U.S. large-cap equity and tactical global macro, benchmarked to the S&P 500',
+    mer: '0.85%',
+    aum: '~$44.5M',
+    pageTitle: 'GMIX ETF | iShares Macro AlphaBeta Active ETF',
+    description:
+      'GMIX pairs U.S. large-cap equity exposure with a global macro strategy. See how stocks and index futures combine to deliver roughly 100% equity exposure.',
+    contentFormat: 'html',
+    lede:
+      'GMIX combines <strong>global macro</strong> with <strong>roughly 100% U.S. equity exposure</strong>. The S&P 500 is the benchmark. BlackRock can vary the exposure as markets change.',
+    strategyParas: [
+      'On December 23, 2026, GMIX held stocks worth 80.2% of net assets, plus long S&P 500 futures with 25.2% notional exposure and a 5.1% short in Nasdaq-100 futures. Those positions netted to <strong>100.3% of fund assets</strong>. The Nasdaq short changes the sector mix and can lag the S&P 500 when technology leads.',
+      'The equity sleeve targets U.S. large-cap returns over a business cycle. The macro team takes long and short positions across global equities, bonds, currencies, and commodities. Futures and swaps let the team express those views while holding cash for collateral.',
+      'A trade that favors one country’s bonds over another’s can earn a return even if both markets fall, provided the long side loses less than the short side. The risk is that the macro book adds to equity beta just as stocks sell off. The prospectus gives the managers discretion over the allocation to each sleeve.',
+    ],
+    pedigreeParas: ped(
+      '<strong>BlackRock Fund Advisors</strong> oversees GMIX. Philip Green, Thomas Becker, Michael Pensky, and Richard Murrall manage the portfolio. BlackRock’s Global Tactical Asset Allocation team has more than 15 years of macro investing experience.',
+      'The macro sleeve draws on the approach behind BlackRock Tactical Opportunities Fund (PBAIX). GMIX began trading on November 18, 2026. Its chart starts with the ETF’s own trading history.'
+    ),
+    outperfParas: [
+      'Favorable tape: <strong>diverging policy cycles</strong> give the macro team room to profit from differences in rates and currencies while U.S. stocks advance.',
+      'Hostile tape: <strong>converging policy cycles</strong> can unwind those relative trades. A simultaneous equity selloff can turn losses in both sleeves into a deeper drawdown.',
+    ],
+    monthlyGradeRecompute: false,
+    useSimilarEtfProxy: false,
+    officialUrl: 'https://www.ishares.com/us/products/354518/ishares-macro-alphabeta-active-etf-gmix',
+    officialLabel: 'iShares (GMIX)',
+    sources: [
+      {
+        label: 'iShares GMIX holdings (CSV)',
+        url: 'https://www.ishares.com/us/products/354518/ishares-macro-alphabeta-active-etf-gmix/latest-holdings.csv',
+      },
+      {
+        label: 'GMIX summary prospectus',
+        url: 'https://www.sec.gov/Archives/edgar/data/1761055/000119312526426804/d10505d497k.htm',
+      },
+      {
+        label: 'BlackRock portfolio strategy brief',
+        url: 'https://www.ishares.com/us/literature/product-brief/gmix-ishares-macro-alphabeta.pdf',
+      },
+    ],
+  },
+
   asgm: {
     yahooSymbol: 'ASGM',
     hubCategoryId: 'global-macro',

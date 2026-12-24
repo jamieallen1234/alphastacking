@@ -13,6 +13,7 @@ import {
 } from '@/lib/portfolioRoutes'
 import {
   CA_ALPHA_STACK_PRESET_ID,
+  CA_ALPHA_FLAGSHIP_PRESET_ID,
   CA_BOND_ALT_PRESET_ID,
   CA_CORE_BH_PRESET_ID,
   CA_DIVIDENDS_PRESET_ID,
@@ -33,7 +34,6 @@ import {
   US_CORE_BH_PRESET_ID,
   US_FACTOR_GROWTH_VALUE_PRESET_ID,
   US_FOUR_ALPHA_QUADRANTS_PRESET_ID,
-  US_GDE_CLSE_BLEND_PRESET_ID,
   US_INTL_PRESET_ID,
   US_SIXTY_FORTY_PRESET_ID,
   US_UPRO_PREMIA_STACK_PRESET_ID,
@@ -85,7 +85,6 @@ const US_SLUG_TO_PRESET_ID: Record<string, string> = {
   'us-advanced': US_ADVANCED_PRESET_ID,
   'us-core-buy-hold': US_CORE_BH_PRESET_ID,
   'us-factor-growth-value': US_FACTOR_GROWTH_VALUE_PRESET_ID,
-  'us-gde-clse-blend': US_GDE_CLSE_BLEND_PRESET_ID,
   'alpha-stack': US_ALPHA_STACK_PRESET_ID,
   'alpha-flagship': US_ALPHA_FLAGSHIP_PRESET_ID,
   'upro-premia-stack': US_UPRO_PREMIA_STACK_PRESET_ID,
@@ -104,6 +103,7 @@ const CA_SLUG_TO_PRESET_ID: Record<string, string> = {
   'ca-ussl-qqql-hdge': CA_USSL_QQQL_HDGE_PRESET_ID,
   'ca-sso-dglm-rgbm-arb': CA_SSO_DGLM_RGBM_ARB_PRESET_ID,
   'ca-alpha-stack': CA_ALPHA_STACK_PRESET_ID,
+  'ca-alpha-flagship': CA_ALPHA_FLAGSHIP_PRESET_ID,
   'ca-four-alpha-quadrants': CA_FOUR_ALPHA_QUADRANTS_PRESET_ID,
   'ca-grandmas-portfolio': CA_GRANDMAS_PORTFOLIO_PRESET_ID,
   'ca-dividends': CA_DIVIDENDS_PRESET_ID,

@@ -127,7 +127,6 @@ values match what a visitor sees on the ETF page that day.
 - [ ] **US Multi-Strategy** is a diversified US-listed mix built with intentional beta near 1.0. https://alphastacking.co/portfolios/us-international
 - [ ] **US Alpha Stack** runs an LETF-heavy core alongside trend, long/short equity, alternatives, and macro sleeves, beta near 1.0. https://alphastacking.co/portfolios/us-advanced
 - [ ] Momentum, free-cash-flow value, and Nasdaq-100 growth, buffered by long/short equity, no leverage anywhere. That's the **Factor - Momentum & Value Barbell**. https://alphastacking.co/portfolios/us-core-buy-hold
-- [ ] **US + Gold & Alt Blend** pairs a gold-plus-equity core with long/short equity, S&P 500 leverage, style premia, free-cash-flow tilt, and S&P momentum. https://alphastacking.co/portfolios/us-gde-clse-blend
 - [ ] Managed futures and systematic alternatives as the primary alpha engine, anchored by S&P momentum equity. **Trend - CTA / Managed Futures**. https://alphastacking.co/portfolios/alpha-stack
 - [ ] **UPRO Premia Stack** pairs a 3x S&P 500 core with systematic long/short equity and EM currency carry premia. https://alphastacking.co/portfolios/upro-premia-stack
 - [ ] Five return-stacked ETFs, one for each macro regime: Growth, Inflation, Recession, Mean-reversion, Deflation. **Return Stacked - 5:4:3:2:1**. https://alphastacking.co/portfolios/5-4-3-2-1

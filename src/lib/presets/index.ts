@@ -47,7 +47,6 @@ export const US_INTL_PRESET_ID = 'us-intl-v2'
 export const US_ADVANCED_PRESET_ID = 'us-advanced-v1'
 export const US_CORE_BH_PRESET_ID = 'us-core-bh-v4'
 export const US_FACTOR_GROWTH_VALUE_PRESET_ID = 'us-factor-growth-value-v1'
-export const US_GDE_CLSE_BLEND_PRESET_ID = 'us-gde-clse-blend-v3'
 export const CA_INTL_PRESET_ID = 'ca-intl-v10'
 export const CA_CORE_BH_PRESET_ID = 'ca-core-bh-v6'
 export const CA_USSL_QQQL_HDGE_PRESET_ID = 'ca-ussl-qqql-hdge-v3'
@@ -58,8 +57,9 @@ export const CA_FACTOR_FCMO_PRESET_ID = 'ca-factor-fcmo-v4'
 export const CA_FACTOR_GROWTH_VALUE_PRESET_ID = 'ca-factor-growth-value-v1'
 export const US_LONG_SHORT_EQUITY_PRESET_ID = 'us-long-short-equity-v1'
 export const US_ALPHA_FLAGSHIP_PRESET_ID = 'us-alpha-flagship-v1'
+export const CA_ALPHA_FLAGSHIP_PRESET_ID = 'ca-alpha-flagship-v2'
 export const US_FOUR_ALPHA_QUADRANTS_PRESET_ID = 'us-four-alpha-quadrants-v1'
-export const CA_FOUR_ALPHA_QUADRANTS_PRESET_ID = 'ca-four-alpha-quadrants-v2'
+export const CA_FOUR_ALPHA_QUADRANTS_PRESET_ID = 'ca-four-alpha-quadrants-v3'
 export const US_BOND_ALT_PRESET_ID = 'us-bond-alt-v2'
 export const CA_BOND_ALT_PRESET_ID = 'ca-bond-alt-v2'
 export const US_SIXTY_FORTY_PRESET_ID = 'us-sixty-forty-v2'
@@ -106,16 +106,6 @@ export const usFactorGrowthValueHoldings: PresetHolding[] = [
   { ticker: 'VFLO', weightPct: 20, beta: 0.65, blurb: 'Value. U.S. large-cap stocks selected for free cash flow yield.' },
   { ticker: 'RNIN', weightPct: 20, beta: 0.63, blurb: 'Value. Active U.S. small- and mid-cap stocks selected for cash flow, profitability and valuation.' },
   { ticker: 'COPY', weightPct: 20, beta: 0.62, blurb: 'Value. U.S. and foreign stocks selected for valuation and backed by insider buying or company buybacks.' },
-]
-
-export const usGdeClseBlendHoldings: PresetHolding[] = [
-  { ticker: 'GDE', weightPct: 15, beta: 1.02, blurb: 'Capital-efficient U.S. equity plus gold futures overlay.' },
-  { ticker: 'SPY', weightPct: 10, beta: 1, blurb: 'Unleveraged S&P 500 exposure alongside the equity and gold stack.' },
-  { ticker: 'CLSE', weightPct: 25, beta: 0.6, blurb: 'U.S. long/short equity diversifier.' },
-  { ticker: 'SSO', weightPct: 10, beta: 2, blurb: '2× daily S&P 500 leverage sleeve.' },
-  { ticker: 'FLSP', weightPct: 10, beta: 0.45, blurb: 'Franklin systematic style premia sleeve.' },
-  { ticker: 'VFLO', weightPct: 15, beta: 0.75, blurb: 'Large-cap free-cash-flow quality tilt.' },
-  { ticker: 'SPMO', weightPct: 15, beta: 1.1, blurb: 'S&P 500 momentum factor.' },
 ]
 
 export const caInternationalHoldings: PresetHolding[] = [
@@ -229,6 +219,15 @@ export const usAlphaFlagshipHoldings: PresetHolding[] = [
   { ticker: 'QLD', weightPct: 10, beta: 2.78, blurb: 'Targets twice the daily return of the Nasdaq-100 before fees and expenses.' },
 ]
 
+export const caAlphaFlagshipHoldings: PresetHolding[] = [
+  { ticker: 'VFLO', weightPct: 20, beta: 0.75, blurb: 'U.S. large-cap stocks selected for free cash flow yield.' },
+  { ticker: 'FINN.NE', weightPct: 20, beta: 1.53, blurb: 'Fidelity Global Innovators ETF invests in companies developing or adopting new technologies.' },
+  { ticker: 'ORR', weightPct: 20, beta: 0.55, blurb: 'Fundamental stock selection across global long and short positions.' },
+  { ticker: 'QQQL.TO', weightPct: 20, beta: 1.25, blurb: 'Targets 1.25× Nasdaq-100 exposure without currency hedging.' },
+  { ticker: 'CLSE', weightPct: 10, beta: 0.6, blurb: 'Systematic U.S. long/short equity with a net-long bias.' },
+  { ticker: 'MATE', weightPct: 10, beta: 1, blurb: 'U.S. large-cap stocks paired with trend-following managed futures.' },
+]
+
 /**
  * 4 Alpha Quadrants (US), annual rebalance: four 25% sleeves, each pairing a shared
  * growth-beta engine with a distinct alpha source. Weighted beta ~1.00.
@@ -247,17 +246,17 @@ export const usFourAlphaQuadrantsHoldings: PresetHolding[] = [
 /**
  * 4 Alpha Quadrants (Canada), annual rebalance, CAD-denominated: four 25% sleeves using
  * Canadian-listed funds for momentum, plus US-listed long/short, value, and leveraged sleeves
- * converted to CAD, with a catastrophe-bond sleeve. Weighted beta ~0.99.
+ * converted to CAD, with a catastrophe-bond sleeve. Weighted beta ~0.98.
  */
 export const caFourAlphaQuadrantsHoldings: PresetHolding[] = [
   { ticker: 'CLSE', weightPct: 16, beta: 0.6, blurb: '[Alpha] US long/short equity, security selection and dispersion, low-net-correlation drawdown buffer.' },
   { ticker: 'SSO', weightPct: 9, beta: 2, blurb: '[Growth] 2x S&P 500, leveraged beta paired with the long/short alpha sleeve.' },
   { ticker: 'FCMO.NE', weightPct: 18, beta: 1.0, blurb: '[Growth] Fidelity U.S. Momentum ETF, Canadian-listed momentum growth engine for this quadrant.' },
   { ticker: 'VFLO', weightPct: 7, beta: 0.75, blurb: '[Alpha] Large-cap free-cash-flow value tilt, factor-premia alpha alongside momentum.' },
-  { ticker: 'UPRO', weightPct: 7.5, beta: 3, blurb: '[Growth] 3x S&P 500, high-conviction leveraged beta paired with the systematic premia sleeves.' },
+  { ticker: 'TQQQ', weightPct: 5, beta: 4.26, blurb: '[Growth] 3× daily Nasdaq-100 exposure paired with the systematic premia sleeve.' },
   { ticker: 'FLSP', weightPct: 9, beta: 0, blurb: '[Alpha] Systematic long/short equity and style premia sleeve.' },
   { ticker: 'PFMN.TO', weightPct: 3.5, beta: 0.12, blurb: '[Alpha] Market-neutral long/short equity, beta-neutral premia complement to FLSP.' },
-  { ticker: 'ILS', weightPct: 5, beta: 0.05, blurb: '[Alpha] Catastrophe-bond and insurance-linked-securities sleeve, introducing insured-event risk separate from macro assets.' },
+  { ticker: 'ILS', weightPct: 7.5, beta: 0.05, blurb: '[Alpha] Catastrophe bonds earn insurance premiums and can lose principal when insured events trigger payouts.' },
   { ticker: 'MATE', weightPct: 25, beta: 1, blurb: '[Growth + Alpha] Return-stacked 100% S&P 500 + 100% managed futures, growth core and trend-following alpha in one fund.' },
 ]
 
@@ -388,14 +387,6 @@ export const PRESET_DEFINITIONS: PresetDefinition[] = [
     extraCacheKeyTags: ['buy-hold'],
   },
   {
-    id: US_GDE_CLSE_BLEND_PRESET_ID,
-    region: 'us',
-    cadDenominated: false,
-    rebalanceSchedule: 'none',
-    holdings: usGdeClseBlendHoldings,
-    extraCacheKeyTags: ['buy-hold', 'gde-clse-sso-flsp-vflo-spmo-v3'],
-  },
-  {
     id: CA_INTL_PRESET_ID,
     region: 'ca',
     cadDenominated: true,
@@ -493,6 +484,14 @@ export const PRESET_DEFINITIONS: PresetDefinition[] = [
     extraCacheKeyTags: ['annual-rebal'],
   },
   {
+    id: CA_ALPHA_FLAGSHIP_PRESET_ID,
+    region: 'ca',
+    cadDenominated: true,
+    rebalanceSchedule: 'annual',
+    holdings: caAlphaFlagshipHoldings,
+    extraCacheKeyTags: ['annual-rebal', 'finn-qqql-v1'],
+  },
+  {
     id: US_FOUR_ALPHA_QUADRANTS_PRESET_ID,
     region: 'us',
     cadDenominated: false,
@@ -509,7 +508,7 @@ export const PRESET_DEFINITIONS: PresetDefinition[] = [
     extraCacheKeyTags: [
       'cad-xsp-bench-vfv-ussl-proxy',
       'annual-rebal',
-      'clse-sso-fcmo-ne-vflo-upro-flsp-pfmn-mate-v3',
+      'clse-sso-fcmo-ne-vflo-tqqq-flsp-pfmn-ils-mate-v4',
       'mate-kmlm-chain-v1',
       'fcmo-spmo-proxy-v1',
     ],

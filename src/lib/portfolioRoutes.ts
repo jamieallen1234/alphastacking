@@ -1,12 +1,12 @@
 import { portfolios } from '@/lib/portfolios'
 import {
+  caAlphaFlagshipHoldings,
   caFactorGrowthValueHoldings,
   uproPremaStackHoldings,
   us54321Holdings,
   usAlphaFlagshipHoldings,
   usFactorGrowthValueHoldings,
   usFourAlphaQuadrantsHoldings,
-  usGdeClseBlendHoldings,
   usLongShortEquityHoldings,
   weightedBeta,
 } from '@/lib/presets'
@@ -73,7 +73,7 @@ export const usPortfolioRoutes: PortfolioRouteDef[] = [
     rebalance: 'annual',
     title: 'Alpha Flagship',
     badge: 'Advanced',
-    description: 'Value and momentum account for 40% of the portfolio. Long/short stock selection takes 35%, with 15% in equity plus trend and 10% in 2× daily Nasdaq-100 exposure.',
+    description: 'The 50% value and growth barbell pairs 20% in VFLO with 20% in SPMO and 10% in QLD. MATE pairs equities with managed futures at 15%. ORR and CLSE make up the 35% long/short equity sleeve.',
     addedAt: '2026-12-24',
     weightedBeta: weightedBeta(usAlphaFlagshipHoldings),
   },
@@ -125,18 +125,6 @@ export const usPortfolioRoutes: PortfolioRouteDef[] = [
     description: 'A buy-and-hold model pairing daily leveraged Nasdaq-100 exposure with global long/short equity and three value funds across market caps and geographies.',
     addedAt: '2026-12-23',
     weightedBeta: weightedBeta(usFactorGrowthValueHoldings),
-  },
-  {
-    slug: 'us-gde-clse-blend',
-    region: 'us',
-    kind: 'live',
-    hubSection: 'multi-strat',
-    rebalance: 'none',
-    title: 'US + Gold & Alt Blend',
-    description:
-      'U.S. equity with a gold overlay, long/short equity, and allocations to style premia, free cash flow and momentum.',
-    addedAt: '2026-04-25',
-    weightedBeta: weightedBeta(usGdeClseBlendHoldings),
   },
   {
     slug: 'leveraged-premia',
@@ -328,6 +316,19 @@ export const caPortfolioRoutes: PortfolioRouteDef[] = [
     addedAt: '2026-04-15',
   },
   {
+    slug: 'ca-alpha-flagship',
+    region: 'ca',
+    kind: 'live',
+    hubSection: 'multi-strat',
+    hubOrder: 1,
+    rebalance: 'annual',
+    title: 'Canadian Alpha Flagship',
+    badge: 'Advanced',
+    description: 'The 60% value and growth barbell pairs 20% in VFLO with 40% in FINN and QQQL. MATE pairs equities with managed futures at 10%. ORR and CLSE make up the 30% long/short equity sleeve.',
+    addedAt: '2026-12-24',
+    weightedBeta: weightedBeta(caAlphaFlagshipHoldings),
+  },
+  {
     slug: 'ca-four-alpha-quadrants',
     region: 'ca',
     kind: 'live',
@@ -335,9 +336,9 @@ export const caPortfolioRoutes: PortfolioRouteDef[] = [
     rebalance: 'annual',
     title: 'Alpha Quadrants',
     badge: 'Advanced',
-    description: 'Advanced four-sleeve model, each pairing a shared growth-beta engine with a distinct alpha source: long/short equity, factor premia, systematic premia, and managed futures.',
+    description: 'Four equal sleeves pair equity growth with long/short stock selection, factor premia, systematic premia, and managed futures. A 5% TQQQ position adds 3× daily Nasdaq-100 exposure alongside systematic premia and catastrophe bonds.',
     addedAt: '2026-06-14',
-    weightedBeta: 0.99,
+    weightedBeta: 0.98,
   },
   {
     slug: 'ca-bond-alternative',

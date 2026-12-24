@@ -1,6 +1,6 @@
 import { emptyPortfolioChartPayload, type PortfolioChartPayload } from '@/lib/computePortfolioChart'
 import { getCachedPresetChartMax } from '@/lib/getCachedPresetChart'
-import { CA_INTL_PRESET_ID, US_GDE_CLSE_BLEND_PRESET_ID } from '@/lib/presets'
+import { CA_INTL_PRESET_ID, US_ALPHA_FLAGSHIP_PRESET_ID } from '@/lib/presets'
 import { caPortfolioRoutes, usPortfolioRoutes } from '@/lib/portfolioRoutes'
 
 export type HomePortfolioChartSlot = {
@@ -62,28 +62,28 @@ async function loadHomePresetChartMax(
   return empty()
 }
 
-/** Home page model charts (full history `max` range; detail pages still default to 1Y). US: Gold & Alt blend; CA: Global + Long/Short only. */
+/** Home page model charts use full history. Detail pages default to 1Y. */
 export async function loadHomePortfolioChartSlots(
   variant: 'us' | 'ca'
 ): Promise<HomePortfolioChartSlot[]> {
   if (variant === 'us') {
     const empty = () => emptyPortfolioChartPayload('USD')
-    const gdeBlendPayload = await loadHomePresetChartMax(
-      () => getCachedPresetChartMax(US_GDE_CLSE_BLEND_PRESET_ID),
+    const flagshipPayload = await loadHomePresetChartMax(
+      () => getCachedPresetChartMax(US_ALPHA_FLAGSHIP_PRESET_ID),
       empty
     )
-    const gdeBlendDef = usPortfolioRoutes.find((r) => r.slug === 'us-gde-clse-blend')
-    if (!gdeBlendDef) {
-      throw new Error('loadHomePortfolioChartSlots: missing US + Gold & Alt Blend route def')
+    const flagshipDef = usPortfolioRoutes.find((r) => r.slug === 'alpha-flagship')
+    if (!flagshipDef) {
+      throw new Error('loadHomePortfolioChartSlots: missing US Alpha Flagship route def')
     }
     return [
       {
-        slug: gdeBlendDef.slug,
-        href: `/portfolios/${gdeBlendDef.slug}`,
-        title: gdeBlendDef.title,
-        description: gdeBlendDef.description,
-        chartHeading: `Total return vs ${gdeBlendPayload.benchmarkLabel}: all history`,
-        payload: gdeBlendPayload,
+        slug: flagshipDef.slug,
+        href: `/portfolios/${flagshipDef.slug}`,
+        title: flagshipDef.title,
+        description: flagshipDef.description,
+        chartHeading: `Total return vs ${flagshipPayload.benchmarkLabel}: all history`,
+        payload: flagshipPayload,
       },
     ]
   }

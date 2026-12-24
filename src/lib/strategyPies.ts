@@ -320,6 +320,25 @@ const CUSTOM_PIE_CONFIG: Record<string, PieConfig> = {
  * category pie from its holdings, so new portfolios get a pie automatically.
  */
 export function pieConfigForPreset(slug: string, holdings: HoldingInput[]): PieConfig {
+  if (slug === 'alpha-flagship') {
+    const groups = [
+      { label: 'Value and momentum', tickers: ['VFLO', 'SPMO'] },
+      { label: 'Long/short equity', tickers: ['ORR', 'CLSE'] },
+      { label: 'Equity and trend', tickers: ['MATE'] },
+      { label: 'Leveraged growth', tickers: ['QLD'] },
+    ]
+    return {
+      centerLabel: 'Alpha Flagship',
+      centerSubLabel: '4 sleeves',
+      slices: groups.map(({ label, tickers }, index) => ({
+        label,
+        color: SLICE_PALETTE[index],
+        weightPct: holdings.filter((holding) => tickers.includes(holding.ticker))
+          .reduce((sum, holding) => sum + holding.weightPct, 0),
+        description: tickers.join(', '),
+      })),
+    }
+  }
   if (slug === 'ca-factor-growth-value' || slug === 'us-factor-growth-value') {
     const isUs = slug === 'us-factor-growth-value'
     const groups = [

@@ -57,6 +57,7 @@ export const CA_ALPHA_STACK_PRESET_ID = 'ca-alpha-stack-v7'
 export const CA_FACTOR_FCMO_PRESET_ID = 'ca-factor-fcmo-v4'
 export const CA_FACTOR_GROWTH_VALUE_PRESET_ID = 'ca-factor-growth-value-v1'
 export const US_LONG_SHORT_EQUITY_PRESET_ID = 'us-long-short-equity-v1'
+export const US_ALPHA_FLAGSHIP_PRESET_ID = 'us-alpha-flagship-v1'
 export const US_FOUR_ALPHA_QUADRANTS_PRESET_ID = 'us-four-alpha-quadrants-v1'
 export const CA_FOUR_ALPHA_QUADRANTS_PRESET_ID = 'ca-four-alpha-quadrants-v2'
 export const US_BOND_ALT_PRESET_ID = 'us-bond-alt-v2'
@@ -217,6 +218,15 @@ export const caSsoDglmRgbmArbHoldings: PresetHolding[] = [
   { ticker: 'DGLM.TO', weightPct: 10, beta: 0.35, blurb: 'Systematic global macro alternatives sleeve.' },
   { ticker: 'RGBM.TO', weightPct: 10, beta: 0.85, blurb: 'Return-stacked global balanced + macro sleeve.' },
   { ticker: 'ARB.TO', weightPct: 25, beta: 0.05, blurb: 'Event-driven merger/SPAC arbitrage diversifier.' },
+]
+
+export const usAlphaFlagshipHoldings: PresetHolding[] = [
+  { ticker: 'VFLO', weightPct: 20, beta: 0.75, blurb: 'U.S. large-cap stocks selected for free cash flow yield.' },
+  { ticker: 'SPMO', weightPct: 20, beta: 1.1, blurb: 'S&P 500 stocks with strong price momentum.' },
+  { ticker: 'ORR', weightPct: 20, beta: 0.55, blurb: 'Fundamental stock selection across global long and short positions.' },
+  { ticker: 'CLSE', weightPct: 15, beta: 0.6, blurb: 'Systematic U.S. long/short equity with a net-long bias.' },
+  { ticker: 'MATE', weightPct: 15, beta: 1, blurb: 'U.S. large-cap stocks paired with trend-following managed futures.' },
+  { ticker: 'QLD', weightPct: 10, beta: 2.78, blurb: 'Targets twice the daily return of the Nasdaq-100 before fees and expenses.' },
 ]
 
 /**
@@ -473,6 +483,14 @@ export const PRESET_DEFINITIONS: PresetDefinition[] = [
       'sso-qld-dglm-rgbm-arb-v3',
       'dglm-dbmf-proxy-v1',
     ],
+  },
+  {
+    id: US_ALPHA_FLAGSHIP_PRESET_ID,
+    region: 'us',
+    cadDenominated: false,
+    rebalanceSchedule: 'annual',
+    holdings: usAlphaFlagshipHoldings,
+    extraCacheKeyTags: ['annual-rebal'],
   },
   {
     id: US_FOUR_ALPHA_QUADRANTS_PRESET_ID,

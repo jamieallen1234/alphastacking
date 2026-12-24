@@ -3,6 +3,7 @@ import {
   caFactorGrowthValueHoldings,
   uproPremaStackHoldings,
   us54321Holdings,
+  usAlphaFlagshipHoldings,
   usFactorGrowthValueHoldings,
   usFourAlphaQuadrantsHoldings,
   usGdeClseBlendHoldings,
@@ -63,6 +64,19 @@ export interface PortfolioRouteDef {
 
 /** Curated routes for US (`/portfolios/...`) */
 export const usPortfolioRoutes: PortfolioRouteDef[] = [
+  {
+    slug: 'alpha-flagship',
+    region: 'us',
+    kind: 'live',
+    hubSection: 'multi-strat',
+    hubOrder: 1,
+    rebalance: 'annual',
+    title: 'Alpha Flagship',
+    badge: 'Advanced',
+    description: 'Value and momentum account for 40% of the portfolio. Long/short stock selection takes 35%, with 15% in equity plus trend and 10% in 2× daily Nasdaq-100 exposure.',
+    addedAt: '2026-12-24',
+    weightedBeta: weightedBeta(usAlphaFlagshipHoldings),
+  },
   {
     slug: 'us-international',
     region: 'us',

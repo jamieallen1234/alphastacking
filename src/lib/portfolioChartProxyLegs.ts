@@ -35,10 +35,8 @@ export type ProxyDef = {
 }
 
 export const ORR_PROXY_BLEND: BlendComponent[] = [
-  { symbol: GATR_PREDECESSOR_SYMBOL, weight: 0.25 },
-  { symbol: 'CLSE', weight: 0.25 },
-  { symbol: 'AVDV', weight: 0.5 },
-  { symbol: 'IWM', weight: -0.25 },
+  { symbol: 'CLSE', weight: 0.5 },
+  { symbol: GATR_PREDECESSOR_SYMBOL, weight: 0.5 },
 ]
 
 /**
@@ -108,7 +106,7 @@ export const CHART_STACK_PRODUCT_PROXY_LEGS: Record<string, ProxyDef> = {
   'BAAA.TO': { legs: ['JAAA'] },
   /** Pre-listing: Victory Pioneer CAT Bond Fund Class Y, a dedicated catastrophe-bond mutual fund. */
   ILS: { legs: ['CBYYX'], grossExposurePct: 100 },
-  /** Pre-listing: two long/short managers, international small-cap value, and a Russell 2000 hedge. */
+  /** Pre-listing: equal-weight daily returns from CLSE and GATR's predecessor mutual fund. */
   ORR: { legs: [{ blend: ORR_PROXY_BLEND }], grossExposurePct: 100 },
 }
 

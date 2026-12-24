@@ -242,41 +242,6 @@ export const US_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
     officialLabel: 'Return Stacked ETFs (RSSX)',
   },
 
-  wtib: {
-    yahooSymbol: 'WTIB',
-    capitalBucketExposurePct: 100,
-    alphaBucketExposurePct: 100,
-    hubCategoryId: 'crypto',
-    badge: 'Return Stacked - Crypto',
-    h1Title: 'WTIB — USCF Oil Plus Bitcoin Strategy Fund',
-    displayTicker: 'WTIB',
-    issuer: 'USCF Investments',
-    inception: 'Dec 9, 2025',
-    addedToSite: '2026-04-17',
-    structure: 'Oil + bitcoin strategy',
-    mer: '0.93%',
-    aum: '~$18M',
-    pageTitle: 'WTIB ETF — Alpha Stacking',
-    description: 'USCF Oil Plus Bitcoin Strategy Fund (WTIB).',
-    contentFormat: 'html',
-    lede:
-      'WTIB combines crude oil and bitcoin futures/ETP exposure in an actively managed sleeve targeting balanced notional risk across the two themes.',
-    strategyParas: [
-      'Unlike passive dual-beta ETFs, WTIB is actively allocated between crude oil futures/ETPs and bitcoin futures/ETPs. USCF’s commodity heritage (they built USO) shapes how the desk tilts when curve shape or crypto volatility dominates.',
-      'Oil curve shape and bitcoin funding can each drag NAV for months regardless of the spot price story.',
-    ],
-    pedigreeParas: ped(
-      `USCF Investments built its reputation on listed commodity ETPs before crypto became investable at scale. The firm’s infrastructure is energy-markets native, meaning bitcoin is bolted onto a commodity operations stack rather than the other way around.`,
-      `USCF’s broader complex sits in the low billions USD of ETP assets: meaningful in commodities but small versus integrated bank ETF businesses, so WTIB suits a satellite position.`,
-    ),
-    outperfParas: [
-      'Outperforms when oil and bitcoin are <strong>trending independently</strong>: a supply shock or geopolitical premium driving crude while bitcoin trades its own liquidity cycle, macro “reflation + digitization” narratives can lift both, but independence is the diversification pitch.',
-      'Underperforms when dollar liquidity vanishes and every high-beta sleeve sells together; WTIB is not a hedge, favorable tape is trending energy with orderly crypto funding, not <strong>synchronized deleveraging</strong>.',
-    ],
-    officialUrl: 'https://www.uscfinvestments.com/wtib',
-    officialLabel: 'USCF Investments (WTIB)',
-  },
-
   spbc: {
     yahooSymbol: 'SPBC',
     capitalBucketExposurePct: 100,

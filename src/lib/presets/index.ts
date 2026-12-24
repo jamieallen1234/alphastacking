@@ -56,10 +56,7 @@ export const US_ALPHA_STACK_PRESET_ID = 'us-alpha-stack-v2'
 export const CA_ALPHA_STACK_PRESET_ID = 'ca-alpha-stack-v7'
 export const CA_FACTOR_FCMO_PRESET_ID = 'ca-factor-fcmo-v4'
 export const CA_FACTOR_GROWTH_VALUE_PRESET_ID = 'ca-factor-growth-value-v1'
-export const US_RISK_PARITY_PRESET_ID = 'us-risk-parity-v4'
 export const US_LONG_SHORT_EQUITY_PRESET_ID = 'us-long-short-equity-v1'
-export const US_LETF_STACK_2X_PRESET_ID = 'us-letf-stack-2x-v1'
-export const US_LETF_STACK_3X_PRESET_ID = 'us-letf-stack-3x-v1'
 export const US_FOUR_ALPHA_QUADRANTS_PRESET_ID = 'us-four-alpha-quadrants-v1'
 export const CA_FOUR_ALPHA_QUADRANTS_PRESET_ID = 'ca-four-alpha-quadrants-v2'
 export const US_BOND_ALT_PRESET_ID = 'us-bond-alt-v2'
@@ -111,7 +108,8 @@ export const usFactorGrowthValueHoldings: PresetHolding[] = [
 ]
 
 export const usGdeClseBlendHoldings: PresetHolding[] = [
-  { ticker: 'GDE', weightPct: 25, beta: 1.02, blurb: 'Capital-efficient U.S. equity plus gold futures overlay.' },
+  { ticker: 'GDE', weightPct: 15, beta: 1.02, blurb: 'Capital-efficient U.S. equity plus gold futures overlay.' },
+  { ticker: 'SPY', weightPct: 10, beta: 1, blurb: 'Unleveraged S&P 500 exposure alongside the equity and gold stack.' },
   { ticker: 'CLSE', weightPct: 25, beta: 0.6, blurb: 'U.S. long/short equity diversifier.' },
   { ticker: 'SSO', weightPct: 10, beta: 2, blurb: '2× daily S&P 500 leverage sleeve.' },
   { ticker: 'FLSP', weightPct: 10, beta: 0.45, blurb: 'Franklin systematic style premia sleeve.' },
@@ -172,12 +170,13 @@ export const usAlphaStackHoldings: PresetHolding[] = [
   { ticker: 'CLSE', weightPct: 10, beta: 0.6, blurb: 'US long/short equity drawdown buffer.' },
 ]
 
-/** 34 / 30.5 / 30.5 / 5 annual-rebalance: 3x S&P core offset by systematic long/short, EM carry premia, and a catastrophe-bond sleeve. */
+/** Annual rebalance with a leveraged S&P 500 core and four alternatives sleeves. */
 export const uproPremaStackHoldings: PresetHolding[] = [
-  { ticker: 'UPRO', weightPct: 34, beta: 3, blurb: '3x daily S&P 500 — high-conviction leveraged core.' },
-  { ticker: 'FLSP', weightPct: 30.5, beta: 0, blurb: 'Systematic long/short equity and style premia sleeve.' },
-  { ticker: 'FOXY', weightPct: 30.5, beta: 0.05, blurb: 'Systematic EM carry + G10 mean-reversion currency sleeve.' },
-  { ticker: 'ILS', weightPct: 5, beta: 0.05, blurb: 'Catastrophe-bond and insurance-linked-securities sleeve, introducing insured-event risk separate from macro assets.' },
+  { ticker: 'UPRO', weightPct: 33, beta: 3, blurb: '3x daily S&P 500 exposure.' },
+  { ticker: 'IALT', weightPct: 15, beta: 0.35, blurb: 'Systematic alternatives across equity, credit and macro strategies.' },
+  { ticker: 'FLSP', weightPct: 19, beta: 0, blurb: 'Systematic long/short equity and style premia sleeve.' },
+  { ticker: 'ILS', weightPct: 15, beta: 0.05, blurb: 'Catastrophe bonds and other insurance-linked securities earn premiums and can lose principal when covered events trigger payouts.' },
+  { ticker: 'DBMF', weightPct: 18, beta: 0.05, blurb: 'Managed futures across equities, rates, currencies and commodities.' },
 ]
 
 /** 35 / 20 / 15 / 20 / 10 annual-rebalance: USSL + QQQL leveraged core, FINN concentrated momentum, managed futures, market-neutral. Weighted beta ~1.00. */
@@ -189,29 +188,16 @@ export const caAlphaStackHoldings: PresetHolding[] = [
   { ticker: 'PFMN.TO', weightPct: 10, beta: 0.12, blurb: 'Market-neutral long/short equity.' },
 ]
 
-/** 35 / 25 / 20 / 15 / 5 quarterly-rebalance: one holding per macro environment. Weighted beta ~0.83. */
+/** Quarterly rebalance across five sleeves with 35 / 25 / 20 / 15 / 5 target weights. */
 export const us54321Holdings: PresetHolding[] = [
-  { ticker: 'RSST', weightPct: 35, beta: 1.0, blurb: 'Return-stacked 100% S&P 500 + 100% managed futures (Growth environment engine).' },
-  { ticker: 'GDE', weightPct: 25, beta: 1.02, blurb: 'Capital-efficient US equity plus gold futures overlay (Inflation hedge).' },
-  { ticker: 'RSSB', weightPct: 20, beta: 0.80, blurb: 'Return-stacked global stocks + US Treasury bond overlay (Recession ballast).' },
-  { ticker: 'CLSE', weightPct: 15, beta: 0.60, blurb: 'US long/short equity (choppy/sideways environment sleeve).' },
-  { ticker: 'ZROZ', weightPct: 5, beta: -0.35, blurb: '25+ year zero-coupon Treasuries — extreme duration hyper-ballast (deflation spike).' },
-]
-
-/** 55 / 15 / 15 / 15 annual-rebalance: 2x S&P 500 leveraged core with long-duration bond ballast, managed futures, and gold. Weighted beta ~1.06. */
-export const usLetfStack2xHoldings: PresetHolding[] = [
-  { ticker: 'SSO', weightPct: 55, beta: 2, blurb: '2x daily S&P 500 — the leveraged equity core driving amplified growth returns.' },
-  { ticker: 'ZROZ', weightPct: 15, beta: -0.35, blurb: '25+ year zero-coupon Treasuries — long-duration counterweight that spikes in drawdowns and deflation.' },
-  { ticker: 'DBMF', weightPct: 15, beta: 0.05, blurb: 'iMGP managed futures — trend-following CTA that tends flat-to-positive in sustained equity drawdowns.' },
-  { ticker: 'GLD', weightPct: 15, beta: 0.05, blurb: 'SPDR Gold Shares — inflation and real-asset hedge with near-zero equity correlation.' },
-]
-
-/** 40 / 20 / 20 / 20 annual-rebalance: 3x S&P 500 leveraged core with long-duration bond ballast, managed futures, and gold. Weighted beta ~1.15. */
-export const usLetfStack3xHoldings: PresetHolding[] = [
-  { ticker: 'UPRO', weightPct: 40, beta: 3, blurb: '3x daily S&P 500 — the high-conviction leveraged equity core.' },
-  { ticker: 'ZROZ', weightPct: 20, beta: -0.35, blurb: '25+ year zero-coupon Treasuries — long-duration counterweight that spikes in drawdowns and deflation.' },
-  { ticker: 'DBMF', weightPct: 20, beta: 0.05, blurb: 'iMGP managed futures, a trend-following CTA that tends flat-to-positive in sustained equity drawdowns.' },
-  { ticker: 'GLD', weightPct: 20, beta: 0.05, blurb: 'SPDR Gold Shares, an inflation and real-asset hedge with near-zero equity correlation.' },
+  { ticker: 'MATE', weightPct: 35, beta: 1, blurb: 'U.S. large-cap equity stacked with trend-following managed futures.' },
+  { ticker: 'GDE', weightPct: 20, beta: 1.02, blurb: 'U.S. equity plus a gold futures overlay in the inflation sleeve.' },
+  { ticker: 'XLE', weightPct: 5, beta: 0.41, blurb: 'U.S. energy producers add exposure to oil and gas prices alongside GDE.' },
+  { ticker: 'SSO', weightPct: 10, beta: 2, blurb: '2x daily S&P 500 exposure in the equity and income sleeve.' },
+  { ticker: 'CLOA', weightPct: 5, beta: 0, blurb: 'AAA CLOs provide floating-rate credit income.' },
+  { ticker: 'ILS', weightPct: 5, beta: 0.05, blurb: 'Catastrophe bonds earn insurance premiums and can lose principal if events trigger payouts.' },
+  { ticker: 'ORR', weightPct: 15, beta: 0.55, blurb: 'Global long/short equity based on fundamental stock selection.' },
+  { ticker: 'ZROZ', weightPct: 5, beta: -0.35, blurb: 'Long-duration zero-coupon Treasuries are the deflation hedge.' },
 ]
 
 /** 25 / 25 / 20 / 15 / 5 / 5 / 5 buy-and-hold: net-long L/S equity core with capital-efficient international equity overlay and cross-asset diversifiers. Weighted beta ~0.82. */
@@ -223,15 +209,6 @@ export const usLongShortEquityHoldings: PresetHolding[] = [
   { ticker: 'DBMF', weightPct: 5, beta: 0.05, blurb: 'iMGP managed futures — long/short across rates, currencies, and commodities as a cross-asset diversifier.' },
   { ticker: 'HARD', weightPct: 5, beta: 0.2, blurb: 'Simplify systematic L/S commodity futures — commodity long/short sleeve.' },
   { ticker: 'FOXY', weightPct: 5, beta: 0.05, blurb: 'Rareview currency carry and mean-reversion — uncorrelated FX alpha source.' },
-]
-
-/** 40 / 20 / 15 / 15 / 10 buy-and-hold: equity-heavy all-weather via return-stacked capital-efficient wrappers. Weighted beta ~0.946. */
-export const usRiskParityHoldings: PresetHolding[] = [
-  { ticker: 'NTSD', weightPct: 40, beta: 1.6, blurb: '90/60 U.S. large-cap + developed international equity overlay — primary equity engine stacking two regional sleeves per dollar.' },
-  { ticker: 'NTSX', weightPct: 20, beta: 0.9, blurb: '90/60 U.S. equity + mid-duration Treasuries — growth/recession balance with a built-in bond cushion.' },
-  { ticker: 'GDT', weightPct: 15, beta: 0.05, blurb: '90/90 TIPS + gold — explicit inflation protection covering both real rates and monetary inflation.' },
-  { ticker: 'GDE', weightPct: 15, beta: 1.02, blurb: '80/80 U.S. equity + gold overlay — inflation and real-asset hedge alongside equity growth.' },
-  { ticker: 'ZROZ', weightPct: 10, beta: -0.35, blurb: '25+ year zero-coupon Treasuries — maximum-duration deflation ballast.' },
 ]
 
 export const caSsoDglmRgbmArbHoldings: PresetHolding[] = [
@@ -359,7 +336,7 @@ export const PRESET_DEFINITIONS: PresetDefinition[] = [
     cadDenominated: false,
     rebalanceSchedule: 'quarterly',
     holdings: us54321Holdings,
-    extraCacheKeyTags: ['quarterly-rebal', 'rsst-gde-rssb-clse-zroz-v6', 'rssb-vt-agg-proxy-v1', 'rsst-spy-mf-proxy-v1'],
+    extraCacheKeyTags: ['quarterly-rebal', 'mate-gde-xle-sso-cloa-ils-orr-zroz-v8'],
   },
   {
     id: US_UPRO_PREMIA_STACK_PRESET_ID,
@@ -367,7 +344,7 @@ export const PRESET_DEFINITIONS: PresetDefinition[] = [
     cadDenominated: false,
     rebalanceSchedule: 'annual',
     holdings: uproPremaStackHoldings,
-    extraCacheKeyTags: ['annual-rebal', 'upro-flsp-foxy-ils-v3'],
+    extraCacheKeyTags: ['annual-rebal', 'upro-ialt-flsp-ils-dbmf-v5'],
   },
   {
     id: US_INTL_PRESET_ID,
@@ -478,36 +455,12 @@ export const PRESET_DEFINITIONS: PresetDefinition[] = [
     extraCacheKeyTags: ['cad-xsp-bench-vfv-ussl-proxy', 'annual-rebal', 'ussl-qqql-finn-dglm-pfmn-ils-v2'],
   },
   {
-    id: US_LETF_STACK_2X_PRESET_ID,
-    region: 'us',
-    cadDenominated: false,
-    rebalanceSchedule: 'annual',
-    holdings: usLetfStack2xHoldings,
-    extraCacheKeyTags: ['annual-rebal', 'sso-zroz-dbmf-gld-v1'],
-  },
-  {
-    id: US_LETF_STACK_3X_PRESET_ID,
-    region: 'us',
-    cadDenominated: false,
-    rebalanceSchedule: 'annual',
-    holdings: usLetfStack3xHoldings,
-    extraCacheKeyTags: ['annual-rebal', 'upro-zroz-dbmf-gld-v1'],
-  },
-  {
     id: US_LONG_SHORT_EQUITY_PRESET_ID,
     region: 'us',
     cadDenominated: false,
     rebalanceSchedule: 'none',
     holdings: usLongShortEquityHoldings,
     extraCacheKeyTags: ['buy-hold', 'clse-ntsd-wtls-orr-dbmf-hard-foxy-v1'],
-  },
-  {
-    id: US_RISK_PARITY_PRESET_ID,
-    region: 'us',
-    cadDenominated: false,
-    rebalanceSchedule: 'none',
-    holdings: usRiskParityHoldings,
-    extraCacheKeyTags: ['buy-hold', 'ntsd-ntsx-gde-zroz-gdt-v4', 'gdt-tip-gld-proxy-v1'],
   },
   {
     id: CA_SSO_DGLM_RGBM_ARB_PRESET_ID,

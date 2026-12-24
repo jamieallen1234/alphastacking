@@ -27,10 +27,8 @@ export async function GET(req: Request) {
 
   const rangeRaw = (searchParams.get('range') || '1y') as YahooRange
   const range = ALLOWED.includes(rangeRaw) ? rangeRaw : '1y'
-  const forceCad = searchParams.get('currency')?.toUpperCase() === 'CAD'
-
   try {
-    const payload = await getCachedPresetChartForRange(presetId, range, { forceCad })
+    const payload = await getCachedPresetChartForRange(presetId, range)
     // The URL includes the shared chart-model version, so repeat requests can be served by the
     // CDN without allowing an older model response to leak into a newer cache namespace.
     return chartJsonResponse(payload, 'public-day')

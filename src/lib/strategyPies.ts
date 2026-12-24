@@ -45,6 +45,7 @@ const FACTOR_FUNDS: Record<string, string> = {
 
 /** Pure-growth funds (levered / plain index): ticker → index label. */
 const GROWTH_FUNDS: Record<string, string> = {
+  SPY: 'S&P 500',
   SSO: 'S&P 500',
   UPRO: 'S&P 500',
   'USSL.TO': 'S&P 500',
@@ -82,6 +83,8 @@ const ALPHA_FUNDS: Record<string, string> = {
   FOXY: 'Premia/carry',
   IALT: 'Premia/carry',
   DBMF: 'Managed futures',
+  ILS: 'Catastrophe bonds',
+  CLOA: 'Floating-rate credit',
   HARD: 'Global macro',
   'DGLM.TO': 'Global macro',
   'ARB.TO': 'Arbitrage',
@@ -110,6 +113,8 @@ const ALPHA_PHRASE: Record<string, string> = {
   'Long/short': 'long/short equity',
   'Premia/carry': 'systematic premia / carry',
   'Managed futures': 'managed futures (trend)',
+  'Catastrophe bonds': 'catastrophe bonds and insurance-linked securities',
+  'Floating-rate credit': 'AAA floating-rate CLOs',
   'Global macro': 'global macro',
   Arbitrage: 'merger arbitrage',
   Factor: 'equity factor (momentum, value)',
@@ -297,21 +302,11 @@ const CUSTOM_PIE_CONFIG: Record<string, PieConfig> = {
     centerLabel: 'Macro regimes',
     centerSubLabel: '5 environments',
     slices: [
-      { label: 'Growth', weightPct: 35, color: ENV_COLORS.Growth, description: 'RSST: 100% S&P 500 plus 100% managed futures, the growth engine.' },
-      { label: 'Inflation', weightPct: 25, color: ENV_COLORS.Inflation, description: 'GDE: capital-efficient US equity plus a gold overlay, the inflation hedge.' },
-      { label: 'Recession', weightPct: 20, color: ENV_COLORS.Recession, description: 'RSSB: global stocks plus a US Treasury overlay, the recession ballast.' },
-      { label: 'Sideways Chop', weightPct: 15, color: ENV_COLORS['Sideways Chop'], description: 'CLSE: US long/short equity for mean-reverting, range-bound tapes.' },
-      { label: 'Deflation', weightPct: 5, color: ENV_COLORS.Deflation, description: 'ZROZ: 25+ year zero-coupon Treasuries, the deflation ballast.' },
-    ],
-  },
-  'risk-parity': {
-    centerLabel: 'All-Weather',
-    centerSubLabel: '4 quadrants',
-    slices: [
-      { label: 'Growth', weightPct: 40, color: ENV_COLORS.Growth, description: 'NTSD: 90/60 US plus developed-international equity, the growth engine.' },
-      { label: 'Inflation', weightPct: 30, color: ENV_COLORS.Inflation, description: 'GDT (TIPS plus gold) and GDE (equity plus gold), the inflation hedges.' },
-      { label: 'Recession', weightPct: 20, color: ENV_COLORS.Recession, description: 'NTSX: 90/60 US equity plus Treasuries, the recession cushion.' },
-      { label: 'Deflation', weightPct: 10, color: ENV_COLORS.Deflation, description: 'ZROZ: maximum-duration zero-coupon Treasuries, the deflation ballast.' },
+      { label: 'Growth', weightPct: 35, color: ENV_COLORS.Growth, description: 'MATE pairs U.S. large-cap equity with trend-following managed futures.' },
+      { label: 'Inflation', weightPct: 25, color: ENV_COLORS.Inflation, description: 'GDE pairs U.S. equity with gold. XLE adds exposure to energy producers.' },
+      { label: 'Equity & income', weightPct: 20, color: ENV_COLORS.Recession, description: 'SSO adds leveraged U.S. equity. CLOA adds floating-rate credit and ILS adds catastrophe bonds.' },
+      { label: 'Sideways Chop', weightPct: 15, color: ENV_COLORS['Sideways Chop'], description: 'ORR uses fundamental stock selection across a global long/short equity book.' },
+      { label: 'Deflation', weightPct: 5, color: ENV_COLORS.Deflation, description: 'ZROZ holds long-duration zero-coupon Treasuries for exposure to falling yields.' },
     ],
   },
 }

@@ -1,5 +1,12 @@
 import { portfolios } from '@/lib/portfolios'
-import { caFactorGrowthValueHoldings, usFactorGrowthValueHoldings, weightedBeta } from '@/lib/presets'
+import {
+  caFactorGrowthValueHoldings,
+  uproPremaStackHoldings,
+  us54321Holdings,
+  usFactorGrowthValueHoldings,
+  usGdeClseBlendHoldings,
+  weightedBeta,
+} from '@/lib/presets'
 
 export type PortfolioPageKind = 'live' | 'placeholder' | 'stub'
 
@@ -9,11 +16,9 @@ export type PortfolioHubSection =
   | 'buy-hold'           // CA only
   | 'multi-strat'
   | 'return-stacked'
-  | 'letf-2x'
   | 'letf-3x'
   | 'factor'
   | 'trend'
-  | 'risk-parity'
   | 'long-short'
   | 'retirement'
 
@@ -26,11 +31,9 @@ export interface PortfolioHubCategoryDef {
 export const US_PORTFOLIO_CATEGORIES: PortfolioHubCategoryDef[] = [
   { id: 'multi-strat', title: 'Multi-Strat', subtitle: 'Diversified multi-sleeve models balanced across strategies.' },
   { id: 'return-stacked', title: 'Return Stacked', subtitle: 'Capital-efficient sleeves that add alpha without reducing equity exposure.' },
-  { id: 'letf-2x', title: 'LETF 2x', subtitle: '2x leveraged equity core paired with offsetting alternatives.' },
   { id: 'letf-3x', title: 'LETF 3x', subtitle: '3x leveraged equity core — advanced portfolios with amplified risk and return.' },
   { id: 'factor', title: 'Factor', subtitle: 'Equity factor portfolios — momentum, value, and quality.' },
   { id: 'trend', title: 'Trend / CTA', subtitle: 'Managed futures and systematic alternatives as the primary alpha engine.' },
-  { id: 'risk-parity', title: 'Risk Parity', subtitle: 'All-weather diversification across equity, bonds, and real assets.' },
   { id: 'long-short', title: 'Long/Short', subtitle: 'Net-long long/short equity across US and global markets.' },
   { id: 'retirement', title: 'Retirement', subtitle: 'Bond-alternative and balanced-allocation models, each measured against its own benchmark.' },
 ]
@@ -115,9 +118,9 @@ export const usPortfolioRoutes: PortfolioRouteDef[] = [
     rebalance: 'none',
     title: 'US + Gold & Alt Blend',
     description:
-      'Gold-plus-equity core with long/short equity, S&P 500 leverage, style premia, free-cash-flow tilt, and S&P momentum.',
+      'U.S. equity with a gold overlay, long/short equity, and allocations to style premia, free cash flow and momentum.',
     addedAt: '2026-04-25',
-    weightedBeta: 0.928,
+    weightedBeta: weightedBeta(usGdeClseBlendHoldings),
   },
   {
     slug: 'leveraged-premia',
@@ -150,9 +153,9 @@ export const usPortfolioRoutes: PortfolioRouteDef[] = [
     rebalance: 'annual',
     title: 'UPRO Premia Stack',
     badge: 'Advanced',
-    description: '3x S&P 500 core paired with systematic long/short equity and EM currency carry premia.',
+    description: 'A 3x daily S&P 500 core paired with multi-strategy alternatives, systematic premia, catastrophe bonds and managed futures.',
     addedAt: '2026-05-23',
-    weightedBeta: 1.038,
+    weightedBeta: weightedBeta(uproPremaStackHoldings),
   },
   {
     slug: '5-4-3-2-1',
@@ -161,32 +164,9 @@ export const usPortfolioRoutes: PortfolioRouteDef[] = [
     hubSection: 'return-stacked',
     rebalance: 'none',
     title: 'Return Stacked - 5:4:3:2:1',
-    description: 'Five return-stacked ETFs mapped one-to-one to macro regimes: Growth, Inflation, Recession, Mean-reversion, and Deflation.',
+    description: 'U.S. stocks and managed futures anchor the portfolio. The other sleeves hold gold and energy stocks, credit and catastrophe bonds, global long/short equity, and long Treasuries.',
     addedAt: '2026-05-23',
-    weightedBeta: 0.838,
-  },
-  {
-    slug: 'letf-stack-2x',
-    region: 'us',
-    kind: 'live',
-    hubSection: 'letf-2x',
-    rebalance: 'annual',
-    title: 'LETF Stack - 2x',
-    description: '2x S&P 500 leveraged core paired with long-duration Treasuries, managed futures trend-following, and gold for cross-regime balance.',
-    addedAt: '2026-05-24',
-    weightedBeta: 1.063,
-  },
-  {
-    slug: 'letf-stack-3x',
-    region: 'us',
-    kind: 'live',
-    hubSection: 'letf-3x',
-    rebalance: 'annual',
-    title: 'LETF Stack - 3x',
-    badge: 'Advanced',
-    description: '3x S&P 500 leveraged core, advanced, paired with long-duration Treasuries, managed futures trend-following, and gold for cross-regime balance.',
-    addedAt: '2026-05-24',
-    weightedBeta: 1.15,
+    weightedBeta: weightedBeta(us54321Holdings),
   },
   {
     slug: 'long-short-equity',
@@ -198,17 +178,6 @@ export const usPortfolioRoutes: PortfolioRouteDef[] = [
     description: 'Net-long long/short equity across US and global markets, paired with capital-efficient international equity overlay and cross-asset diversifiers in managed futures, commodities, and currencies.',
     addedAt: '2026-05-24',
     weightedBeta: 0.818,
-  },
-  {
-    slug: 'risk-parity',
-    region: 'us',
-    kind: 'live',
-    hubSection: 'risk-parity',
-    rebalance: 'none',
-    title: 'Risk Parity - All Weather',
-    description: 'Equity-heavy all-weather with ~90% equity notional (66% US large-cap, 24% developed international), ~36% bonds (Treasuries, TIPS, long-duration zeros), and ~26% gold via return-stacked capital-efficient wrappers.',
-    addedAt: '2026-05-24',
-    weightedBeta: 0.946,
   },
   {
     slug: 'four-alpha-quadrants',
@@ -439,10 +408,6 @@ export const HUB_SECTION_LABEL: Record<
     heading: 'Return Stacked',
     blurb: 'Capital-efficient sleeves that add alpha without reducing equity exposure.',
   },
-  'letf-2x': {
-    heading: 'LETF 2x',
-    blurb: '2x leveraged equity core paired with offsetting alternatives.',
-  },
   'letf-3x': {
     heading: 'LETF 3x',
     blurb: '3x leveraged equity core — advanced portfolios with amplified risk and return.',
@@ -454,10 +419,6 @@ export const HUB_SECTION_LABEL: Record<
   'trend': {
     heading: 'Trend / CTA',
     blurb: 'Managed futures and systematic alternatives as the primary alpha engine.',
-  },
-  'risk-parity': {
-    heading: 'Risk Parity',
-    blurb: 'All-weather diversification across equity, bonds, and real assets.',
   },
   'long-short': {
     heading: 'Long/Short',

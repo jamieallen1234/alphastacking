@@ -36,10 +36,7 @@ import {
   US_INTL_PRESET_ID,
   US_SIXTY_FORTY_PRESET_ID,
   US_UPRO_PREMIA_STACK_PRESET_ID,
-  US_RISK_PARITY_PRESET_ID,
   US_LONG_SHORT_EQUITY_PRESET_ID,
-  US_LETF_STACK_2X_PRESET_ID,
-  US_LETF_STACK_3X_PRESET_ID,
   getPresetById,
   weightedBeta,
 } from '@/lib/presets'
@@ -91,10 +88,7 @@ const US_SLUG_TO_PRESET_ID: Record<string, string> = {
   'alpha-stack': US_ALPHA_STACK_PRESET_ID,
   'upro-premia-stack': US_UPRO_PREMIA_STACK_PRESET_ID,
   '5-4-3-2-1': US_5_4_3_2_1_PRESET_ID,
-  'risk-parity': US_RISK_PARITY_PRESET_ID,
   'long-short-equity': US_LONG_SHORT_EQUITY_PRESET_ID,
-  'letf-stack-2x': US_LETF_STACK_2X_PRESET_ID,
-  'letf-stack-3x': US_LETF_STACK_3X_PRESET_ID,
   'four-alpha-quadrants': US_FOUR_ALPHA_QUADRANTS_PRESET_ID,
   'us-bond-alternative': US_BOND_ALT_PRESET_ID,
   'us-sixty-forty': US_SIXTY_FORTY_PRESET_ID,
@@ -160,14 +154,14 @@ async function LiveLayout({
   let chart = null
   let errorMessage: string | null = null
   try {
-    chart = await getCachedPresetChart1y(presetId, { forceCad: siteIsCa })
+    chart = await getCachedPresetChart1y(presetId)
   } catch (e) {
     errorMessage = e instanceof Error ? e.message : 'Failed to load chart data'
   }
 
   const fallbackBenchmark = resolvePortfolioBenchmark({
     benchmarkSymbol: preset.benchmarkSymbol,
-    cadDenominated: preset.cadDenominated || siteIsCa,
+    cadDenominated: preset.cadDenominated,
   })
   const chartHeading = `Total return (vs ${chart?.benchmarkLabel ?? fallbackBenchmark.benchmarkLabel})`
   const wb = weightedBeta(preset.holdings)

@@ -96,12 +96,6 @@ const CRYPTO_HUB_LIST: EtfHubListItem[] = [
     usPath('spbc')
   ),
   us(
-    'wtib',
-    'WTIB — USCF Oil Plus Bitcoin Strategy Fund',
-    'Actively managed crude oil and bitcoin futures/ETP exposure with roughly balanced notional sleeves.',
-    usPath('wtib')
-  ),
-  us(
     'btgd',
     'BTGD — STKd 100% Bitcoin & 100% Gold ETF',
     'Stacked ~100% bitcoin and ~100% gold exposure via futures and ETPs (Quantify STKd).',

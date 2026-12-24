@@ -261,18 +261,6 @@ export const ETF_STACK_EXPOSURE_BY_SLUG: Record<string, EtfStackExposureConfig> 
       { symbol: 'ETHA', weightPct: 25 },
     ],
   },
-  /** USCF: actively tilted WTI-style crude + bitcoin; no listed equity sleeve — alpha-only vs blend anchor. */
-  wtib: {
-    components: [
-      { name: 'Crude oil (WTI-linked)', pct: 100, bucket: 'capital', assetClass: 'commodity' },
-      { name: 'Bitcoin futures', pct: 100, bucket: 'alpha', assetClass: 'crypto' },
-    ],
-    capitalMarketBenchmarkSymbol: 'SPY',
-    coreBenchmarkBlend: [
-      { symbol: 'USO', weightPct: 50 },
-      { symbol: 'BTC-USD', weightPct: 50 },
-    ],
-  },
   /** Simplify: 100% S&P 500 equity + ~10% spot bitcoin via ETPs (quarterly rebalance, 25% hard cap). */
   spbc: {
     components: [

@@ -24,10 +24,7 @@ import {
   US_INTL_PRESET_ID,
   US_SIXTY_FORTY_PRESET_ID,
   US_UPRO_PREMIA_STACK_PRESET_ID,
-  US_RISK_PARITY_PRESET_ID,
   US_LONG_SHORT_EQUITY_PRESET_ID,
-  US_LETF_STACK_2X_PRESET_ID,
-  US_LETF_STACK_3X_PRESET_ID,
 } from '@/lib/presets'
 import type { ScorecardPayload } from '@/lib/portfolioHubGrade'
 
@@ -48,10 +45,7 @@ export const HUB_SLUG_TO_PRESET_ID: Record<string, string> = {
   'alpha-stack': US_ALPHA_STACK_PRESET_ID,
   'upro-premia-stack': US_UPRO_PREMIA_STACK_PRESET_ID,
   '5-4-3-2-1': US_5_4_3_2_1_PRESET_ID,
-  'risk-parity': US_RISK_PARITY_PRESET_ID,
   'long-short-equity': US_LONG_SHORT_EQUITY_PRESET_ID,
-  'letf-stack-2x': US_LETF_STACK_2X_PRESET_ID,
-  'letf-stack-3x': US_LETF_STACK_3X_PRESET_ID,
   'four-alpha-quadrants': US_FOUR_ALPHA_QUADRANTS_PRESET_ID,
   'ca-international': CA_INTL_PRESET_ID,
   'ca-core-buy-hold': CA_CORE_BH_PRESET_ID,
@@ -90,15 +84,13 @@ function toScorecardPayload(p: {
  * One preset's Yahoo fetch failing (rate limiting, a transient outage) must not fail the whole
  * hub page's static prerender — skip that slug's card rather than rejecting the entire batch.
  */
-export async function loadPortfolioHubAlphaBySlug(
-  edition: 'us' | 'ca' = 'us'
-): Promise<Record<string, PortfolioHubSlugData>> {
+export async function loadPortfolioHubAlphaBySlug(): Promise<Record<string, PortfolioHubSlugData>> {
   const entries = await Promise.all(
     Object.entries(HUB_SLUG_TO_PRESET_ID).map(async ([slug, presetId]) => {
       try {
         const [p1y, pMax] = await Promise.all([
-          getCachedPresetChart1y(presetId, { forceCad: edition === 'ca' }),
-          getCachedPresetChartMax(presetId, { forceCad: edition === 'ca' }),
+          getCachedPresetChart1y(presetId),
+          getCachedPresetChartMax(presetId),
         ])
         const data: PortfolioHubSlugData = {
           excessAlphaPercent: p1y.excessAlphaPercent ?? null,

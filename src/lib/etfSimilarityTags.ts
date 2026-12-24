@@ -71,7 +71,6 @@ export const ETF_SIMILARITY_TAGS_BY_SLUG_US: Record<string, EtfSimilarityTagBund
   ooqb: bundle(['us', 'large_cap', 'growth', 'return_stacked', '2x_leveraged'], ['bitcoin'], 'sleeve'),
   oosb: bundle(['us', 'large_cap', 'return_stacked', '2x_leveraged'], ['bitcoin'], 'sleeve'),
   begs: bundle(['bitcoin', 'ethereum', 'return_stacked', '2x_leveraged'], ['gold', 'silver'], 'sleeve'),
-  wtib: bundle(['commodity_energy', 'return_stacked', '2x_leveraged'], ['bitcoin'], 'sleeve'),
   /** 100% S&P 500 + ~10% bitcoin overlay = ~110% gross, effectively unleveraged; no multiple tag. */
   spbc: bundle(['us', 'large_cap', 'return_stacked'], ['bitcoin'], 'sleeve'),
 

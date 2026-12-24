@@ -9,6 +9,7 @@ export type PortfolioUsEtfHubBase = '/us-etfs' | '/ca/us-etfs'
  */
 const OFFICIAL_ETF_HOME: Record<string, string> = {
   SPY: 'https://www.ssga.com/us/en/intermediary/etfs/funds/spdr-sp-500-etf-trust-spy',
+  XLE: 'https://www.ssga.com/us/en/intermediary/etfs/state-street-energy-select-sector-spdr-etf-xle',
   EFA: 'https://www.ishares.com/us/products/239516/ishares-msci-eafe-etf',
   SPDW: 'https://www.ssga.com/us/en/intermediary/etfs/funds/spdr-portfolio-developed-world-ex-us-etf-spdw',
   QQQ: 'https://www.invesco.com/us/financial-products/etfs/product-detail?audienceType=Individual&ticker=QQQ',

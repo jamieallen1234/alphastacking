@@ -196,14 +196,6 @@ export const US_ETF_DYNAMIC_EFFICIENCY: Record<string, EtfDynamicEfficiencyDef> 
     },
     footnotes: [EFFICIENCY_PROVISIONAL_FOOTNOTE],
   },
-  wtib: {
-    alpha: {
-      tooltip: alphaEfficiencyStackedTooltip(
-        'WTIB holds oil and bitcoin futures/ETP exposure in one fund with no separate listed equity sleeve. The grade scores the non-equity stack versus a crude/bitcoin blend anchor and hurdle rates.'
-      ),
-    },
-    footnotes: [EFFICIENCY_PROVISIONAL_FOOTNOTE],
-  },
   spbc: {
     capital: {
       tooltip: capitalEfficiencyTooltip(

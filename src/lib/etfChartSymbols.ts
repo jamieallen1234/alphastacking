@@ -8,7 +8,6 @@ export const ETF_CHART_SYMBOLS = [
   'OOQB',
   'OOSB',
   'RSSX',
-  'WTIB',
   'MATE',
   'RSBT',
   'RSST',

@@ -59,7 +59,6 @@ export const CHART_STACK_PRODUCT_PROXY_LEGS: Record<string, ProxyDef> = {
   OOQB: { legs: ['QQQ', 'BITO'] },
   OOSB: { legs: ['SPY', 'BITO'] },
   RSSX: { legs: ['SPY', 'BITO', 'GLD'] },
-  WTIB: { legs: ['USO', 'BITO'] },
   /** Pre-listing: 50% cash-flow "cash cows" value + 50% quality-GARP blend; extends joint history before VFLO's inception. */
   VFLO: { legs: [{ blend: [{ symbol: 'COWZ', weight: 0.5 }, { symbol: 'GARP', weight: 0.5 }] }] },
   /** Pre-listing: use VFLO's U.S. free-cash-flow equity exposure for RNIN. */

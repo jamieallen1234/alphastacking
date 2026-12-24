@@ -53,13 +53,13 @@ function resolveGrade(route: PortfolioRouteDef, data: PortfolioHubSlugData | und
 function benchmarkLabel(
   route: PortfolioRouteDef,
   data: PortfolioHubSlugData | undefined,
-  edition: PortfoliosHubEdition
 ): string {
   if (data?.benchmarkLabel) return data.benchmarkLabel
   const presetId = HUB_SLUG_TO_PRESET_ID[route.slug]
-  const presetBenchmark = presetId ? getPresetById(presetId)?.benchmarkSymbol : undefined
+  const preset = presetId ? getPresetById(presetId) : undefined
+  const cadDenominated = preset?.cadDenominated ?? route.region === 'ca'
   return portfolioBenchmarkLabel(
-    presetBenchmark ?? (edition === 'ca' ? CAD_SPY_PROXY_SYMBOL : 'SPY')
+    preset?.benchmarkSymbol ?? (cadDenominated ? CAD_SPY_PROXY_SYMBOL : 'SPY')
   )
 }
 
@@ -86,7 +86,6 @@ function portfolioGrid(
   routes: PortfolioRouteDef[],
   hrefFor: (slug: string) => string,
   hubDataBySlug: Record<string, PortfolioHubSlugData>,
-  edition: PortfoliosHubEdition,
 ) {
   return (
     <div className={styles.grid}>
@@ -94,7 +93,7 @@ function portfolioGrid(
         const data = hubDataBySlug[p.slug]
         const alpha = data?.excessAlphaPercent ?? null
         const grade = resolveGrade(p, data)
-        const benchmark = benchmarkLabel(p, data, edition)
+        const benchmark = benchmarkLabel(p, data)
         return (
           <Link
             key={p.slug}
@@ -186,7 +185,7 @@ export default function PortfoliosHub({ edition, hubDataBySlug }: PortfoliosHubP
                       return (
                         <div key={rb} className={styles.rebalanceSubsection}>
                           <h3 className={styles.subsectionHeading}>{REBALANCE_LABEL[rb]}</h3>
-                          {portfolioGrid(group, (slug) => `/portfolios/${slug}`, hubDataBySlug, edition)}
+                          {portfolioGrid(group, (slug) => `/portfolios/${slug}`, hubDataBySlug)}
                         </div>
                       )
                     })}
@@ -202,7 +201,6 @@ export default function PortfoliosHub({ edition, hubDataBySlug }: PortfoliosHubP
                       sortByGradeThenDate(live, hubDataBySlug),
                       (slug) => `/portfolios/${slug}`,
                       hubDataBySlug,
-                      edition,
                     )}
                   </>
                 )}
@@ -259,7 +257,7 @@ export default function PortfoliosHub({ edition, hubDataBySlug }: PortfoliosHubP
                     return (
                       <div key={rb} className={styles.rebalanceSubsection}>
                         <h3 className={styles.subsectionHeading}>{REBALANCE_LABEL[rb]}</h3>
-                        {portfolioGrid(group, (slug) => `/ca/portfolios/${slug}`, hubDataBySlug, edition)}
+                        {portfolioGrid(group, (slug) => `/ca/portfolios/${slug}`, hubDataBySlug)}
                       </div>
                     )
                   })}
@@ -275,7 +273,6 @@ export default function PortfoliosHub({ edition, hubDataBySlug }: PortfoliosHubP
                     sortByGradeThenDate(live, hubDataBySlug),
                     (slug) => `/ca/portfolios/${slug}`,
                     hubDataBySlug,
-                    edition,
                   )}
                 </>
               )}
@@ -317,7 +314,7 @@ export default function PortfoliosHub({ edition, hubDataBySlug }: PortfoliosHubP
                     return (
                       <div key={rb} className={styles.rebalanceSubsection}>
                         <h3 className={styles.subsectionHeading}>{REBALANCE_LABEL[rb]}</h3>
-                        {portfolioGrid(group, (slug) => `/ca/portfolios/${slug}`, hubDataBySlug, edition)}
+                        {portfolioGrid(group, (slug) => `/ca/portfolios/${slug}`, hubDataBySlug)}
                       </div>
                     )
                   })}
@@ -333,7 +330,6 @@ export default function PortfoliosHub({ edition, hubDataBySlug }: PortfoliosHubP
                     sortByGradeThenDate(live, hubDataBySlug),
                     (slug) => `/ca/portfolios/${slug}`,
                     hubDataBySlug,
-                    edition,
                   )}
                 </>
               )}

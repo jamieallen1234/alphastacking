@@ -10,6 +10,6 @@ export const metadata = {
 }
 
 export default async function PortfoliosHubPage() {
-  const hubDataBySlug = await loadPortfolioHubAlphaBySlug('us')
+  const hubDataBySlug = await loadPortfolioHubAlphaBySlug()
   return <PortfoliosHub edition="us" hubDataBySlug={hubDataBySlug} />
 }

@@ -6,11 +6,6 @@ import { PRESET_CHART_CACHE_VERSION } from '@/lib/presetChartCacheVersion'
 
 const DAY = 86400
 
-export interface PresetChartOptions {
-  /** Report a US preset in CAD, used by the Canadian edition. Canadian presets are always CAD. */
-  forceCad?: boolean
-}
-
 /**
  * Stable fingerprint of every chart-affecting preset setting. Passed into `unstable_cache` as a
  * cache-key argument so editing holdings, currency, rebalancing, or benchmark settings
@@ -39,68 +34,48 @@ const _cachedPresetChart = unstable_cache(
     presetId: string,
     range: YahooRange,
     _holdingsSignature: string,
-    cadDenominated: boolean
   ) => {
     // The signature is intentionally an argument so it participates in the cache key.
     void _holdingsSignature
     const preset = mustPreset(presetId)
-    return computePresetChart(preset, range, cadDenominated)
+    return computePresetChart(preset, range)
   },
   ['preset-chart', PRESET_CHART_CACHE_VERSION],
   { revalidate: DAY }
 )
 
-export function getCachedPresetChart1y(presetId: string, options?: PresetChartOptions) {
-  const preset = mustPreset(presetId)
-  return _cachedPresetChart(
-    presetId,
-    '1y',
-    presetHoldingsSignature(preset),
-    preset.cadDenominated || options?.forceCad === true
-  )
+export function getCachedPresetChart1y(presetId: string) {
+  return getCachedPresetChartForRange(presetId, '1y')
 }
 
-export function getCachedPresetChartMax(presetId: string, options?: PresetChartOptions) {
-  const preset = mustPreset(presetId)
-  return _cachedPresetChart(
-    presetId,
-    'max',
-    presetHoldingsSignature(preset),
-    preset.cadDenominated || options?.forceCad === true
-  )
+export function getCachedPresetChartMax(presetId: string) {
+  return getCachedPresetChartForRange(presetId, 'max')
 }
 
 export function getCachedPresetChartForRange(
   presetId: string,
   range: YahooRange,
-  options?: PresetChartOptions
 ) {
   const preset = mustPreset(presetId)
-  return _cachedPresetChart(
-    presetId,
-    range,
-    presetHoldingsSignature(preset),
-    preset.cadDenominated || options?.forceCad === true
-  )
+  return _cachedPresetChart(presetId, range, presetHoldingsSignature(preset))
 }
 
 /** Uncached compute path — kept for callers that explicitly need a fresh fetch. */
 export function computeUncachedPresetChart(presetId: string, range: YahooRange) {
   const preset = mustPreset(presetId)
-  return computePresetChart(preset, range, preset.cadDenominated)
+  return computePresetChart(preset, range)
 }
 
 function computePresetChart(
   preset: PresetDefinition,
   range: YahooRange,
-  cadDenominated: boolean
 ) {
   return computePortfolioChart({
     symbols: presetSymbols(preset),
     weights: presetWeights(preset),
     range,
     benchmarkSymbol: preset.benchmarkSymbol,
-    cadDenominated,
+    cadDenominated: preset.cadDenominated,
     rebalanceSchedule: preset.rebalanceSchedule,
   })
 }

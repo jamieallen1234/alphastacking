@@ -33,6 +33,8 @@ const EXPOSURE_BY_TICKER: Record<string, ExposureModel> = {
   'HEQL.TO': { longEquityPct: 125, shortEquityPct: 0, alphaPct: 0 },
 
   // Long-only equity sleeves
+  SPY: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
+  XLE: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
   QQQ: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
   SPMO: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
   VFLO: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
@@ -66,7 +68,6 @@ const EXPOSURE_BY_TICKER: Record<string, ExposureModel> = {
   // Dual non-equity stacks (no listed equity sleeve): 0% equity, 100% + 100% → 200% gross alpha & alts.
   BTGD: { longEquityPct: 0, shortEquityPct: 0, alphaPct: 200 },
   BEGS: { longEquityPct: 0, shortEquityPct: 0, alphaPct: 200 },
-  WTIB: { longEquityPct: 0, shortEquityPct: 0, alphaPct: 200 },
   'RGBM.TO': { longEquityPct: 50, shortEquityPct: 0, alphaPct: 150 },
 
   // Long/short style assumptions
@@ -87,6 +88,8 @@ const EXPOSURE_BY_TICKER: Record<string, ExposureModel> = {
   // Alternatives / macro / arb
   FLSP: { longEquityPct: 0, shortEquityPct: 0, alphaPct: 100 },
   IALT: { longEquityPct: 0, shortEquityPct: 0, alphaPct: 100 },
+  ILS: { longEquityPct: 0, shortEquityPct: 0, alphaPct: 100 },
+  CLOA: { longEquityPct: 0, shortEquityPct: 0, alphaPct: 100 },
   ASGM: { longEquityPct: 50, shortEquityPct: 0, alphaPct: 100 },
   HFGM: { longEquityPct: 50, shortEquityPct: 0, alphaPct: 100 },
   HARD: { longEquityPct: 0, shortEquityPct: 0, alphaPct: 100 },

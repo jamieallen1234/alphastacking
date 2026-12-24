@@ -1,4 +1,5 @@
 import { CA_ETF_DYNAMIC_REGISTRY, US_ETF_DYNAMIC_REGISTRY } from '@/lib/etfDynamicRegistry'
+import { GATR_PREDECESSOR_SYMBOL } from '@/lib/gatrPredecessorHistory'
 import {
   ETF_STACK_EXPOSURE_BY_SLUG,
   type EtfStackExposureConfig,
@@ -63,6 +64,8 @@ export const CHART_STACK_PRODUCT_PROXY_LEGS: Record<string, ProxyDef> = {
   VFLO: { legs: [{ blend: [{ symbol: 'COWZ', weight: 0.5 }, { symbol: 'GARP', weight: 0.5 }] }] },
   /** Pre-listing: use VFLO's U.S. free-cash-flow equity exposure for RNIN. */
   RNIN: { legs: ['VFLO'], grossExposurePct: 100 },
+  /** The converted mutual fund's reported returns already reflect its expenses. */
+  GATR: { legs: [GATR_PREDECESSOR_SYMBOL], grossExposurePct: 100 },
   /** Pre-listing: same US momentum-factor strategy (Fidelity U.S. Momentum vs S&P 500 Momentum); extends joint history before FCMO.NE's inception. */
   'FCMO.NE': { legs: ['SPMO'] },
   /** Pre-listing: Canadian-listed global technology ETF used for FINN's innovation-heavy global equity sleeve. */

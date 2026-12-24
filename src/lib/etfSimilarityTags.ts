@@ -113,6 +113,7 @@ export const ETF_SIMILARITY_TAGS_BY_SLUG_US: Record<string, EtfSimilarityTagBund
   attr: bundle(['us', 'large_cap', 'tail_risk'], ['tail_risk'], 'manual'),
   vamo: bundle(['us', 'large_cap', 'value', 'momentum', 'long_short', 'tactical_hedge'], [], 'manual'),
   clse: bundle(['us', 'large_cap', 'long_short'], [], 'manual'),
+  gatr: bundle(['us', 'small_cap', 'mid_cap', 'value', 'long_short', 'active'], [], 'manual'),
   orr: bundle(['global', 'long_short'], [], 'manual'),
   wtls: bundle(['us', 'large_cap', 'long_short'], ['long_short'], 'sleeve'),
   mrgr: bundle(['arbitrage'], [], 'seeded'),

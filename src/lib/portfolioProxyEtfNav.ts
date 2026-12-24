@@ -20,6 +20,7 @@ const OFFICIAL_ETF_HOME: Record<string, string> = {
   'HEQT.TO': 'https://www.globalx.ca/product/heqt',
   'HPR.TO': 'https://www.globalx.ca/product/hpr',
   CBYYX: 'https://www.sec.gov/Archives/edgar/data/2042316/000119312526082581/f44286d1.htm',
+  GATRX: 'https://www.sec.gov/Archives/edgar/data/864230/000158064226006009/gatorcaplongshort497.htm',
 }
 
 /** Current TSX symbol for the BetaPro Nasdaq-100 2x Daily Bull ETF. */

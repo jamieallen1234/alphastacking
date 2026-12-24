@@ -301,6 +301,14 @@ export default function EtfDynamicPageLayout({
             <p key={i}>{p}</p>
           )
         )}
+        {slug === 'caos' ? (
+          <p>
+            <Link href={`${hubBase}/attr`}>ATTR (Arin Tactical Tail Risk ETF)</Link> is an alternative
+            for investors who want <strong>tactical U.S. equity exposure</strong> alongside crash protection.
+            ATTR can invest in CAOS and adjusts its own equity exposure as markets fall and recover.
+            CAOS pairs S&amp;P 500 options with short-term collateral.
+          </p>
+        ) : null}
       </div>
 
       {(() => {

@@ -199,6 +199,16 @@ function SyntheticModelingLine({
       )
     case 'stacked_product_proxy':
     case 'stacked_product_proxy_preinception': {
+      if (m.slotSymbol.toUpperCase() === 'GATR' && m.stackedProxySpliced) {
+        return (
+          <p key={`gatr-${m.firstRealNyDay}`} className={styles.disclaimerDetail}>
+            Before {when}, the chart uses adjusted prices from{' '}
+            <ProxyLink ticker="GATRX" hubBase={hubBase}>GATRX</ProxyLink>, the predecessor mutual fund.
+            It uses rebased{' '}
+            <ProxyLink ticker="GATR" hubBase={hubBase}>GATR</ProxyLink> ETF prices from {when}.
+          </p>
+        )
+      }
       if (m.slotSymbol.toUpperCase() === 'ILS') {
         return (
           <p key={`ils-${m.firstRealNyDay}`} className={styles.disclaimerDetail}>

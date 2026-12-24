@@ -7,6 +7,8 @@ import {
 } from '@/lib/yahooFinance'
 import { CAD_SPY_PROXY_SYMBOL } from '@/lib/cadUsdConversion'
 import { isAllowedEtfChartSymbol, type EtfChartYahooSymbol } from '@/lib/etfChartSymbols'
+import { fetchGatrPredecessorHistory, GATR_LISTING_SEC, GATR_PREDECESSOR_START_SEC } from '@/lib/gatrPredecessorHistory'
+import { buildPreInceptionProductStackMerge } from '@/lib/syntheticProxyMerge'
 
 const DAY = 86400
 const START_NOTIONAL = 10_000
@@ -22,6 +24,8 @@ export interface EtfChartPayload {
   beta1y: number | null
   /** Yahoo first session (unix sec); drives disabling long chart ranges for new listings. */
   firstListedTsSec: number | null
+  /** Start of documented predecessor history when the chart includes a fund conversion. */
+  historyStartTsSec?: number
 }
 
 /** Default benchmark for beta: CAD-listed → CAD-hedged S&P 500 proxy ({@link CAD_SPY_PROXY_SYMBOL}), else SPY. */
@@ -64,19 +68,27 @@ async function buildEtfChartPayload(
   betaBenchmarkSymbol: string
 ): Promise<EtfChartPayload> {
   let effectiveRange: YahooRange = range
-  let series: PriceSeries
+  let listedSeries: PriceSeries
+  const hasPredecessor = yahooSymbol === 'GATR'
+  const listedWindow = hasPredecessor
+    ? { fromSec: GATR_LISTING_SEC, toSec: Math.floor(Date.now() / 1000) }
+    : undefined
   try {
-    series = await fetchDailySeries(yahooSymbol, range)
+    listedSeries = await fetchDailySeries(yahooSymbol, range, listedWindow)
   } catch (err) {
     if (range === 'max' || !isRecoverableEmptySeriesError(err)) throw err
-    series = await fetchDailySeries(yahooSymbol, 'max')
+    listedSeries = await fetchDailySeries(yahooSymbol, 'max', listedWindow)
     effectiveRange = 'max'
   }
   const benchmark = betaBenchmarkSymbol.trim().toUpperCase() || defaultBetaBenchmarkForSymbol(yahooSymbol)
-  const [benchmarkSeries, firstListedTsSec] = await Promise.all([
+  const [benchmarkSeries, firstListedTsSec, predecessor] = await Promise.all([
     fetchDailySeries(benchmark, '1y'),
     fetchFirstTradeDateSec(yahooSymbol).catch((): null => null),
+    hasPredecessor ? fetchGatrPredecessorHistory(effectiveRange).catch(() => null) : null,
   ])
+  const series = predecessor
+    ? buildPreInceptionProductStackMerge(listedSeries, [predecessor], { grossExposurePct: 100 }).series
+    : listedSeries
 
   const first = series.prices[0]
   const last = series.prices[series.prices.length - 1]
@@ -84,7 +96,7 @@ async function buildEtfChartPayload(
   const values =
     first && first > 0 ? series.prices.map((p) => (p / first) * START_NOTIONAL) : []
 
-  const beta1y = computeBetaVsBenchmark(series, benchmarkSeries)
+  const beta1y = computeBetaVsBenchmark(listedSeries, benchmarkSeries)
 
   return {
     symbol: series.symbol,
@@ -95,6 +107,7 @@ async function buildEtfChartPayload(
     totalReturnPercent: first && last && first > 0 ? ((last / first - 1) * 100) : null,
     beta1y,
     firstListedTsSec,
+    ...(predecessor ? { historyStartTsSec: GATR_PREDECESSOR_START_SEC } : {}),
   }
 }
 

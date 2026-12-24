@@ -43,6 +43,11 @@ import {
   resolveProxyDef,
 } from '@/lib/portfolioChartProxyLegs'
 import {
+  fetchGatrPredecessorHistory,
+  GATR_PREDECESSOR_START_SEC,
+  GATR_PREDECESSOR_SYMBOL,
+} from '@/lib/gatrPredecessorHistory'
+import {
   CAD_SPY_PROXY_SYMBOL,
   CAD_UNHEDGED_NASDAQ_PROXY_SYMBOL,
   CAD_UNHEDGED_SP500_PROXY_SYMBOL,
@@ -221,6 +226,7 @@ export async function computePortfolioChart(params: {
 
   const initialFirstTrades = await Promise.all(
     symbols.map((s, i) => {
+      if (upper[i] === 'GATR') return GATR_PREDECESSOR_START_SEC
       const proxyDef = resolveProxyDef(s)
       if (proxyDef) {
         const leafSyms = collectProxyLeafSymbols(proxyDef)
@@ -327,9 +333,16 @@ export async function computePortfolioChart(params: {
   const proxyLegBySym = new Map<string, PriceSeries>()
   if (proxyLegList.length > 0) {
     const proxyFetched = await Promise.all(
-      proxyLegList.map((sym) => fetchDailySeries(sym, range, proxyHistoryWindow))
+      proxyLegList.map((sym) =>
+        sym === GATR_PREDECESSOR_SYMBOL
+          ? fetchGatrPredecessorHistory(range).catch(() => null)
+          : fetchDailySeries(sym, range, proxyHistoryWindow)
+      )
     )
-    proxyLegList.forEach((sym, i) => proxyLegBySym.set(sym.toUpperCase(), proxyFetched[i]!))
+    proxyLegList.forEach((sym, i) => {
+      const series = proxyFetched[i]
+      if (series) proxyLegBySym.set(sym, series)
+    })
   }
 
   const proxyMapForTarget = (targetSymbol: string): Map<string, PriceSeries> => {
@@ -534,9 +547,18 @@ export async function computePortfolioChart(params: {
       ? seriesInCad(benchmarkFetchSymbol, benchSeries)
       : benchSeries
 
-  const effectiveStartSec = Math.max(...slotFirstTradeSec)
-  const limitingIdx = slotFirstTradeSec.indexOf(effectiveStartSec)
-  const limitingSymbol = symbols[limitingIdx]!
+  const holdingStartSec = Math.max(...slotFirstTradeSec)
+  // The GATRX record can start before the benchmark's first available bar.
+  const benchmarkFirst = benchmarkSeriesForChart.timestamps[0]
+  const benchmarkStartSec =
+    range === 'max' && upper.includes('GATR') && benchmarkFirst != null
+      ? Date.parse(`${nyTradingDayKey(benchmarkFirst)}T05:00:00Z`) / 1000
+      : holdingStartSec
+  const effectiveStartSec = Math.max(holdingStartSec, benchmarkStartSec)
+  const limitingSymbol =
+    benchmarkStartSec > holdingStartSec
+      ? benchmarkSymbol
+      : symbols[slotFirstTradeSec.indexOf(holdingStartSec)]!
 
   const clipped = seriesMut.map((s) => clipSeriesFromTime(s, effectiveStartSec))
   const benchClipped = clipSeriesFromTime(benchmarkSeriesForChart, effectiveStartSec)

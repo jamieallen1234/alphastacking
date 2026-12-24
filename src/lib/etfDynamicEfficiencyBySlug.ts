@@ -448,6 +448,13 @@ export const US_ETF_DYNAMIC_EFFICIENCY: Record<string, EtfDynamicEfficiencyDef> 
       ),
     },
   },
+  gatr: {
+    capital: {
+      tooltip: capitalEfficiencyTooltip(
+        'GATR runs a net-long book of small- and mid-cap stocks with single-name shorts and a financials tilt. Capital efficiency compares live ETF returns with SPY.'
+      ),
+    },
+  },
   orr: {
     capital: {
       tooltip: capitalEfficiencyTooltip(

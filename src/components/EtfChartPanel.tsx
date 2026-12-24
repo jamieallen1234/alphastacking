@@ -69,7 +69,10 @@ export default function EtfChartPanel({ symbol, initialPayload }: EtfChartPanelP
         <div className={styles.rangeRow}>
           <span className={styles.rangeLabel}>Range</span>
           {RANGES.map(({ range, label }) => {
-            const unavailable = rangeNotYetAvailable(range, payload.firstListedTsSec ?? null)
+            const unavailable = rangeNotYetAvailable(
+              range,
+              payload.historyStartTsSec ?? payload.firstListedTsSec ?? null
+            )
             return (
               <button
                 key={range}

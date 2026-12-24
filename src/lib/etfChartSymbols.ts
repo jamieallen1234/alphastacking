@@ -46,6 +46,7 @@ export const ETF_CHART_SYMBOLS = [
   'KMLM',
   'MEMA',
   'CLSE',
+  'GATR',
   'VAMO',
   'MRGR',
   'HARD',

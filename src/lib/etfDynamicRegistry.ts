@@ -1329,6 +1329,53 @@ export const US_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
     officialLabel: 'KraneShares (KMLM)',
   },
 
+  gatr: {
+    yahooSymbol: 'GATR',
+    hubCategoryId: 'long-short',
+    badge: 'Long/short',
+    h1Title: 'GATR - Gator Capital Long/Short ETF',
+    displayTicker: 'GATR',
+    issuer: 'Gator Capital Management',
+    inception: 'Dec 14, 2026',
+    addedToSite: '2026-12-24',
+    structure: 'Active small- and mid-cap long/short equity',
+    mer: '3.00% gross',
+    aum: 'See issuer',
+    pageTitle: 'GATR ETF - Alpha Stacking',
+    description:
+      'Gator Capital Long/Short ETF (GATR) runs a net-long small- and mid-cap equity book with single-name shorts. Its predecessor mutual fund traded as GATRX.',
+    contentFormat: 'html',
+    lede:
+      'GATR is a <strong>long/short equity ETF</strong> that runs a <strong>net-long small- and mid-cap book</strong> with a tilt toward financials. The managers use individual shorts to express downside views.',
+    strategyParas: [
+      'Bottom-up research drives both books. The fund typically owns 40–60 longs with favorable upside relative to downside and shorts 20–40 names with identifiable business headwinds. Net exposure moves with the opportunities the managers find.',
+      '<strong>Financials and real estate</strong> can account for a substantial share of the portfolio. Credit losses, funding costs, and regulation can drive several positions at once. Dividends paid on short positions and financing costs also affect realized returns.',
+    ],
+    pedigreeParas: ped(
+      '<strong>Gator Capital Management</strong> advised the predecessor mutual fund and continues to advise the ETF. Derek Pilecki has managed the strategy since November 2017, and Christopher Pilecki joined as co-manager in May 2018.',
+      'The predecessor mutual fund began in 1992. It traded as COAGX before changing its ticker to GATRX in 2025. It converted to GATR, which began trading on NYSE Arca on December 14, 2026.'
+    ),
+    outperfParas: [
+      'Favorable tape: <strong>small- and mid-cap stock selection pays</strong> as improving lenders rerate and shorts with deteriorating fundamentals lag.',
+      'Hostile tape: <strong>small- and mid-cap stock selection gets swamped</strong> as a broad credit shock hits the long book or a sharp relief rally squeezes the shorts.',
+    ],
+    chartHeadingLabel: 'GATR and predecessor total return',
+    belowChart:
+      'Before December 14, 2026, the chart uses adjusted prices from GATRX, the predecessor mutual fund formerly called COAGX. GATR ETF trading history takes over from the first available listed close. The two series are rebased at the handoff.',
+    officialUrl: 'https://gatoretf.com/',
+    officialLabel: 'Gator Capital (GATR)',
+    sources: [
+      {
+        label: 'SEC summary prospectus (GATR)',
+        url: 'https://www.sec.gov/Archives/edgar/data/2149674/000158064226007950/gator-clsf_sumpro.htm',
+      },
+      {
+        label: 'Gator Capital mutual fund conversion announcement',
+        url: 'https://blog.gatorcapital.com/news/gator-capital-management-completesconversion-of-long/',
+      },
+    ],
+  },
+
   mema: {
     yahooSymbol: 'MEMA',
     betaBenchmarkSymbol: 'EEM',

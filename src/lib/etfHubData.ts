@@ -351,6 +351,12 @@ export const ETF_HUB_US: Record<EtfHubCategoryId, EtfHubListItem[]> = {
   ],
   'long-short': [
     us(
+      'gatr',
+      'GATR - Gator Capital Long/Short ETF',
+      'Long-biased small- and mid-cap equity with single-name shorts and a financials tilt.',
+      usPath('gatr')
+    ),
+    us(
       'clse',
       'CLSE — Convergence Long/Short Equity ETF',
       'Actively managed long/short U.S. equity (Convergence Investment Partners).',

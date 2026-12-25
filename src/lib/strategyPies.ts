@@ -306,7 +306,7 @@ const CUSTOM_PIE_CONFIG: Record<string, PieConfig> = {
     centerSubLabel: '5 environments',
     slices: [
       { label: 'Growth', weightPct: 35, color: ENV_COLORS.Growth, description: 'MATE pairs U.S. large-cap equity with trend-following managed futures.' },
-      { label: 'Inflation', weightPct: 25, color: ENV_COLORS.Inflation, description: 'GDE pairs U.S. equity with gold. XLE adds exposure to energy producers.' },
+      { label: 'Inflation', weightPct: 25, color: ENV_COLORS.Inflation, description: 'The portfolio puts 15% in GDE for U.S. stocks and gold futures and 10% in XLE for energy producers.' },
       { label: 'Equity & income', weightPct: 20, color: ENV_COLORS.Recession, description: 'SSO adds leveraged U.S. equity. CLOA adds floating-rate credit and ILS adds catastrophe bonds.' },
       { label: 'Sideways Chop', weightPct: 15, color: ENV_COLORS['Sideways Chop'], description: 'ORR uses fundamental stock selection across a global long/short equity book.' },
       { label: 'Deflation', weightPct: 5, color: ENV_COLORS.Deflation, description: 'ZROZ holds long-duration zero-coupon Treasuries for exposure to falling yields.' },

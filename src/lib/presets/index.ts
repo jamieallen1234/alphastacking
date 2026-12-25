@@ -41,8 +41,8 @@ export function presetWeights(p: PresetDefinition): number[] {
 }
 
 // -------------------- Preset IDs --------------------
-export const US_5_4_3_2_1_PRESET_ID = 'us-5-4-3-2-1-v6'
-export const US_UPRO_PREMIA_STACK_PRESET_ID = 'us-upro-premia-stack-v2'
+export const US_5_4_3_2_1_PRESET_ID = 'us-5-4-3-2-1-v7'
+export const US_PREMIA_STACK_PRESET_ID = 'us-premia-stack-v3'
 export const US_INTL_PRESET_ID = 'us-intl-v2'
 export const US_ADVANCED_PRESET_ID = 'us-advanced-v1'
 export const US_CORE_BH_PRESET_ID = 'us-core-bh-v4'
@@ -161,13 +161,14 @@ export const usAlphaStackHoldings: PresetHolding[] = [
   { ticker: 'CLSE', weightPct: 10, beta: 0.6, blurb: 'US long/short equity drawdown buffer.' },
 ]
 
-/** Annual rebalance with a leveraged S&P 500 core and four alternatives sleeves. */
-export const uproPremaStackHoldings: PresetHolding[] = [
-  { ticker: 'UPRO', weightPct: 33, beta: 3, blurb: '3x daily S&P 500 exposure.' },
-  { ticker: 'IALT', weightPct: 15, beta: 0.35, blurb: 'Systematic alternatives across equity, credit and macro strategies.' },
-  { ticker: 'FLSP', weightPct: 19, beta: 0, blurb: 'Systematic long/short equity and style premia sleeve.' },
+/** Annual rebalance with a 2× equity core and four alternatives sleeves. */
+export const usPremiaStackHoldings: PresetHolding[] = [
+  { ticker: 'SSO', weightPct: 25, beta: 2, blurb: 'Targets twice the daily return of the S&P 500.' },
+  { ticker: 'QLD', weightPct: 15, beta: 2.78, blurb: 'Targets twice the daily return of the Nasdaq-100.' },
+  { ticker: 'IALT', weightPct: 20, beta: 0.35, blurb: 'Systematic alternatives across equity, credit and macro strategies.' },
+  { ticker: 'FLSP', weightPct: 10, beta: 0, blurb: 'Systematic long/short equity and style premia sleeve.' },
   { ticker: 'ILS', weightPct: 15, beta: 0.05, blurb: 'Catastrophe bonds and other insurance-linked securities earn premiums and can lose principal when covered events trigger payouts.' },
-  { ticker: 'DBMF', weightPct: 18, beta: 0.05, blurb: 'Managed futures across equities, rates, currencies and commodities.' },
+  { ticker: 'DBMF', weightPct: 15, beta: 0.05, blurb: 'Managed futures across equities, rates, currencies and commodities.' },
 ]
 
 /** 35 / 20 / 15 / 20 / 10 annual-rebalance: USSL + QQQL leveraged core, FINN concentrated momentum, managed futures, market-neutral. Weighted beta ~1.00. */
@@ -182,8 +183,8 @@ export const caAlphaStackHoldings: PresetHolding[] = [
 /** Quarterly rebalance across five sleeves with 35 / 25 / 20 / 15 / 5 target weights. */
 export const us54321Holdings: PresetHolding[] = [
   { ticker: 'MATE', weightPct: 35, beta: 1, blurb: 'U.S. large-cap equity stacked with trend-following managed futures.' },
-  { ticker: 'GDE', weightPct: 20, beta: 1.02, blurb: 'U.S. equity plus a gold futures overlay in the inflation sleeve.' },
-  { ticker: 'XLE', weightPct: 5, beta: 0.41, blurb: 'U.S. energy producers add exposure to oil and gas prices alongside GDE.' },
+  { ticker: 'GDE', weightPct: 15, beta: 1.02, blurb: 'U.S. equity plus a gold futures overlay in the inflation sleeve.' },
+  { ticker: 'XLE', weightPct: 10, beta: 0.41, blurb: 'U.S. energy producers add exposure to oil and gas prices alongside GDE.' },
   { ticker: 'SSO', weightPct: 10, beta: 2, blurb: '2x daily S&P 500 exposure in the equity and income sleeve.' },
   { ticker: 'CLOA', weightPct: 5, beta: 0, blurb: 'AAA CLOs provide floating-rate credit income.' },
   { ticker: 'ILS', weightPct: 5, beta: 0.05, blurb: 'Catastrophe bonds earn insurance premiums and can lose principal if events trigger payouts.' },
@@ -344,15 +345,15 @@ export const PRESET_DEFINITIONS: PresetDefinition[] = [
     cadDenominated: false,
     rebalanceSchedule: 'quarterly',
     holdings: us54321Holdings,
-    extraCacheKeyTags: ['quarterly-rebal', 'mate-gde-xle-sso-cloa-ils-orr-zroz-v8'],
+    extraCacheKeyTags: ['quarterly-rebal', 'mate-gde-xle-sso-cloa-ils-orr-zroz-v9'],
   },
   {
-    id: US_UPRO_PREMIA_STACK_PRESET_ID,
+    id: US_PREMIA_STACK_PRESET_ID,
     region: 'us',
     cadDenominated: false,
     rebalanceSchedule: 'annual',
-    holdings: uproPremaStackHoldings,
-    extraCacheKeyTags: ['annual-rebal', 'upro-ialt-flsp-ils-dbmf-v5'],
+    holdings: usPremiaStackHoldings,
+    extraCacheKeyTags: ['annual-rebal', 'sso-qld-ialt-flsp-ils-dbmf-v1'],
   },
   {
     id: US_INTL_PRESET_ID,

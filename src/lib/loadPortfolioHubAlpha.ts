@@ -24,7 +24,7 @@ import {
   US_FOUR_ALPHA_QUADRANTS_PRESET_ID,
   US_INTL_PRESET_ID,
   US_SIXTY_FORTY_PRESET_ID,
-  US_UPRO_PREMIA_STACK_PRESET_ID,
+  US_PREMIA_STACK_PRESET_ID,
   US_LONG_SHORT_EQUITY_PRESET_ID,
 } from '@/lib/presets'
 import type { ScorecardPayload } from '@/lib/portfolioHubGrade'
@@ -44,7 +44,7 @@ export const HUB_SLUG_TO_PRESET_ID: Record<string, string> = {
   'us-factor-growth-value': US_FACTOR_GROWTH_VALUE_PRESET_ID,
   'alpha-stack': US_ALPHA_STACK_PRESET_ID,
   'alpha-flagship': US_ALPHA_FLAGSHIP_PRESET_ID,
-  'upro-premia-stack': US_UPRO_PREMIA_STACK_PRESET_ID,
+  'premia-stack': US_PREMIA_STACK_PRESET_ID,
   '5-4-3-2-1': US_5_4_3_2_1_PRESET_ID,
   'long-short-equity': US_LONG_SHORT_EQUITY_PRESET_ID,
   'four-alpha-quadrants': US_FOUR_ALPHA_QUADRANTS_PRESET_ID,

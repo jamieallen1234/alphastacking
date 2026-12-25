@@ -71,6 +71,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/portfolios/upro-premia-stack", destination: "/portfolios/premia-stack", permanent: false },
+      { source: "/ca/portfolios/upro-premia-stack", destination: "/ca/portfolios/premia-stack", permanent: false },
       { source: "/ca-etfs", destination: "/ca/etfs", permanent: true },
       { source: "/strategies", destination: "/portfolios", permanent: true },
       { source: "/ca/strategies", destination: "/ca/portfolios", permanent: true },

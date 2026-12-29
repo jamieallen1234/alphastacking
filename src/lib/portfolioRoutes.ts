@@ -19,7 +19,6 @@ export type PortfolioPageKind = 'live' | 'placeholder' | 'stub'
 export type PortfolioHubSection =
   | 'annual-rebalance'   // CA only
   | 'buy-hold'           // CA only
-  | 'personal'
   | 'multi-strat'
   | 'return-stacked'
   | 'letf-3x'
@@ -35,7 +34,6 @@ export interface PortfolioHubCategoryDef {
 }
 
 export const US_PORTFOLIO_CATEGORIES: PortfolioHubCategoryDef[] = [
-  { id: 'personal', title: 'Personal Portfolios', subtitle: 'Jamie Allen, creator of Alpha Stacking, shares his personal ETF allocations.' },
   { id: 'multi-strat', title: 'Multi-Strat', subtitle: 'Diversified multi-sleeve models balanced across strategies.' },
   { id: 'return-stacked', title: 'Return Stacked', subtitle: 'Capital-efficient sleeves that add alpha without reducing equity exposure.' },
   { id: 'letf-3x', title: 'LETF 3x', subtitle: '3x leveraged equity core — advanced portfolios with amplified risk and return.' },
@@ -72,11 +70,12 @@ export const usPortfolioRoutes: PortfolioRouteDef[] = [
     slug: 'us-personal',
     region: 'us',
     kind: 'live',
-    hubSection: 'personal',
+    hubSection: 'multi-strat',
+    hubOrder: 2,
     rebalance: 'annual',
-    title: 'Jamie Allen’s U.S. Portfolio',
-    badge: 'Personal portfolio',
-    description: 'I put 40% in long/short equity across ORR, CLSE and GATR. VFLO and RNIN cover value stocks across market caps. SSO and QLD add leveraged equity exposure, and MATE pairs stocks with managed futures.',
+    title: 'My personal portfolio',
+    badge: 'U.S.',
+    description: 'The 45% value and growth barbell pairs VFLO and RNIN with leveraged equity exposure through SSO and QLD. ORR, CLSE and GATR make up the 40% long/short sleeve. MATE pairs equities with managed futures at 15%.',
     addedAt: '2026-12-28',
     weightedBeta: weightedBeta(usPersonalHoldings),
   },
@@ -241,11 +240,12 @@ export const caPortfolioRoutes: PortfolioRouteDef[] = [
     slug: 'ca-personal',
     region: 'ca',
     kind: 'live',
-    hubSection: 'personal',
+    hubSection: 'multi-strat',
+    hubOrder: 2,
     rebalance: 'annual',
-    title: 'Jamie Allen’s Canadian Portfolio',
-    badge: 'Personal portfolio',
-    description: 'I split 80% equally across USSL, ORR, FINN and VFLO. RNIN adds small- and mid-cap value stocks, and MATE pairs U.S. equities with managed futures. I track this portfolio in Canadian dollars.',
+    title: 'My personal portfolio',
+    badge: 'Canada',
+    description: 'The 70% value and growth barbell pairs VFLO and RNIN with FINN and USSL. ORR adds 20% in global long/short equity. MATE pairs equities with managed futures at 10%.',
     addedAt: '2026-12-28',
     weightedBeta: weightedBeta(caPersonalHoldings),
   },
@@ -444,10 +444,6 @@ export const HUB_SECTION_LABEL: Record<
   'buy-hold': {
     heading: 'Buy & hold',
     blurb: 'Non-leveraged portfolios held without rebalancing — simpler construction, lower maintenance.',
-  },
-  personal: {
-    heading: 'Personal Portfolios',
-    blurb: 'Jamie Allen, creator of Alpha Stacking, shares his personal ETF allocations.',
   },
   'multi-strat': {
     heading: 'Multi-Strat',

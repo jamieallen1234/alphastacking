@@ -335,7 +335,7 @@ export function pieConfigForPreset(slug: string, holdings: HoldingInput[]): PieC
       { label: 'Long/short equity', tickers: ['ORR', 'CLSE', 'GATR'] },
     ]
     return {
-      centerLabel: personal ? 'Jamie Allen' : 'Alpha Flagship',
+      centerLabel: personal ? 'My portfolio' : 'Alpha Flagship',
       centerSubLabel: `${groups.length} sleeves`,
       slices: groups.map(({ label, tickers }, index) => ({
         label,

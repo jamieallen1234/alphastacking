@@ -16,6 +16,7 @@ import {
   type SyntheticModelingNote,
 } from '@/lib/computePortfolioChart'
 import {
+  ASGM_PROXY_BLEND,
   findSlugByYahooSymbol,
   grossExposureForChartProxy,
   ORR_PROXY_BLEND,
@@ -200,18 +201,23 @@ function SyntheticModelingLine({
       )
     case 'stacked_product_proxy':
     case 'stacked_product_proxy_preinception': {
-      if (m.slotSymbol.toUpperCase() === 'ORR') {
+      const ticker = m.slotSymbol.toUpperCase()
+      if (ticker === 'ORR' || ticker === 'ASGM') {
         if (!m.stackedProxySpliced) return null
+        const blend = ticker === 'ASGM' ? ASGM_PROXY_BLEND : ORR_PROXY_BLEND
         return (
-          <p key={`orr-${m.firstRealNyDay}`} className={styles.disclaimerDetail}>
+          <p key={`${ticker}-${m.firstRealNyDay}`} className={styles.disclaimerDetail}>
             Before {when}, the chart uses a daily blend of{' '}
-            {ORR_PROXY_BLEND.map(({ symbol, weight }, index) => (
+            {blend.map(({ symbol, weight }, index) => (
               <span key={symbol}>
                 {index > 0 ? (weight < 0 ? ' − ' : ' + ') : null}
                 {Math.abs(weight) * 100}% <ProxyLink ticker={symbol} hubBase={hubBase}>{symbol}</ProxyLink>
               </span>
             ))}
-            . ORR’s own returns take over on {when}.
+            {ticker === 'ASGM' && (
+              <> with a {(STACKED_PRODUCT_PROXY_ANNUAL_BORROW_PER_OVERLAY_SLICE * 50).toFixed(0)}% annual financing deduction</>
+            )}
+            . {ticker}’s own returns take over on {when}.
           </p>
         )
       }

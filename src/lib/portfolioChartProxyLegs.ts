@@ -39,6 +39,11 @@ export const ORR_PROXY_BLEND: BlendComponent[] = [
   { symbol: GATR_PREDECESSOR_SYMBOL, weight: 0.5 },
 ]
 
+export const ASGM_PROXY_BLEND: BlendComponent[] = [
+  { symbol: 'VT', weight: 0.5 },
+  { symbol: 'DBMF', weight: 1 },
+]
+
 /**
  * Explicit proxy definitions for portfolio / builder chart (pre-inception stack merge).
  * Manual entries override auto resolution from `ETF_STACK_EXPOSURE_BY_SLUG`.
@@ -108,6 +113,7 @@ export const CHART_STACK_PRODUCT_PROXY_LEGS: Record<string, ProxyDef> = {
   ILS: { legs: ['CBYYX'], grossExposurePct: 100 },
   /** Pre-listing: equal-weight daily returns from CLSE and GATR's predecessor mutual fund. */
   ORR: { legs: [{ blend: ORR_PROXY_BLEND }], grossExposurePct: 100 },
+  ASGM: { legs: [{ blend: ASGM_PROXY_BLEND }], grossExposurePct: 150 },
 }
 
 /** CME-style bitcoin futures exposure → BITO; otherwise spot-style proxy → IBIT (see sleeve `name` in stack map). */

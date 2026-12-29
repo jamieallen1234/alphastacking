@@ -60,7 +60,7 @@ export async function getCachedPortfolioBuilderChart(params: {
           cadDenominated: params.cadDenominated,
           rebalanceSchedule,
         }),
-      ['portfolio-builder-chart-v18-orr-equal-weight', key],
+      ['portfolio-builder-chart-v19-asgm-vt-dbmf', key],
       { revalidate: DAY }
     )
     // Evict the oldest entry first so the map can't grow without bound under

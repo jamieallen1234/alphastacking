@@ -16,6 +16,7 @@ type HoldingInput = { ticker: string; weightPct: number }
 /** Self-paired return-stacked funds: [equity index label | null, alpha category]. */
 const STACK_SPLIT: Record<string, [string | null, string]> = {
   MATE: ['S&P 500', 'Managed futures'],
+  ASGM: ['Global', 'Global macro'],
   RSST: ['S&P 500', 'Managed futures'],
   RSSY: ['S&P 500', 'Premia/carry'],
   RSSB: ['Global', 'Fixed income'],
@@ -335,6 +336,11 @@ export function pieConfigForPreset(slug: string, holdings: HoldingInput[]): PieC
     const longShortNames = holdings.filter(({ ticker }) => longShortTickers.includes(ticker))
       .map(({ ticker }) => ticker).join(', ')
     if (holdings.some(({ ticker }) => ticker === equityFund)) longShortTickers.push(equityFund)
+    const hasGlobalEquity = slug === 'ca-personal' && holdings.some(({ ticker }) => ticker === 'HEQL.TO')
+    if (hasGlobalEquity) longShortTickers.push('HEQL.TO')
+    const equityDescription = hasGlobalEquity
+      ? 'USSL.TO and HEQL.TO add 1.25× exposure to the S&P 500 and global stocks to raise portfolio beta.'
+      : `${equityFund} adds ${isCanadian ? '1.25×' : '2× daily'} S&P 500 exposure to raise portfolio beta.`
     const groups = [
       { label: 'Value and growth barbell', tickers: barbell },
       { label: 'Managed futures', tickers: ['MATE'] },
@@ -349,7 +355,7 @@ export function pieConfigForPreset(slug: string, holdings: HoldingInput[]): PieC
         weightPct: holdings.filter((holding) => tickers.includes(holding.ticker))
           .reduce((sum, holding) => sum + holding.weightPct, 0),
         description: tickers.includes(equityFund)
-          ? `${longShortNames} provide long/short exposure. ${equityFund} adds ${isCanadian ? '1.25×' : '2× daily'} S&P 500 exposure to raise portfolio beta.`
+          ? `${longShortNames} provide long/short exposure. ${equityDescription}`
           : tickers.filter((ticker) => holdings.some((holding) => holding.ticker === ticker)).join(', '),
       })),
     }

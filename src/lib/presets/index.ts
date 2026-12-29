@@ -50,8 +50,8 @@ export const US_FACTOR_GROWTH_VALUE_PRESET_ID = 'us-factor-growth-value-v1'
 export const CA_INTL_PRESET_ID = 'ca-intl-v10'
 export const CA_CORE_BH_PRESET_ID = 'ca-core-bh-v6'
 export const CA_USSL_QQQL_HDGE_PRESET_ID = 'ca-ussl-qqql-hdge-v3'
-export const CA_SSO_DGLM_RGBM_ARB_PRESET_ID = 'ca-sso-dglm-rgbm-arb-v3'
-export const US_ALPHA_STACK_PRESET_ID = 'us-alpha-stack-v2'
+export const CA_SSO_DGLM_RGBM_ARB_PRESET_ID = 'ca-sso-dglm-rgbm-arb-v4'
+export const US_ALPHA_STACK_PRESET_ID = 'us-alpha-stack-v8'
 export const CA_ALPHA_STACK_PRESET_ID = 'ca-alpha-stack-v7'
 export const CA_FACTOR_FCMO_PRESET_ID = 'ca-factor-fcmo-v4'
 export const CA_FACTOR_GROWTH_VALUE_PRESET_ID = 'ca-factor-growth-value-v1'
@@ -59,7 +59,7 @@ export const US_LONG_SHORT_EQUITY_PRESET_ID = 'us-long-short-equity-v1'
 export const US_ALPHA_FLAGSHIP_PRESET_ID = 'us-alpha-flagship-v1'
 export const CA_ALPHA_FLAGSHIP_PRESET_ID = 'ca-alpha-flagship-v7'
 export const US_PERSONAL_PRESET_ID = 'us-personal-v1'
-export const CA_PERSONAL_PRESET_ID = 'ca-personal-v2'
+export const CA_PERSONAL_PRESET_ID = 'ca-personal-v3'
 export const US_FOUR_ALPHA_QUADRANTS_PRESET_ID = 'us-four-alpha-quadrants-v2'
 export const CA_FOUR_ALPHA_QUADRANTS_PRESET_ID = 'ca-four-alpha-quadrants-v3'
 export const US_BOND_ALT_PRESET_ID = 'us-bond-alt-v2'
@@ -152,15 +152,13 @@ export const caUsslQqqlHdgeHoldings: PresetHolding[] = [
   { ticker: 'ATSX.TO', weightPct: 10, beta: 0.8, blurb: '150/50 Canadian long/short equity (TSX 60).' },
 ]
 
-/** 25 / 20 / 15 / 10 / 10 / 10 / 10 annual-rebalance: momentum + 2x S&P lever + managed futures + alts + FCF quality + futures yield + long/short buffer. Weighted beta ~0.96. */
+/** Quarterly rebalance with global macro, trend following and multi-strategy alternatives. */
 export const usAlphaStackHoldings: PresetHolding[] = [
-  { ticker: 'SPMO', weightPct: 25, beta: 1.1, blurb: 'S&P 500 momentum factor.' },
-  { ticker: 'MATE', weightPct: 20, beta: 1, blurb: 'Return-stacked 100% S&P 500 + 100% managed futures.' },
-  { ticker: 'IALT', weightPct: 15, beta: 0.35, blurb: 'Systematic multi-strategy alternatives sleeve.' },
-  { ticker: 'SSO', weightPct: 10, beta: 2, blurb: '2x S&P 500 — leveraged beta sleeve.' },
-  { ticker: 'VFLO', weightPct: 10, beta: 0.75, blurb: 'Large-cap free-cash-flow quality tilt.' },
-  { ticker: 'RSSY', weightPct: 10, beta: 1, blurb: 'Return-stacked equity + systematic futures yield (carry) sleeve.' },
-  { ticker: 'CLSE', weightPct: 10, beta: 0.6, blurb: 'US long/short equity drawdown buffer.' },
+  { ticker: 'DBMF', weightPct: 15, beta: 0.05, blurb: 'Replicates managed futures strategies with long and short positions across stocks, bonds, currencies and commodities.' },
+  { ticker: 'ASGM', weightPct: 10, beta: 0.96, blurb: 'Global equities paired with systematic macro trades across stocks, rates, currencies and commodities.' },
+  { ticker: 'MATE', weightPct: 15, beta: 1, blurb: 'Return-stacked 100% S&P 500 + 100% managed futures.' },
+  { ticker: 'SSO', weightPct: 25, beta: 2, blurb: 'Targets twice the daily return of the S&P 500.' },
+  { ticker: 'IALT', weightPct: 35, beta: 0.35, blurb: 'Systematic alternatives across equity, credit and macro strategies.' },
 ]
 
 /** Annual rebalance with a 2× equity core and four alternatives sleeves. */
@@ -205,12 +203,13 @@ export const usLongShortEquityHoldings: PresetHolding[] = [
 ]
 
 export const caSsoDglmRgbmArbHoldings: PresetHolding[] = [
-  { ticker: 'SSO', weightPct: 35, beta: 2, blurb: '2x daily S&P 500 exposure for high-conviction U.S. beta.' },
+  { ticker: 'SSO', weightPct: 30, beta: 2, blurb: 'Targets twice the daily return of the S&P 500.' },
   { ticker: 'RSSY', weightPct: 10, beta: 1, blurb: 'Return-stacked equity + systematic futures yield (carry) sleeve.' },
   { ticker: 'MATE', weightPct: 10, beta: 1.6, blurb: 'Return-stacked 100% S&P 500 + 100% managed futures.' },
   { ticker: 'DGLM.TO', weightPct: 10, beta: 0.35, blurb: 'Systematic global macro alternatives sleeve.' },
   { ticker: 'RGBM.TO', weightPct: 10, beta: 0.85, blurb: 'Return-stacked global balanced + macro sleeve.' },
-  { ticker: 'ARB.TO', weightPct: 25, beta: 0.05, blurb: 'Event-driven merger/SPAC arbitrage diversifier.' },
+  { ticker: 'ARB.TO', weightPct: 20, beta: 0.05, blurb: 'Event-driven merger/SPAC arbitrage diversifier.' },
+  { ticker: 'ASGM', weightPct: 10, beta: 0.96, blurb: 'Global equities paired with systematic macro trades across stocks, rates, currencies and commodities.' },
 ]
 
 export const usPersonalHoldings: PresetHolding[] = [
@@ -225,7 +224,8 @@ export const usPersonalHoldings: PresetHolding[] = [
 ]
 
 export const caPersonalHoldings: PresetHolding[] = [
-  { ticker: 'USSL.TO', weightPct: 20, beta: 1.25, blurb: 'Targets 1.25× S&P 500 exposure without currency hedging.' },
+  { ticker: 'USSL.TO', weightPct: 10, beta: 1.25, blurb: 'Targets 1.25× S&P 500 exposure without currency hedging.' },
+  { ticker: 'HEQL.TO', weightPct: 10, beta: 1.25, blurb: 'Targets 1.25× global equity exposure across Canada, the U.S. and international markets.' },
   { ticker: 'ORR', weightPct: 20, beta: 0.55, blurb: 'Fundamental stock selection across global long and short positions.' },
   { ticker: 'PFAE.TO', weightPct: 10, beta: 1, blurb: 'Canadian long/short equity with 130% long and 30% short exposure.' },
   { ticker: 'FINN.NE', weightPct: 20, beta: 1.53, blurb: 'Fidelity Global Innovators ETF invests in companies developing or adopting new technologies.' },
@@ -467,9 +467,9 @@ export const PRESET_DEFINITIONS: PresetDefinition[] = [
     id: US_ALPHA_STACK_PRESET_ID,
     region: 'us',
     cadDenominated: false,
-    rebalanceSchedule: 'annual',
+    rebalanceSchedule: 'quarterly',
     holdings: usAlphaStackHoldings,
-    extraCacheKeyTags: ['annual-rebal', 'spmo-mate-ialt-sso-vflo-rssy-clse-v4', 'mate-kmlm-chain-v1'],
+    extraCacheKeyTags: ['quarterly-rebal', 'dbmf-asgm-mate-sso-ialt-v1', 'mate-kmlm-chain-v1'],
   },
   {
     id: CA_ALPHA_STACK_PRESET_ID,
@@ -496,7 +496,7 @@ export const PRESET_DEFINITIONS: PresetDefinition[] = [
     extraCacheKeyTags: [
       'cad-xsp-bench-vfv-ussl-proxy',
       'annual-rebal',
-      'sso-qld-dglm-rgbm-arb-v3',
+      'sso-rssy-mate-dglm-rgbm-arb-asgm-v4',
       'dglm-dbmf-proxy-v1',
     ],
   },

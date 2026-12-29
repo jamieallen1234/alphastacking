@@ -3,9 +3,11 @@ import {
   caAlphaFlagshipHoldings,
   caFactorGrowthValueHoldings,
   caPersonalHoldings,
+  caSsoDglmRgbmArbHoldings,
   usPremiaStackHoldings,
   us54321Holdings,
   usAlphaFlagshipHoldings,
+  usAlphaStackHoldings,
   usFactorGrowthValueHoldings,
   usFourAlphaQuadrantsHoldings,
   usLongShortEquityHoldings,
@@ -59,7 +61,7 @@ export interface PortfolioRouteDef {
   /** Weighted beta of the preset holdings — used for grade computation on hub cards. */
   weightedBeta?: number
   /** Rebalance cadence — used to render subsection labels within a category. */
-  rebalance?: 'annual' | 'none'
+  rebalance?: 'annual' | 'quarterly' | 'none'
   /** Optional fixed position within a hub section. Lower values appear first. */
   hubOrder?: number
 }
@@ -75,7 +77,7 @@ export const usPortfolioRoutes: PortfolioRouteDef[] = [
     rebalance: 'annual',
     title: 'My personal portfolio',
     badge: 'U.S.',
-    description: 'The 35% value and growth barbell pairs VFLO and RNIN with QLD. The 50% long/short sleeve combines ORR, CLSE and GATR with 10% in SSO for S&P 500 exposure. MATE pairs equities with managed futures at 15%.',
+    description: 'Half the portfolio pairs long/short stock selection with S&P 500 exposure. The other half combines U.S. value stocks, Nasdaq growth and managed futures.',
     addedAt: '2026-12-28',
     weightedBeta: weightedBeta(usPersonalHoldings),
   },
@@ -88,7 +90,7 @@ export const usPortfolioRoutes: PortfolioRouteDef[] = [
     rebalance: 'annual',
     title: 'Alpha Flagship',
     badge: 'Advanced',
-    description: 'The 50% value and growth barbell pairs 20% in VFLO with 20% in SPMO and 10% in QLD. MATE pairs equities with managed futures at 15%. ORR and CLSE make up the 35% long/short equity sleeve.',
+    description: 'Half the portfolio combines U.S. value, momentum and growth stocks. Long/short equity and managed futures can earn returns even when stocks fall.',
     addedAt: '2026-12-24',
     weightedBeta: weightedBeta(usAlphaFlagshipHoldings),
   },
@@ -158,11 +160,11 @@ export const usPortfolioRoutes: PortfolioRouteDef[] = [
     region: 'us',
     kind: 'live',
     hubSection: 'trend',
-    rebalance: 'annual',
+    rebalance: 'quarterly',
     title: 'Trend - CTA / Managed Futures',
-    description: 'Managed futures and systematic alternatives as the primary alpha engine, anchored by S&P momentum equity.',
+    description: 'MATE pairs the S&P 500 with trend following. DBMF adds long and short futures positions across markets, while ASGM trades global macro signals. IALT spans equity, credit and macro strategies. SSO raises S&P 500 exposure. The portfolio rebalances quarterly.',
     addedAt: '2026-05-23',
-    weightedBeta: 0.963,
+    weightedBeta: weightedBeta(usAlphaStackHoldings),
   },
   {
     slug: 'premia-stack',
@@ -245,7 +247,7 @@ export const caPortfolioRoutes: PortfolioRouteDef[] = [
     rebalance: 'annual',
     title: 'My personal portfolio',
     badge: 'Canada',
-    description: 'The 40% value and growth barbell pairs VFLO and RNIN with FINN. The 50% long/short sleeve combines ORR and PFAE with 20% in USSL to bring weighted portfolio beta to 1.00. MATE pairs equities with managed futures at 10%.',
+    description: 'Canadian and global long/short strategies pair with U.S. value stocks and global growth companies. Managed futures follow trends across markets. The portfolio targets beta near 1.0.',
     addedAt: '2026-12-28',
     weightedBeta: weightedBeta(caPersonalHoldings),
   },
@@ -316,9 +318,9 @@ export const caPortfolioRoutes: PortfolioRouteDef[] = [
     rebalance: 'annual',
     title: 'S&P 500 + Macro Stack',
     description:
-      'Concentrated U.S. leveraged beta blended with Canadian macro, return-stacked, and arbitrage diversifiers.',
+      'SSO provides leveraged S&P 500 exposure. MATE and RSSY pair U.S. stocks with trend following and futures carry. ASGM, DGLM and RGBM trade global macro shifts, while ARB targets merger spreads.',
     addedAt: '2026-04-25',
-    weightedBeta: 1.093,
+    weightedBeta: weightedBeta(caSsoDglmRgbmArbHoldings),
   },
   {
     slug: 'ca-alpha-stack',
@@ -352,7 +354,7 @@ export const caPortfolioRoutes: PortfolioRouteDef[] = [
     rebalance: 'annual',
     title: 'Canadian Alpha Flagship',
     badge: 'Advanced',
-    description: 'The 45% value and growth barbell pairs 20% in VFLO with 25% in FINN. The 45% long/short sleeve combines ORR and CLSE with 15% in USSL to bring weighted portfolio beta to 0.99. MATE pairs equities with managed futures at 10%.',
+    description: 'U.S. value and global growth stocks make up 45% of the portfolio. An equal share pairs long/short equity with S&P 500 exposure. Managed futures account for the final 10%.',
     addedAt: '2026-12-24',
     weightedBeta: weightedBeta(caAlphaFlagshipHoldings),
   },

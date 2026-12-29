@@ -23,7 +23,7 @@ export const portfolios: Portfolio[] = [
     badge: '★ Core strategy',
     featured: true,
     name: 'US Efficient Core',
-    description: 'MATE + SPMO + IALT. Return-stacked managed futures core with momentum and systematic alternatives.',
+    description: 'MATE and DBMF follow trends across markets. ASGM and IALT add global macro, equity and credit strategies. SSO raises S&P 500 exposure.',
     sparkPoints: '0,50 20,45 40,38 55,42 70,30 90,25 110,20 130,28 150,15 170,10 190,8 200,5',
     sparkColor: '#c9a84c',
     metrics: { return1y: '+18.4%', returnPositive: true, sharpe: '1.42', maxDD: '-14.2%' },

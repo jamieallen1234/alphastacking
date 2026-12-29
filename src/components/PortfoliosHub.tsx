@@ -137,9 +137,16 @@ function portfolioGrid(
 }
 
 
-const REBALANCE_LABEL: Record<'annual' | 'none', string> = {
+const REBALANCE_LABEL = {
   annual: 'Annual rebalance',
+  quarterly: 'Quarterly rebalance',
   none: 'Buy & hold',
+} as const
+
+function rebalanceGroups(routes: PortfolioRouteDef[]) {
+  return (['annual', 'quarterly', 'none'] as const).filter((schedule) =>
+    routes.some((route) => route.rebalance === schedule)
+  )
 }
 
 export default function PortfoliosHub({ edition, hubDataBySlug }: PortfoliosHubProps) {
@@ -160,10 +167,7 @@ export default function PortfoliosHub({ edition, hubDataBySlug }: PortfoliosHubP
             )
             if (live.length === 0) return null
 
-            // Detect whether this category has both rebalance types
-            const hasAnnual = live.some((r) => r.rebalance === 'annual')
-            const hasNone = live.some((r) => r.rebalance === 'none')
-            const hasSubsections = hasAnnual && hasNone
+            const schedules = rebalanceGroups(live)
 
             return (
               <div key={cat.id} id={cat.id} className={catIdx === 0 ? undefined : styles.categorySection}>
@@ -174,9 +178,9 @@ export default function PortfoliosHub({ edition, hubDataBySlug }: PortfoliosHubP
                   </p>
                 ) : null}
 
-                {hasSubsections ? (
+                {schedules.length > 1 ? (
                   <>
-                    {(['annual', 'none'] as const).map((rb) => {
+                    {schedules.map((rb) => {
                       const group = sortByGradeThenDate(
                         live.filter((r) => r.rebalance === rb),
                         hubDataBySlug,
@@ -192,9 +196,9 @@ export default function PortfoliosHub({ edition, hubDataBySlug }: PortfoliosHubP
                   </>
                 ) : (
                   <>
-                    {hasAnnual || hasNone ? (
+                    {schedules.length === 1 ? (
                       <p className={styles.subsectionLabel}>
-                        {hasAnnual ? REBALANCE_LABEL['annual'] : REBALANCE_LABEL['none']}
+                        {REBALANCE_LABEL[schedules[0]!]}
                       </p>
                     ) : null}
                     {portfolioGrid(
@@ -233,9 +237,7 @@ export default function PortfoliosHub({ edition, hubDataBySlug }: PortfoliosHubP
           )
           if (live.length === 0) return null
 
-          const hasAnnual = live.some((r) => r.rebalance === 'annual')
-          const hasNone = live.some((r) => r.rebalance === 'none')
-          const hasSubsections = hasAnnual && hasNone
+          const schedules = rebalanceGroups(live)
 
           return (
             <div key={cat.id} id={`ca-${cat.id}`} className={catIdx === 0 ? undefined : styles.categorySection}>
@@ -246,9 +248,9 @@ export default function PortfoliosHub({ edition, hubDataBySlug }: PortfoliosHubP
                 </p>
               ) : null}
 
-              {hasSubsections ? (
+              {schedules.length > 1 ? (
                 <>
-                  {(['annual', 'none'] as const).map((rb) => {
+                  {schedules.map((rb) => {
                     const group = sortByGradeThenDate(
                       live.filter((r) => r.rebalance === rb),
                       hubDataBySlug,
@@ -264,9 +266,9 @@ export default function PortfoliosHub({ edition, hubDataBySlug }: PortfoliosHubP
                 </>
               ) : (
                 <>
-                  {hasAnnual || hasNone ? (
+                  {schedules.length === 1 ? (
                     <p className={styles.subsectionLabel}>
-                      {hasAnnual ? REBALANCE_LABEL['annual'] : REBALANCE_LABEL['none']}
+                      {REBALANCE_LABEL[schedules[0]!]}
                     </p>
                   ) : null}
                   {portfolioGrid(
@@ -290,9 +292,7 @@ export default function PortfoliosHub({ edition, hubDataBySlug }: PortfoliosHubP
           )
           if (live.length === 0) return null
 
-          const hasAnnual = live.some((r) => r.rebalance === 'annual')
-          const hasNone = live.some((r) => r.rebalance === 'none')
-          const hasSubsections = hasAnnual && hasNone
+          const schedules = rebalanceGroups(live)
 
           return (
             <div key={cat.id} id={`ca-us-${cat.id}`} className={styles.categorySection}>
@@ -303,9 +303,9 @@ export default function PortfoliosHub({ edition, hubDataBySlug }: PortfoliosHubP
                 </p>
               ) : null}
 
-              {hasSubsections ? (
+              {schedules.length > 1 ? (
                 <>
-                  {(['annual', 'none'] as const).map((rb) => {
+                  {schedules.map((rb) => {
                     const group = sortByGradeThenDate(
                       live.filter((r) => r.rebalance === rb),
                       hubDataBySlug,
@@ -321,9 +321,9 @@ export default function PortfoliosHub({ edition, hubDataBySlug }: PortfoliosHubP
                 </>
               ) : (
                 <>
-                  {hasAnnual || hasNone ? (
+                  {schedules.length === 1 ? (
                     <p className={styles.subsectionLabel}>
-                      {hasAnnual ? REBALANCE_LABEL['annual'] : REBALANCE_LABEL['none']}
+                      {REBALANCE_LABEL[schedules[0]!]}
                     </p>
                   ) : null}
                   {portfolioGrid(

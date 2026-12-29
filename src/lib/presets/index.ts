@@ -58,6 +58,8 @@ export const CA_FACTOR_GROWTH_VALUE_PRESET_ID = 'ca-factor-growth-value-v1'
 export const US_LONG_SHORT_EQUITY_PRESET_ID = 'us-long-short-equity-v1'
 export const US_ALPHA_FLAGSHIP_PRESET_ID = 'us-alpha-flagship-v1'
 export const CA_ALPHA_FLAGSHIP_PRESET_ID = 'ca-alpha-flagship-v7'
+export const US_PERSONAL_PRESET_ID = 'us-personal-v1'
+export const CA_PERSONAL_PRESET_ID = 'ca-personal-v1'
 export const US_FOUR_ALPHA_QUADRANTS_PRESET_ID = 'us-four-alpha-quadrants-v2'
 export const CA_FOUR_ALPHA_QUADRANTS_PRESET_ID = 'ca-four-alpha-quadrants-v3'
 export const US_BOND_ALT_PRESET_ID = 'us-bond-alt-v2'
@@ -209,6 +211,26 @@ export const caSsoDglmRgbmArbHoldings: PresetHolding[] = [
   { ticker: 'DGLM.TO', weightPct: 10, beta: 0.35, blurb: 'Systematic global macro alternatives sleeve.' },
   { ticker: 'RGBM.TO', weightPct: 10, beta: 0.85, blurb: 'Return-stacked global balanced + macro sleeve.' },
   { ticker: 'ARB.TO', weightPct: 25, beta: 0.05, blurb: 'Event-driven merger/SPAC arbitrage diversifier.' },
+]
+
+export const usPersonalHoldings: PresetHolding[] = [
+  { ticker: 'SSO', weightPct: 10, beta: 2, blurb: 'Targets twice the daily return of the S&P 500.' },
+  { ticker: 'QLD', weightPct: 5, beta: 2.78, blurb: 'Targets twice the daily return of the Nasdaq-100.' },
+  { ticker: 'ORR', weightPct: 20, beta: 0.55, blurb: 'Fundamental stock selection across global long and short positions.' },
+  { ticker: 'CLSE', weightPct: 10, beta: 0.6, blurb: 'Systematic U.S. long/short equity with a net-long bias.' },
+  { ticker: 'GATR', weightPct: 10, beta: 0.72, blurb: 'Long/short equity focused on small- and mid-cap stocks with a tilt toward financials.' },
+  { ticker: 'VFLO', weightPct: 20, beta: 0.75, blurb: 'U.S. large-cap stocks selected for free cash flow yield.' },
+  { ticker: 'RNIN', weightPct: 10, beta: 0.63, blurb: 'U.S. small- and mid-cap stocks selected for cash flow, profitability and valuation.' },
+  { ticker: 'MATE', weightPct: 15, beta: 1, blurb: 'U.S. large-cap stocks paired with trend-following managed futures.' },
+]
+
+export const caPersonalHoldings: PresetHolding[] = [
+  { ticker: 'USSL.TO', weightPct: 20, beta: 1.25, blurb: 'Targets 1.25× S&P 500 exposure without currency hedging.' },
+  { ticker: 'ORR', weightPct: 20, beta: 0.55, blurb: 'Fundamental stock selection across global long and short positions.' },
+  { ticker: 'FINN.NE', weightPct: 20, beta: 1.53, blurb: 'Fidelity Global Innovators ETF invests in companies developing or adopting new technologies.' },
+  { ticker: 'VFLO', weightPct: 20, beta: 0.75, blurb: 'U.S. large-cap stocks selected for free cash flow yield.' },
+  { ticker: 'MATE', weightPct: 10, beta: 1, blurb: 'U.S. large-cap stocks paired with trend-following managed futures.' },
+  { ticker: 'RNIN', weightPct: 10, beta: 0.59, blurb: 'U.S. small- and mid-cap stocks selected for cash flow, profitability and valuation.' },
 ]
 
 export const usAlphaFlagshipHoldings: PresetHolding[] = [
@@ -476,6 +498,22 @@ export const PRESET_DEFINITIONS: PresetDefinition[] = [
       'sso-qld-dglm-rgbm-arb-v3',
       'dglm-dbmf-proxy-v1',
     ],
+  },
+  {
+    id: US_PERSONAL_PRESET_ID,
+    region: 'us',
+    cadDenominated: false,
+    rebalanceSchedule: 'annual',
+    holdings: usPersonalHoldings,
+    extraCacheKeyTags: ['annual-rebal'],
+  },
+  {
+    id: CA_PERSONAL_PRESET_ID,
+    region: 'ca',
+    cadDenominated: true,
+    rebalanceSchedule: 'annual',
+    holdings: caPersonalHoldings,
+    extraCacheKeyTags: ['annual-rebal'],
   },
   {
     id: US_ALPHA_FLAGSHIP_PRESET_ID,

@@ -320,22 +320,29 @@ const CUSTOM_PIE_CONFIG: Record<string, PieConfig> = {
  * category pie from its holdings, so new portfolios get a pie automatically.
  */
 export function pieConfigForPreset(slug: string, holdings: HoldingInput[]): PieConfig {
-  if (slug === 'alpha-flagship' || slug === 'ca-alpha-flagship') {
-    const growthTickers = slug === 'ca-alpha-flagship' ? ['FINN.NE', 'USSL.TO'] : ['SPMO', 'QLD']
+  const barbellBySlug: Record<string, string[]> = {
+    'alpha-flagship': ['VFLO', 'SPMO', 'QLD'],
+    'ca-alpha-flagship': ['VFLO', 'FINN.NE', 'USSL.TO'],
+    'us-personal': ['VFLO', 'RNIN', 'SSO', 'QLD'],
+    'ca-personal': ['VFLO', 'RNIN', 'FINN.NE', 'USSL.TO'],
+  }
+  const barbell = barbellBySlug[slug]
+  if (barbell) {
+    const personal = slug === 'us-personal' || slug === 'ca-personal'
     const groups = [
-      { label: 'Value and growth barbell', tickers: ['VFLO', ...growthTickers] },
+      { label: 'Value and growth barbell', tickers: barbell },
       { label: 'Managed futures', tickers: ['MATE'] },
-      { label: 'Long/short equity', tickers: ['ORR', 'CLSE'] },
+      { label: 'Long/short equity', tickers: ['ORR', 'CLSE', 'GATR'] },
     ]
     return {
-      centerLabel: 'Alpha Flagship',
+      centerLabel: personal ? 'Jamie Allen' : 'Alpha Flagship',
       centerSubLabel: `${groups.length} sleeves`,
       slices: groups.map(({ label, tickers }, index) => ({
         label,
         color: SLICE_PALETTE[index],
         weightPct: holdings.filter((holding) => tickers.includes(holding.ticker))
           .reduce((sum, holding) => sum + holding.weightPct, 0),
-        description: tickers.join(', '),
+        description: tickers.filter((ticker) => holdings.some((holding) => holding.ticker === ticker)).join(', '),
       })),
     }
   }

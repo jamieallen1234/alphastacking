@@ -2,12 +2,14 @@ import { portfolios } from '@/lib/portfolios'
 import {
   caAlphaFlagshipHoldings,
   caFactorGrowthValueHoldings,
+  caPersonalHoldings,
   usPremiaStackHoldings,
   us54321Holdings,
   usAlphaFlagshipHoldings,
   usFactorGrowthValueHoldings,
   usFourAlphaQuadrantsHoldings,
   usLongShortEquityHoldings,
+  usPersonalHoldings,
   weightedBeta,
 } from '@/lib/presets'
 
@@ -17,6 +19,7 @@ export type PortfolioPageKind = 'live' | 'placeholder' | 'stub'
 export type PortfolioHubSection =
   | 'annual-rebalance'   // CA only
   | 'buy-hold'           // CA only
+  | 'personal'
   | 'multi-strat'
   | 'return-stacked'
   | 'letf-3x'
@@ -32,6 +35,7 @@ export interface PortfolioHubCategoryDef {
 }
 
 export const US_PORTFOLIO_CATEGORIES: PortfolioHubCategoryDef[] = [
+  { id: 'personal', title: 'Personal Portfolios', subtitle: 'Jamie Allen, creator of Alpha Stacking, shares his personal ETF allocations.' },
   { id: 'multi-strat', title: 'Multi-Strat', subtitle: 'Diversified multi-sleeve models balanced across strategies.' },
   { id: 'return-stacked', title: 'Return Stacked', subtitle: 'Capital-efficient sleeves that add alpha without reducing equity exposure.' },
   { id: 'letf-3x', title: 'LETF 3x', subtitle: '3x leveraged equity core — advanced portfolios with amplified risk and return.' },
@@ -64,6 +68,18 @@ export interface PortfolioRouteDef {
 
 /** Curated routes for US (`/portfolios/...`) */
 export const usPortfolioRoutes: PortfolioRouteDef[] = [
+  {
+    slug: 'us-personal',
+    region: 'us',
+    kind: 'live',
+    hubSection: 'personal',
+    rebalance: 'annual',
+    title: 'Jamie Allen’s U.S. Portfolio',
+    badge: 'Personal portfolio',
+    description: 'I put 40% in long/short equity across ORR, CLSE and GATR. VFLO and RNIN cover value stocks across market caps. SSO and QLD add leveraged equity exposure, and MATE pairs stocks with managed futures.',
+    addedAt: '2026-12-28',
+    weightedBeta: weightedBeta(usPersonalHoldings),
+  },
   {
     slug: 'alpha-flagship',
     region: 'us',
@@ -221,6 +237,18 @@ export const usPortfolioRoutes: PortfolioRouteDef[] = [
 
 /** Curated routes for Canada (`/ca/portfolios/...`) */
 export const caPortfolioRoutes: PortfolioRouteDef[] = [
+  {
+    slug: 'ca-personal',
+    region: 'ca',
+    kind: 'live',
+    hubSection: 'personal',
+    rebalance: 'annual',
+    title: 'Jamie Allen’s Canadian Portfolio',
+    badge: 'Personal portfolio',
+    description: 'I split 80% equally across USSL, ORR, FINN and VFLO. RNIN adds small- and mid-cap value stocks, and MATE pairs U.S. equities with managed futures. I track this portfolio in Canadian dollars.',
+    addedAt: '2026-12-28',
+    weightedBeta: weightedBeta(caPersonalHoldings),
+  },
   {
     slug: 'ca-international',
     region: 'ca',
@@ -416,6 +444,10 @@ export const HUB_SECTION_LABEL: Record<
   'buy-hold': {
     heading: 'Buy & hold',
     blurb: 'Non-leveraged portfolios held without rebalancing — simpler construction, lower maintenance.',
+  },
+  personal: {
+    heading: 'Personal Portfolios',
+    blurb: 'Jamie Allen, creator of Alpha Stacking, shares his personal ETF allocations.',
   },
   'multi-strat': {
     heading: 'Multi-Strat',

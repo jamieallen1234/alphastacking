@@ -322,17 +322,23 @@ const CUSTOM_PIE_CONFIG: Record<string, PieConfig> = {
 export function pieConfigForPreset(slug: string, holdings: HoldingInput[]): PieConfig {
   const barbellBySlug: Record<string, string[]> = {
     'alpha-flagship': ['VFLO', 'SPMO', 'QLD'],
-    'ca-alpha-flagship': ['VFLO', 'FINN.NE', 'USSL.TO'],
-    'us-personal': ['VFLO', 'RNIN', 'SSO', 'QLD'],
-    'ca-personal': ['VFLO', 'RNIN', 'FINN.NE', 'USSL.TO'],
+    'ca-alpha-flagship': ['VFLO', 'FINN.NE'],
+    'us-personal': ['VFLO', 'RNIN', 'QLD'],
+    'ca-personal': ['VFLO', 'RNIN', 'FINN.NE'],
   }
   const barbell = barbellBySlug[slug]
   if (barbell) {
     const personal = slug === 'us-personal' || slug === 'ca-personal'
+    const isCanadian = slug === 'ca-personal' || slug === 'ca-alpha-flagship'
+    const longShortTickers = ['ORR', 'CLSE', 'GATR', 'PFAE.TO']
+    const equityFund = isCanadian ? 'USSL.TO' : 'SSO'
+    const longShortNames = holdings.filter(({ ticker }) => longShortTickers.includes(ticker))
+      .map(({ ticker }) => ticker).join(', ')
+    if (holdings.some(({ ticker }) => ticker === equityFund)) longShortTickers.push(equityFund)
     const groups = [
       { label: 'Value and growth barbell', tickers: barbell },
       { label: 'Managed futures', tickers: ['MATE'] },
-      { label: 'Long/short equity', tickers: ['ORR', 'CLSE', 'GATR'] },
+      { label: 'Long/short equity', tickers: longShortTickers },
     ]
     return {
       centerLabel: personal ? 'My portfolio' : 'Alpha Flagship',
@@ -342,7 +348,9 @@ export function pieConfigForPreset(slug: string, holdings: HoldingInput[]): PieC
         color: SLICE_PALETTE[index],
         weightPct: holdings.filter((holding) => tickers.includes(holding.ticker))
           .reduce((sum, holding) => sum + holding.weightPct, 0),
-        description: tickers.filter((ticker) => holdings.some((holding) => holding.ticker === ticker)).join(', '),
+        description: tickers.includes(equityFund)
+          ? `${longShortNames} provide long/short exposure. ${equityFund} adds ${isCanadian ? '1.25×' : '2× daily'} S&P 500 exposure to raise portfolio beta.`
+          : tickers.filter((ticker) => holdings.some((holding) => holding.ticker === ticker)).join(', '),
       })),
     }
   }

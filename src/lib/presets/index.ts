@@ -59,7 +59,7 @@ export const US_LONG_SHORT_EQUITY_PRESET_ID = 'us-long-short-equity-v1'
 export const US_ALPHA_FLAGSHIP_PRESET_ID = 'us-alpha-flagship-v1'
 export const CA_ALPHA_FLAGSHIP_PRESET_ID = 'ca-alpha-flagship-v7'
 export const US_PERSONAL_PRESET_ID = 'us-personal-v1'
-export const CA_PERSONAL_PRESET_ID = 'ca-personal-v1'
+export const CA_PERSONAL_PRESET_ID = 'ca-personal-v2'
 export const US_FOUR_ALPHA_QUADRANTS_PRESET_ID = 'us-four-alpha-quadrants-v2'
 export const CA_FOUR_ALPHA_QUADRANTS_PRESET_ID = 'ca-four-alpha-quadrants-v3'
 export const US_BOND_ALT_PRESET_ID = 'us-bond-alt-v2'
@@ -227,8 +227,9 @@ export const usPersonalHoldings: PresetHolding[] = [
 export const caPersonalHoldings: PresetHolding[] = [
   { ticker: 'USSL.TO', weightPct: 20, beta: 1.25, blurb: 'Targets 1.25× S&P 500 exposure without currency hedging.' },
   { ticker: 'ORR', weightPct: 20, beta: 0.55, blurb: 'Fundamental stock selection across global long and short positions.' },
+  { ticker: 'PFAE.TO', weightPct: 10, beta: 1, blurb: 'Canadian long/short equity with 130% long and 30% short exposure.' },
   { ticker: 'FINN.NE', weightPct: 20, beta: 1.53, blurb: 'Fidelity Global Innovators ETF invests in companies developing or adopting new technologies.' },
-  { ticker: 'VFLO', weightPct: 20, beta: 0.75, blurb: 'U.S. large-cap stocks selected for free cash flow yield.' },
+  { ticker: 'VFLO', weightPct: 10, beta: 0.75, blurb: 'U.S. large-cap stocks selected for free cash flow yield.' },
   { ticker: 'MATE', weightPct: 10, beta: 1, blurb: 'U.S. large-cap stocks paired with trend-following managed futures.' },
   { ticker: 'RNIN', weightPct: 10, beta: 0.59, blurb: 'U.S. small- and mid-cap stocks selected for cash flow, profitability and valuation.' },
 ]

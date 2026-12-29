@@ -321,7 +321,7 @@ const CUSTOM_PIE_CONFIG: Record<string, PieConfig> = {
  */
 export function pieConfigForPreset(slug: string, holdings: HoldingInput[]): PieConfig {
   if (slug === 'alpha-flagship' || slug === 'ca-alpha-flagship') {
-    const growthTickers = slug === 'ca-alpha-flagship' ? ['FINN.NE', 'QQQL.TO'] : ['SPMO', 'QLD']
+    const growthTickers = slug === 'ca-alpha-flagship' ? ['FINN.NE', 'USSL.TO'] : ['SPMO', 'QLD']
     const groups = [
       { label: 'Value and growth barbell', tickers: ['VFLO', ...growthTickers] },
       { label: 'Managed futures', tickers: ['MATE'] },

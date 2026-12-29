@@ -57,8 +57,8 @@ export const CA_FACTOR_FCMO_PRESET_ID = 'ca-factor-fcmo-v4'
 export const CA_FACTOR_GROWTH_VALUE_PRESET_ID = 'ca-factor-growth-value-v1'
 export const US_LONG_SHORT_EQUITY_PRESET_ID = 'us-long-short-equity-v1'
 export const US_ALPHA_FLAGSHIP_PRESET_ID = 'us-alpha-flagship-v1'
-export const CA_ALPHA_FLAGSHIP_PRESET_ID = 'ca-alpha-flagship-v2'
-export const US_FOUR_ALPHA_QUADRANTS_PRESET_ID = 'us-four-alpha-quadrants-v1'
+export const CA_ALPHA_FLAGSHIP_PRESET_ID = 'ca-alpha-flagship-v7'
+export const US_FOUR_ALPHA_QUADRANTS_PRESET_ID = 'us-four-alpha-quadrants-v2'
 export const CA_FOUR_ALPHA_QUADRANTS_PRESET_ID = 'ca-four-alpha-quadrants-v3'
 export const US_BOND_ALT_PRESET_ID = 'us-bond-alt-v2'
 export const CA_BOND_ALT_PRESET_ID = 'ca-bond-alt-v2'
@@ -222,19 +222,20 @@ export const usAlphaFlagshipHoldings: PresetHolding[] = [
 
 export const caAlphaFlagshipHoldings: PresetHolding[] = [
   { ticker: 'VFLO', weightPct: 20, beta: 0.75, blurb: 'U.S. large-cap stocks selected for free cash flow yield.' },
-  { ticker: 'FINN.NE', weightPct: 20, beta: 1.53, blurb: 'Fidelity Global Innovators ETF invests in companies developing or adopting new technologies.' },
+  { ticker: 'FINN.NE', weightPct: 25, beta: 1.53, blurb: 'Fidelity Global Innovators ETF invests in companies developing or adopting new technologies.' },
   { ticker: 'ORR', weightPct: 20, beta: 0.55, blurb: 'Fundamental stock selection across global long and short positions.' },
-  { ticker: 'QQQL.TO', weightPct: 20, beta: 1.25, blurb: 'Targets 1.25× Nasdaq-100 exposure without currency hedging.' },
+  { ticker: 'USSL.TO', weightPct: 15, beta: 1.25, blurb: 'Targets 1.25× S&P 500 exposure without currency hedging.' },
   { ticker: 'CLSE', weightPct: 10, beta: 0.6, blurb: 'Systematic U.S. long/short equity with a net-long bias.' },
   { ticker: 'MATE', weightPct: 10, beta: 1, blurb: 'U.S. large-cap stocks paired with trend-following managed futures.' },
 ]
 
 /**
  * 4 Alpha Quadrants (US), annual rebalance: four 25% sleeves, each pairing a shared
- * growth-beta engine with a distinct alpha source. Weighted beta ~1.00.
+ * growth-beta engine with a distinct alpha source. Weighted beta ~0.99.
  */
 export const usFourAlphaQuadrantsHoldings: PresetHolding[] = [
-  { ticker: 'CLSE', weightPct: 17.5, beta: 0.6, blurb: '[Alpha] US long/short equity, security selection and dispersion, low-net-correlation drawdown buffer.' },
+  { ticker: 'ORR', weightPct: 12.5, beta: 0.55, blurb: '[Alpha] Fundamental stock selection across global long and short positions.' },
+  { ticker: 'CLSE', weightPct: 5, beta: 0.6, blurb: '[Alpha] Systematic U.S. long/short equity with a net-long bias.' },
   { ticker: 'SSO', weightPct: 7.5, beta: 2, blurb: '[Growth] 2x S&P 500, leveraged beta paired with the long/short alpha sleeve.' },
   { ticker: 'SPMO', weightPct: 15, beta: 1.1, blurb: '[Growth] S&P 500 momentum factor, equity growth engine for this quadrant.' },
   { ticker: 'VFLO', weightPct: 10, beta: 0.75, blurb: '[Alpha] Large-cap free-cash-flow value tilt, factor-premia alpha alongside momentum.' },
@@ -490,7 +491,7 @@ export const PRESET_DEFINITIONS: PresetDefinition[] = [
     cadDenominated: true,
     rebalanceSchedule: 'annual',
     holdings: caAlphaFlagshipHoldings,
-    extraCacheKeyTags: ['annual-rebal', 'finn-qqql-v1'],
+    extraCacheKeyTags: ['annual-rebal', 'finn-ussl-v2'],
   },
   {
     id: US_FOUR_ALPHA_QUADRANTS_PRESET_ID,
@@ -498,7 +499,7 @@ export const PRESET_DEFINITIONS: PresetDefinition[] = [
     cadDenominated: false,
     rebalanceSchedule: 'annual',
     holdings: usFourAlphaQuadrantsHoldings,
-    extraCacheKeyTags: ['annual-rebal', 'clse-sso-spmo-vflo-tqqq-flsp-ialt-mate-v2', 'mate-kmlm-chain-v1'],
+    extraCacheKeyTags: ['annual-rebal', 'orr-clse-sso-spmo-vflo-tqqq-flsp-ialt-mate-v3', 'mate-kmlm-chain-v1'],
   },
   {
     id: CA_FOUR_ALPHA_QUADRANTS_PRESET_ID,

@@ -180,7 +180,7 @@ const DAY = 86400
 
 export const getCachedPortfolioBuilderOptionsUs = unstable_cache(
   async () => buildOptionsForUniverse('us'),
-  ['portfolio-builder-options-v21-completed-sessions', 'us'],
+  ['portfolio-builder-options-v22-canadian-tickers', 'us'],
   { revalidate: DAY }
 )
 
@@ -192,6 +192,6 @@ export const getCachedPortfolioBuilderOptionsCa = unstable_cache(
     ])
     return [...ca, ...us].sort((a, b) => a.displayTicker.localeCompare(b.displayTicker))
   },
-  ['portfolio-builder-options-v21-completed-sessions', 'ca'],
+  ['portfolio-builder-options-v22-canadian-tickers', 'ca'],
   { revalidate: DAY }
 )

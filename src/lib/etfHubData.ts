@@ -525,13 +525,13 @@ export const ETF_HUB_CA: Record<EtfHubCategoryId, EtfHubListItem[]> = {
   'factor-momentum': [
     ca(
       'fccm',
-      'FCCM - Fidelity Canadian Momentum ETF',
+      'FCCM.NE - Fidelity Canadian Momentum ETF',
       'Rules-based single-factor sleeve: 100 Canadian large-cap names with the strongest momentum signals, rebalanced quarterly.',
       caPath('fccm')
     ),
     ca(
       'fcmo',
-      'FCMO - Fidelity U.S. Momentum ETF',
+      'FCMO.NE - Fidelity U.S. Momentum ETF',
       'Rules-based single-factor sleeve: 100 U.S. large-cap names with the strongest momentum signals, rebalanced quarterly.',
       caPath('fcmo')
     ),
@@ -559,7 +559,7 @@ export const ETF_HUB_CA: Record<EtfHubCategoryId, EtfHubListItem[]> = {
   'factor-active': [
     ca(
       'eit',
-      'EIT.UN - Canoe EIT Income Fund',
+      'EIT.UN.TO - Canoe EIT Income Fund',
       'Actively managed closed-end income fund, diversified across Canadian and U.S. equities and other income-producing securities.',
       caPath('eit')
     ),

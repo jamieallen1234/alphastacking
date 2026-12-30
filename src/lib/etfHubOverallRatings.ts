@@ -1,3 +1,4 @@
+import { asEtfGrade, type EtfEfficiencyGrade } from '@/lib/etfEfficiencyGrade'
 import { unstable_cache } from 'next/cache'
 import { CA_ETF_DYNAMIC_REGISTRY, US_ETF_DYNAMIC_REGISTRY } from '@/lib/etfDynamicRegistry'
 import {
@@ -7,15 +8,9 @@ import {
 } from '@/lib/etfDynamicEfficiencyBySlug'
 import { getCachedMonthlyEfficiencyPatchForSlug } from '@/lib/getCachedMonthlyEtfEfficiencyGrades'
 import { stackExposureLineAvailability } from '@/lib/etfStackExposureBySlug'
-import type { PortfolioLetterGrade } from '@/lib/portfolioHubGrade'
 
 /** Slug -> single overall efficiency letter grade (null when no live grade yet). */
-export type EtfHubOverallRatings = Record<string, PortfolioLetterGrade | null>
-
-function asGrade(v: string | null | undefined): PortfolioLetterGrade | null {
-  if (v === 'A+' || v === 'A' || v === 'B+' || v === 'B' || v === 'C' || v === 'D') return v
-  return null
-}
+export type EtfHubOverallRatings = Record<string, EtfEfficiencyGrade | null>
 
 /**
  * Overall rating = the ETF's primary efficiency grade, matching what the detail page features:
@@ -31,10 +26,10 @@ async function buildRatingsForUniverse(universe: 'us' | 'ca'): Promise<EtfHubOve
       const eff = merged.efficiency
       const stackLines = stackExposureLineAvailability(slug)
 
-      const stacked = asGrade(eff?.stacked?.grade)
+      const stacked = asEtfGrade(eff?.stacked?.grade)
       const capital =
-        !stackLines || stackLines.hasEquitySleeve ? asGrade(eff?.capital?.grade) : null
-      const alpha = asGrade(eff?.alpha?.grade)
+        !stackLines || stackLines.hasEquitySleeve ? asEtfGrade(eff?.capital?.grade) : null
+      const alpha = asEtfGrade(eff?.alpha?.grade)
 
       const overall = stacked ?? capital ?? alpha
       return [slug, overall] as const
@@ -72,7 +67,7 @@ const getCachedRatingsUs = unstable_cache(
     void registrySignature
     return buildRatingsForUniverse('us')
   },
-  ['etf-hub-overall-ratings-v2', 'us'],
+  ['etf-hub-overall-ratings-v8', 'us'],
   { revalidate: DAY }
 )
 
@@ -81,7 +76,7 @@ const getCachedRatingsCa = unstable_cache(
     void registrySignature
     return buildRatingsForUniverse('ca')
   },
-  ['etf-hub-overall-ratings-v2', 'ca'],
+  ['etf-hub-overall-ratings-v8', 'ca'],
   { revalidate: DAY }
 )
 

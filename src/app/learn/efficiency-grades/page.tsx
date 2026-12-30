@@ -5,9 +5,9 @@ import { EFFICIENCY_GRADES_SLUG } from '@/lib/learnArticles'
 import { pairedAlternates } from '@/lib/seoAlternates'
 
 export const metadata: Metadata = {
-  title: 'Capital, Alpha, and Stacked Efficiency grades | Learn | Alpha Stacking',
+  title: 'Equity, Alpha, and Stacked Efficiency grades | Learn | Alpha Stacking',
   description:
-    'What the letter grades on ETF pages measure, how Capital Efficiency and Alpha Efficiency are calculated, and what the grades do not tell you.',
+    'What the letter grades on ETF pages measure, how Equity Efficiency and Alpha Efficiency are calculated, and what the grades do not tell you.',
   alternates: pairedAlternates('/learn/efficiency-grades', '/ca/learn/efficiency-grades', 'us'),
 }
 

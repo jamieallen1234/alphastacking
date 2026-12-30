@@ -1,17 +1,20 @@
+import { alphaLetterFromScorePp, capitalLetterFromScorePp, provisionalEtfGrade } from '@/lib/etfEfficiencyGrade'
 import type { EtfDynamicDef, EtfDynamicEfficiencyDef } from '@/lib/etfDynamicRegistryTypes'
+import { CAD_SPY_PROXY_SYMBOL } from '@/lib/cadUsdConversion'
 import { isAllowedEtfChartSymbol } from '@/lib/etfChartSymbols'
 import { EFFICIENCY_PROVISIONAL_FOOTNOTE } from '@/lib/etfEfficiencyTooltipFraming'
 import {
   ETF_STACK_EXPOSURE_BY_SLUG,
-  stackBucketExposureSplitPct,
   type EtfStackExposureConfig,
 } from '@/lib/etfStackExposureBySlug'
+import { nyTradingDayKey } from '@/lib/portfolioMath'
 import { fetchDailySeries, type PriceSeries } from '@/lib/yahooFinance'
 
 /** Partial override merged onto static `efficiency` (grades + optional footnotes). */
 export type MonthlyEfficiencyGradePatch = {
   capital?: { grade: string }
   alpha?: { grade: string }
+  recent?: { threeMonthGap: number; sixMonthGap: number; historyMonths: number }
   footnotes?: string[]
 }
 
@@ -23,10 +26,13 @@ export type MonthlyEfficiencySnapshot = {
 
 function alignedCloseSeries(
   etf: PriceSeries,
-  bench: PriceSeries
-): { etf: number[]; bench: number[]; firstTs: number; lastTs: number } | null {
+  bench: PriceSeries,
+  market: PriceSeries = bench
+): { etf: number[]; bench: number[]; market: number[]; timestamps: number[] } | null {
   // Yahoo `max` bars often differ by 1s across symbols; align by UTC day bucket, not raw second.
   const dayKey = (tsSec: number) => Math.floor(tsSec / 86400)
+  // Monthly grades must use completed sessions even if Yahoo includes a live quote.
+  const today = dayKey(Date.parse(nyTradingDayKey(Date.now() / 1000)) / 1000)
   const benchByTs = new Map<number, { ts: number; px: number }>()
   for (let i = 0; i < bench.timestamps.length; i++) {
     const ts = bench.timestamps[i]!
@@ -34,14 +40,25 @@ function alignedCloseSeries(
     if (!Number.isFinite(px) || px <= 0) continue
     benchByTs.set(dayKey(ts), { ts, px })
   }
+  const marketByDay = new Map<number, number>()
+  if (market !== bench) {
+    for (let i = 0; i < market.timestamps.length; i++) {
+      const px = market.prices[i]!
+      if (Number.isFinite(px) && px > 0) marketByDay.set(dayKey(market.timestamps[i]!), px)
+    }
+  }
+  const marketC: number[] = []
   const etfC: number[] = []
   const benchC: number[] = []
   const tsList: number[] = []
   for (let i = 0; i < etf.timestamps.length; i++) {
     const t = etf.timestamps[i]!
+    if (dayKey(t) >= today) break
     const e = etf.prices[i]!
     const b = benchByTs.get(dayKey(t))
-    if (b == null || !Number.isFinite(e) || e <= 0) continue
+    const m = market === bench ? b?.px : marketByDay.get(dayKey(t))
+    if (b == null || m == null || !Number.isFinite(e) || e <= 0) continue
+    marketC.push(m)
     etfC.push(e)
     benchC.push(b.px)
     // Shared day key is enough for history windows; keep ETF timestamp for monotonic ordering.
@@ -51,19 +68,18 @@ function alignedCloseSeries(
   return {
     etf: etfC,
     bench: benchC,
-    firstTs: tsList[0]!,
-    lastTs: tsList[tsList.length - 1]!,
+    market: marketC,
+    timestamps: tsList,
   }
 }
 
-function cagrFromCloses(closes: number[], tradingIntervals: number): number | null {
+function cagrFromCloses(closes: number[]): number | null {
+  const tradingIntervals = closes.length - 1
   if (closes.length < 2 || tradingIntervals < 60) return null
   const first = closes[0]!
   const last = closes[closes.length - 1]!
   if (first <= 0 || last <= 0) return null
   const years = tradingIntervals / 252
-  // ~4 months threshold (skill rule); 0.30y avoids edge misses around holiday/session counts.
-  if (years < 0.30) return null
   return (last / first) ** (1 / years) - 1
 }
 
@@ -94,8 +110,12 @@ function betaFromAlignedCloses(etfCloses: number[], benchCloses: number[]): numb
   return beta === 0 ? 0.01 : beta
 }
 
-function monthsSinceFirstBar(firstTsSec: number, lastTsSec: number): number {
-  return (lastTsSec - firstTsSec) / (30.44 * 86400)
+function monthsBefore(end: number, months: number): number {
+  const date = new Date(end * 1000)
+  const year = date.getUTCFullYear()
+  const month = date.getUTCMonth() - months
+  const lastDay = new Date(Date.UTC(year, month + 1, 0)).getUTCDate()
+  return Date.UTC(year, month, Math.min(date.getUTCDate(), lastDay)) / 1000
 }
 
 function averageAnnualYieldInWindow(
@@ -115,50 +135,6 @@ function averageAnnualYieldInWindow(
   }
   if (vals.length < 10) return null
   return vals.reduce((s, x) => s + x, 0) / vals.length
-}
-
-/** Capital score from annual excess return vs SPY (both series already net of fund fees in adj close). */
-function capitalLetterFromExcess(etfMinusSpyAnnual: number): string {
-  const scorePp = etfMinusSpyAnnual * 100
-  if (scorePp >= 6) return 'A+'
-  if (scorePp > 1) return 'A'
-  if (scorePp >= -2) return 'B'
-  if (scorePp >= -6) return 'C'
-  return 'D'
-}
-
-function alphaLetterFromScorePp(scorePp: number): string {
-  // Stricter distribution targets: fewer A+ grades and a wider middle C bucket.
-  if (scorePp >= 15) return 'A+'
-  if (scorePp >= 8) return 'A'
-  if (scorePp >= 4) return 'B'
-  if (scorePp >= -2) return 'C'
-  return 'D'
-}
-
-/** Best-to-worst order; B+ appears only after short-history adjustments (raw scores never emit B+). */
-const EFFICIENCY_GRADE_ORDER = ['A+', 'A', 'B+', 'B', 'C', 'D'] as const
-
-/** One notch worse on the ladder; N/A and unknown unchanged; D stays D. */
-function downgradeLetterGradeOneStep(grade: string): string {
-  if (grade === 'N/A') return grade
-  const i = EFFICIENCY_GRADE_ORDER.indexOf(grade as (typeof EFFICIENCY_GRADE_ORDER)[number])
-  if (i < 0) return grade
-  if (i >= EFFICIENCY_GRADE_ORDER.length - 1) return 'D'
-  return EFFICIENCY_GRADE_ORDER[i + 1]!
-}
-
-/** When live overlap is short, do not show a letter above `ceiling` (e.g. cap at B+). */
-function capEfficiencyGradeForShortHistory(
-  grade: string,
-  ceiling: (typeof EFFICIENCY_GRADE_ORDER)[number]
-): string {
-  if (grade === 'N/A') return grade
-  const gi = EFFICIENCY_GRADE_ORDER.indexOf(grade as (typeof EFFICIENCY_GRADE_ORDER)[number])
-  const ci = EFFICIENCY_GRADE_ORDER.indexOf(ceiling)
-  if (gi < 0 || ci < 0) return grade
-  if (gi < ci) return ceiling
-  return grade
 }
 
 function alphaScorePpWithBetaBonus(baseScorePp: number, beta: number | null): number {
@@ -182,45 +158,6 @@ function capitalMarketBenchmarkSymbol(def: EtfDynamicDef, slug?: string): string
   const mapped = slug ? ETF_STACK_EXPOSURE_BY_SLUG[slug]?.capitalMarketBenchmarkSymbol : undefined
   if (mapped) return mapped
   return def.yahooSymbol.endsWith('.TO') ? 'VFV.TO' : 'SPY'
-}
-
-function inferExposureSplitFromCopy(def: EtfDynamicDef): { capital: number; alpha: number } | null {
-  const text = `${def.h1Title} ${def.description} ${def.lede} ${def.structure ?? ''}`
-  const slash = text.match(/(\d{1,3})\s*\/\s*(\d{1,3})/)
-  if (slash) {
-    const a = Number(slash[1])
-    const b = Number(slash[2])
-    if (Number.isFinite(a) && Number.isFinite(b) && a > 0 && b > 0) return { capital: a, alpha: b }
-  }
-  const pct = [...text.matchAll(/(\d{1,3})\s*%/g)]
-    .map((m) => Number(m[1]))
-    .filter((n) => Number.isFinite(n) && n > 0)
-  if (pct.length >= 2) return { capital: pct[0]!, alpha: pct[1]! }
-  return null
-}
-
-function inferExposureSplitPct(def: EtfDynamicDef, slug?: string): { capital: number; alpha: number } {
-  if (slug) {
-    const fromStack = stackBucketExposureSplitPct(slug)
-    if (fromStack && (fromStack.capital > 0 || fromStack.alpha > 0)) return fromStack
-  }
-  if ((def.capitalBucketExposurePct ?? 0) > 0 && (def.alphaBucketExposurePct ?? 0) > 0) {
-    return {
-      capital: def.capitalBucketExposurePct!,
-      alpha: def.alphaBucketExposurePct!,
-    }
-  }
-  const inferred = inferExposureSplitFromCopy(def)
-  if (inferred) return inferred
-  // Fallback priors when explicit or inferred notional split is unavailable.
-  if (def.hubCategoryId === 'return-stacked-lt-2x') return { capital: 90, alpha: 60 }
-  if (def.hubCategoryId === 'return-stacked-ge-2x' || def.hubCategoryId === 'return-stacked') {
-    return { capital: 100, alpha: 100 }
-  }
-  const text = `${def.h1Title} ${def.structure ?? ''} ${def.lede}`.toLowerCase()
-  if (text.includes('90/60')) return { capital: 90, alpha: 60 }
-  if (text.includes('2x') || text.includes('return stacked')) return { capital: 100, alpha: 100 }
-  return { capital: 100, alpha: 0 }
 }
 
 function buildSyntheticBlendSeries(
@@ -304,9 +241,6 @@ async function getEquityOnlyStackedCoreBenchmarkSeries(
   def: EtfDynamicDef,
   spyShared?: PriceSeries
 ): Promise<PriceSeries | null> {
-  const { equity } = stackNotionalByAssetClass(mapped)
-  if (equity <= 0) return null
-
   if (mapped.equityCoreBenchmarkBlend && mapped.equityCoreBenchmarkBlend.length >= 2) {
     return fetchBlendFromLegs(mapped.equityCoreBenchmarkBlend, spyShared)
   }
@@ -314,9 +248,6 @@ async function getEquityOnlyStackedCoreBenchmarkSeries(
     const sym = mapped.equityCoreBenchmarkSymbol
     if (sym === 'SPY' && spyShared) return spyShared
     return fetchDailySeries(sym, '5y')
-  }
-  if (mapped.equityOnlyUsesCoreBlend && mapped.coreBenchmarkBlend && mapped.coreBenchmarkBlend.length >= 2) {
-    return fetchBlendFromLegs(mapped.coreBenchmarkBlend, spyShared)
   }
   if (mapped.coreBenchmarkSymbol) {
     if (mapped.coreBenchmarkSymbol === 'SPY' && spyShared) return spyShared
@@ -354,10 +285,35 @@ function inferLines(staticEff: EtfDynamicEfficiencyDef | undefined): {
   }
 }
 
+type AlignedPrices = NonNullable<ReturnType<typeof alignedCloseSeries>>
+
+/** Each period uses actual returns from the last trading close on or before its start date. */
+export function recentPerformanceGap(
+  aligned: AlignedPrices,
+  rf: PriceSeries,
+  months: 3 | 6,
+  equityOnly: boolean,
+  equityScale: number | null
+): number {
+  const { timestamps } = aligned
+  const last = timestamps[timestamps.length - 1]!
+  const cutoff = monthsBefore(last, months)
+  let start = timestamps.findIndex(ts => ts >= cutoff)
+  if (start > 0 && timestamps[start]! >= cutoff + 86400) start--
+  const periodReturn = (prices: number[]) => prices[prices.length - 1]! / prices[start]! - 1
+  const fundReturn = periodReturn(aligned.etf)
+  if (equityOnly) return (fundReturn - periodReturn(aligned.market)) * 100
+
+  const cash = averageAnnualYieldInWindow(rf, timestamps[start]!, last) ?? 0.03
+  const overlay = equityScale == null ? 0 : Math.min(1, equityScale) * periodReturn(aligned.bench)
+  const financing = equityScale == null ? 0 : 0.0175
+  return (fundReturn - overlay - (cash + financing) * months / 12) * 100
+}
+
 export async function computeMonthlyEfficiencyPatchForSlug(
   def: EtfDynamicDef,
   staticEff: EtfDynamicEfficiencyDef | undefined,
-  /** When building many slugs in one job, pass one shared SPY `max` series to avoid refetching SPY per ticker. */
+  /** Reuse the same five-year SPY history across tickers. */
   spyShared?: PriceSeries,
   rfShared?: PriceSeries,
   slug?: string
@@ -391,141 +347,87 @@ export async function computeMonthlyEfficiencyPatchForSlug(
   ].includes(def.hubCategoryId)
   const mappedStackResidual =
     !equityOnlyByCategory && Boolean(mapped && equityN > 0 && nonEquityN > 0)
-  const mappedStackEquityOnly =
-    !equityOnlyByCategory && Boolean(mapped && equityN > 0 && nonEquityN === 0)
   const mappedStackNonEquityOnly =
     !equityOnlyByCategory && Boolean(mapped && equityN === 0 && nonEquityN > 0)
 
   let etf: PriceSeries
   let benchmark: PriceSeries
+  let market: PriceSeries | undefined
   let rf: PriceSeries
   try {
     // Grade on live history up to ~5Y with dense daily bars (Yahoo `max` can be sparse).
     etf = await fetchDailySeries(sym, '5y')
-    if (mappedStackResidual || mappedStackEquityOnly) {
-      const stackedBenchmark = await getEquityOnlyStackedCoreBenchmarkSeries(mapped!, def, spyShared)
-      if (!stackedBenchmark) return null
-      benchmark = stackedBenchmark
-    } else if (mappedStackNonEquityOnly) {
+    if (mappedStackNonEquityOnly) {
       const nb = await getMappedNonEquityBenchmarkSeries(mapped!, spyShared)
       if (!nb) return null
       benchmark = nb
     } else {
-      benchmark = spyShared ?? (await fetchDailySeries('SPY', '5y'))
+      const marketSym = mapped
+        ? capitalMarketBenchmarkSymbol(def, slug)
+        : sym.endsWith('.TO') ? CAD_SPY_PROXY_SYMBOL : 'SPY'
+      market = marketSym === 'SPY' && spyShared ? spyShared : await fetchDailySeries(marketSym, '5y')
+      benchmark = market
+      if (mappedStackResidual) {
+        const core = await getEquityOnlyStackedCoreBenchmarkSeries(mapped!, def, spyShared)
+        if (!core) return null
+        benchmark = core
+      }
     }
     rf = rfShared ?? (await fetchDailySeries('^IRX', '5y'))
   } catch {
     return null
   }
 
-  const aligned = alignedCloseSeries(etf, benchmark)
+  const aligned = alignedCloseSeries(etf, benchmark, market)
   if (!aligned) return null
 
-  const n = aligned.etf.length
-  const intervals = n - 1
-  const etfCagr = cagrFromCloses(aligned.etf, intervals)
-  const benchmarkCagr = cagrFromCloses(aligned.bench, intervals)
-  if (etfCagr == null || benchmarkCagr == null) return null
+  const { timestamps } = aligned
+  const first = timestamps[0]!
+  const last = timestamps[timestamps.length - 1]!
   const beta = betaFromAlignedCloses(aligned.etf, aligned.bench)
   if (equityOnlyByCategory && beta != null) {
-    const useAlpha = beta < 0.8
-    hasCapital = !useAlpha
-    hasAlpha = useAlpha
+    hasAlpha = beta < 0.8
+    hasCapital = !hasAlpha
   }
-
-  const useResidualStackedAlpha = mappedStackResidual
-
-  const monthsHist = monthsSinceFirstBar(aligned.firstTs, aligned.lastTs)
-
-  let capitalExcess = etfCagr - benchmarkCagr
-  const applyMappedStackedCapital =
-    !equityOnlyByCategory && Boolean(mapped && equityN > 0 && hasCapital)
-  if (applyMappedStackedCapital) {
-    try {
-      const marketSym = capitalMarketBenchmarkSymbol(def, slug)
-      const marketSeries =
-        marketSym === 'SPY' && spyShared ? spyShared : await fetchDailySeries(marketSym, '5y')
-      if (nonEquityN === 0 && (mapped!.allEquityStack || def.allEquityStack)) {
-        const etfVsMarket = alignedCloseSeries(etf, marketSeries)
-        if (etfVsMarket) {
-          const eqIntervals = etfVsMarket.etf.length - 1
-          const eqCagr = cagrFromCloses(etfVsMarket.etf, eqIntervals)
-          const marketCagr = cagrFromCloses(etfVsMarket.bench, eqIntervals)
-          if (eqCagr != null && marketCagr != null) {
-            capitalExcess = eqCagr - marketCagr
-          }
-        }
-      } else if (nonEquityN > 0) {
-        const coreVsMarket = alignedCloseSeries(benchmark, marketSeries)
-        if (coreVsMarket) {
-          const coreIntervals = coreVsMarket.etf.length - 1
-          const coreCagr = cagrFromCloses(coreVsMarket.etf, coreIntervals)
-          const marketCagr = cagrFromCloses(coreVsMarket.bench, coreIntervals)
-          if (coreCagr != null && marketCagr != null) {
-            const split = inferExposureSplitPct(def, slug)
-            const stackMultiple = (split.capital + split.alpha) / 100
-            const effectiveEquityNotional = (split.capital / 100) * stackMultiple
-            const coreCapitalAdjustedCagr = coreCagr * Math.max(0.01, effectiveEquityNotional)
-            capitalExcess = coreCapitalAdjustedCagr - marketCagr
-          }
-        }
-      }
-    } catch {
-      // Keep fallback capitalExcess from ETF-vs-core if SPY fetch fails.
-    }
-  }
-  const riskFreeAnnual = averageAnnualYieldInWindow(rf, aligned.firstTs, aligned.lastTs) ?? 0.03
 
   const patch: MonthlyEfficiencyGradePatch = {}
-  const footnotes: string[] = []
-
-  if (monthsHist < 4) {
+  if (first >= monthsBefore(last, 4) + 86400) {
     if (hasCapital) patch.capital = { grade: 'N/A' }
     if (hasAlpha) patch.alpha = { grade: 'N/A' }
-    if (patch.capital || patch.alpha) return { ...patch, footnotes: footnotes.length ? footnotes : undefined }
-    return null
+    return patch.capital || patch.alpha ? patch : null
   }
 
-  if (monthsHist < 12) {
-    footnotes.push(EFFICIENCY_PROVISIONAL_FOOTNOTE)
+  const etfCagr = cagrFromCloses(aligned.etf)
+  const coreCagr = cagrFromCloses(aligned.bench)
+  const marketCagr = cagrFromCloses(aligned.market)
+  if (etfCagr == null || coreCagr == null || marketCagr == null) return null
+
+  const provisional = first >= monthsBefore(last, 12) + 86400
+  const equityScale = mappedStackResidual ? equityN / 100 : null
+  if (provisional) {
+    patch.footnotes = [EFFICIENCY_PROVISIONAL_FOOTNOTE]
+  } else {
+    const historyMonths = Math.min(60, Math.max(12, (last - first) / (86400 * 30.44)))
+    patch.recent = {
+      historyMonths,
+      threeMonthGap: recentPerformanceGap(aligned, rf, 3, hasCapital && !hasAlpha, equityScale),
+      sixMonthGap: recentPerformanceGap(aligned, rf, 6, hasCapital && !hasAlpha, equityScale),
+    }
   }
 
   if (hasCapital) {
-    patch.capital = {
-      grade: capitalLetterFromExcess(capitalExcess),
-    }
+    const equityReturn = equityScale == null ? etfCagr : coreCagr * equityScale
+    const grade = capitalLetterFromScorePp((equityReturn - marketCagr) * 100)
+    patch.capital = { grade: provisional ? provisionalEtfGrade(grade) : grade }
   }
-
   if (hasAlpha) {
-    /** Equity sleeve notional as % of NAV (components use ~100 = full NAV in one sleeve). Scales core benchmark return so we do not treat partial-equity stacks as 100% equity. */
-    const equityNotionalScale =
-      useResidualStackedAlpha && mapped ? Math.min(1, Math.max(0, equityN / 100)) : 1
-    const alphaBeta =
-      useResidualStackedAlpha && beta != null ? beta - equityNotionalScale : beta
-    let baseScorePp: number
-    if (useResidualStackedAlpha) {
-      const alphaSleeveReturn = etfCagr - equityNotionalScale * benchmarkCagr
-      baseScorePp = (alphaSleeveReturn - (riskFreeAnnual + 0.0175)) * 100
-    } else {
-      baseScorePp = (etfCagr - riskFreeAnnual) * 100
-    }
-    const scorePp = alphaScorePpWithBetaBonus(baseScorePp, alphaBeta)
-    patch.alpha = {
-      grade: alphaLetterFromScorePp(scorePp),
-    }
+    const riskFree = averageAnnualYieldInWindow(rf, first, last) ?? 0.03
+    const overlay = equityScale == null ? 0 : Math.min(1, equityScale)
+    const financing = equityScale == null ? 0 : 0.0175
+    const excess = (etfCagr - overlay * coreCagr - riskFree - financing) * 100
+    const score = alphaScorePpWithBetaBonus(excess, beta == null ? null : beta - overlay)
+    const grade = alphaLetterFromScorePp(score)
+    patch.alpha = { grade: provisional ? provisionalEtfGrade(grade) : grade }
   }
-
-  if (monthsHist < 12) {
-    if (patch.capital?.grade) {
-      const stepped = downgradeLetterGradeOneStep(patch.capital.grade)
-      patch.capital = { grade: capEfficiencyGradeForShortHistory(stepped, 'B+') }
-    }
-    if (patch.alpha?.grade) {
-      const stepped = downgradeLetterGradeOneStep(patch.alpha.grade)
-      patch.alpha = { grade: capEfficiencyGradeForShortHistory(stepped, 'B+') }
-    }
-  }
-
-  if (footnotes.length) patch.footnotes = footnotes
   return patch
 }

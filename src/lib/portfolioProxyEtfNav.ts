@@ -23,9 +23,10 @@ const OFFICIAL_ETF_HOME: Record<string, string> = {
   GATRX: 'https://www.sec.gov/Archives/edgar/data/864230/000158064226006009/gatorcaplongshort497.htm',
 }
 
-/** Current TSX symbol for the BetaPro Nasdaq-100 2x Daily Bull ETF. */
+/** Former BetaPro tickers mapped to their current TSX symbols. */
 const TICKER_ALIASES: Readonly<Record<string, string>> = {
   'HQU.TO': 'QQU.TO',
+  'HSU.TO': 'SPXU.TO',
 }
 
 function slugFromUsRegistry(tickerUpper: string): string | null {

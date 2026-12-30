@@ -1,3 +1,4 @@
+import { adjustEtfGrade, asEtfGrade } from '@/lib/etfEfficiencyGrade'
 import type { EtfDynamicDef, EtfDynamicEfficiencyDef } from '@/lib/etfDynamicRegistryTypes'
 import { stackBucketExposureSplitPct } from '@/lib/etfStackExposureBySlug'
 import type {
@@ -12,13 +13,14 @@ import {
   insufficientHistoryTooltip,
 } from '@/lib/etfEfficiencyTooltipFraming'
 
-const LETTER_POINTS: Record<string, number> = { 'A+': 5, A: 4, 'B+': 3, B: 2, C: 1, D: 0 }
+const LETTER_POINTS: Record<string, number> = { 'A+': 5, A: 4, 'B+': 3, B: 2, 'B-': 1.5, C: 1, D: 0 }
 
 function pointsToLetter(points: number): string {
   if (points >= 4.5) return 'A+'
   if (points >= 3.5) return 'A'
   if (points >= 2.5) return 'B+'
-  if (points >= 1.5) return 'B'
+  if (points >= 1.75) return 'B'
+  if (points >= 1.25) return 'B-'
   if (points >= 0.5) return 'C'
   return 'D'
 }
@@ -156,30 +158,6 @@ export const US_ETF_DYNAMIC_EFFICIENCY: Record<string, EtfDynamicEfficiencyDef> 
     alpha: {
       tooltip: alphaEfficiencyStackedTooltip(
         'The sleeve beyond core equity-style beta is the paired gold and bitcoin book. Futures curve and collateral mechanics drive incremental outcomes.'
-      ),
-    },
-  },
-  ooqb: {
-    capital: {
-      tooltip: capitalEfficiencyTooltip(
-        'OOQB targets roughly ~100% Nasdaq-100 notional alongside ~100% bitcoin futures exposure in one listed wrapper (Volatility Shares One+One™ design).'
-      ),
-    },
-    alpha: {
-      tooltip: alphaEfficiencyStackedTooltip(
-        'The non-core sleeve is bitcoin futures exposure implemented alongside Nasdaq beta. Implementation, margin, and roll dominate versus a single-index mental model.'
-      ),
-    },
-  },
-  oosb: {
-    capital: {
-      tooltip: capitalEfficiencyTooltip(
-        'OOSB targets ~100% S&P 500 notional alongside ~100% bitcoin futures: stacked large-cap U.S. beta plus digital-asset futures.'
-      ),
-    },
-    alpha: {
-      tooltip: alphaEfficiencyStackedTooltip(
-        'The incremental sleeve is bitcoin futures stacked on the equity book. Futures funding, exchange limits, and path risk are the main non-equity levers.'
       ),
     },
   },
@@ -415,8 +393,8 @@ export const US_ETF_DYNAMIC_EFFICIENCY: Record<string, EtfDynamicEfficiencyDef> 
   },
   foxy: {
     alpha: {
-      tooltip: insufficientHistoryTooltip(
-        'FOXY harvests EM currency carry (long high-yield, short low-yield EM pairs) and G10 mean reversion via currency forwards and futures. Launched February 2025; insufficient live history to grade alpha efficiency.'
+      tooltip: alphaEfficiencyUnstackedTooltip(
+        'FOXY trades emerging market currency carry and G10 mean reversion through forwards and futures.'
       ),
     },
   },
@@ -483,7 +461,7 @@ export const US_ETF_DYNAMIC_EFFICIENCY: Record<string, EtfDynamicEfficiencyDef> 
   },
   gmix: {
     capital: {
-      tooltip: insufficientHistoryTooltip('GMIX targets U.S. large-cap equity exposure. Its live history is too short to grade capital efficiency.'),
+      tooltip: insufficientHistoryTooltip('GMIX targets S&P 500 exposure. Its live history is too short to grade capital efficiency.'),
     },
     alpha: {
       tooltip: insufficientHistoryTooltip('The global macro sleeve takes long and short positions across asset classes. Its exposure varies with the managers’ views.'),
@@ -565,7 +543,7 @@ export const US_ETF_DYNAMIC_EFFICIENCY: Record<string, EtfDynamicEfficiencyDef> 
   rssb: {
     capital: {
       tooltip: capitalEfficiencyTooltip(
-        'RSSB stacks 100% global equity (ACWI) and 100% intermediate Treasuries on the same capital. Capital efficiency grades the equity sleeve versus SPY.'
+        'RSSB stacks 100% global equity (ACWI) and 100% intermediate Treasuries on the same capital. The equity grade compares VT with SPY over RSSB’s live history.'
       ),
     },
     alpha: {
@@ -816,7 +794,7 @@ export const CA_ETF_DYNAMIC_EFFICIENCY: Record<string, EtfDynamicEfficiencyDef> 
   hsu: {
     capital: {
       tooltip: capitalEfficiencyTooltip(
-        'HSU is a 2x daily S&P 500 leverage sleeve in CAD. Capital efficiency reflects realized excess return versus a broad U.S. equity benchmark after compounding drag and financing costs.'
+        'SPXU targets twice the daily S&P 500 return. The grade compares its annualized return with XSP.TO, a CAD-hedged S&P 500 ETF.'
       ),
     },
   },
@@ -865,21 +843,21 @@ export const CA_ETF_DYNAMIC_EFFICIENCY: Record<string, EtfDynamicEfficiencyDef> 
   hdge: {
     alpha: {
       tooltip: alphaEfficiencyUnstackedTooltip(
-        "HDGE.TO is Accelerate's long/short equity fund running a diversified book of individual stock longs and shorts across North American equities. The benchmark hurdle for CA ETFs uses XSP.TO."
+        "HDGE.TO is Accelerate's long/short equity fund running a diversified book of individual stock longs and shorts across North American equities. XSP.TO measures equity beta. The return hurdle is the average U.S. Treasury bill yield."
       ),
     },
   },
   pfmn: {
     alpha: {
       tooltip: alphaEfficiencyUnstackedTooltip(
-        'PFMN runs a systematic market-neutral long/short equity book by Picton Mahoney, targeting near-zero net beta. The benchmark hurdle for CA ETFs uses XSP.TO.'
+        'PFMN runs a systematic market-neutral long/short equity book by Picton Mahoney, targeting near-zero net beta. XSP.TO measures equity beta. The return hurdle is the average U.S. Treasury bill yield.'
       ),
     },
   },
   arb: {
     alpha: {
       tooltip: alphaEfficiencyUnstackedTooltip(
-        "ARB.TO is Accelerate's merger and SPAC arbitrage fund: long announced deal targets against deal terms, with short positions in the acquirer when applicable. The benchmark hurdle for CA ETFs uses XSP.TO."
+        "ARB.TO is Accelerate's merger and SPAC arbitrage fund: long announced deal targets against deal terms, with short positions in the acquirer when applicable. XSP.TO measures equity beta. The return hurdle is the average U.S. Treasury bill yield."
       ),
     },
   },
@@ -898,24 +876,8 @@ export function mergeDynamicEtfEfficiency(
   universe: 'us' | 'ca',
   snapshot?: MonthlyEfficiencySnapshot | null
 ): EtfDynamicDef {
-  const map = universe === 'us' ? US_ETF_DYNAMIC_EFFICIENCY : CA_ETF_DYNAMIC_EFFICIENCY
-  const staticEff = def.efficiency ?? map[slug]
-
-  if (!staticEff) return def
-
-  // When monthly recompute is disabled, static grades are editorial and must not be wiped.
-  if (def.monthlyGradeRecompute === false) {
-    return { ...def, efficiency: attachStackedEfficiency(def, staticEff, slug) }
-  }
-
-  const patch = snapshot
-    ? universe === 'us'
-      ? snapshot.us[slug] ?? null
-      : snapshot.ca[slug] ?? null
-    : null
-
-  const merged = applyMonthlyEfficiencyGradePatch(staticEff, patch)
-  return { ...def, efficiency: attachStackedEfficiency(def, merged, slug) }
+  const patch = snapshot?.[universe][slug] ?? null
+  return mergeDynamicEtfEfficiencyWithPatch(def, slug, universe, patch)
 }
 
 /** Merge using a precomputed monthly patch (single-slug fetch path). */
@@ -933,5 +895,15 @@ export function mergeDynamicEtfEfficiencyWithPatch(
     return { ...def, efficiency: attachStackedEfficiency(def, staticEff, slug) }
   }
   const merged = applyMonthlyEfficiencyGradePatch(staticEff, patch)
-  return { ...def, efficiency: attachStackedEfficiency(def, merged, slug) }
+  const efficiency = attachStackedEfficiency(def, merged, slug)
+  // Apply the fund-level move once, after blending the sleeves of a stack.
+  const line = efficiency.stacked ?? (patch?.capital ? efficiency.capital : efficiency.alpha)
+  const base = asEtfGrade(line?.grade)
+  if (line && base && patch?.recent) {
+    const { threeMonthGap, sixMonthGap, historyMonths } = patch.recent
+    const grade = adjustEtfGrade(base, threeMonthGap, sixMonthGap, historyMonths)
+    line.grade = grade
+    line.gradeTone = grade === 'A+' ? 'gold' : 'muted'
+  }
+  return { ...def, efficiency }
 }

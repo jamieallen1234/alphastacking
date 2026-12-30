@@ -65,7 +65,7 @@ export async function getCachedMonthlyEfficiencyPatchForSlug(
         return computeMonthlyEfficiencyPatchForSlug(def, staticEff, spy5y, rf5y, slug)
       },
       [
-        'etf-efficiency-monthly-per-slug-v26-grade-input-signature',
+        'etf-efficiency-monthly-per-slug-v32-completed-sessions',
         monthKey,
         universe,
         slug,

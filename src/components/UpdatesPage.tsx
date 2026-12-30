@@ -5,7 +5,8 @@ import { homePath } from '@/lib/siteRegion'
 import { getUpdatesFeed, type UpdateEntry } from '@/lib/updatesFeed'
 import { getEtfHubOverallRatings, type EtfHubOverallRatings } from '@/lib/etfHubOverallRatings'
 import { loadPortfolioHubAlphaBySlug, type PortfolioHubSlugData } from '@/lib/loadPortfolioHubAlpha'
-import { computeBlendedGrade, type PortfolioLetterGrade } from '@/lib/portfolioHubGrade'
+import { computeBlendedGrade } from '@/lib/portfolioHubGrade'
+import type { EtfEfficiencyGrade } from '@/lib/etfEfficiencyGrade'
 import styles from './UpdatesPage.module.css'
 
 export type UpdatesPageEdition = 'us' | 'ca'
@@ -14,7 +15,7 @@ function ratingForEntry(
   entry: UpdateEntry,
   portfolioDataBySlug: Record<string, PortfolioHubSlugData>,
   etfRatings: EtfHubOverallRatings
-): PortfolioLetterGrade | null {
+): EtfEfficiencyGrade | null {
   if (entry.kind === 'etf') return etfRatings[entry.slug] ?? null
   if (entry.kind !== 'portfolio' || entry.weightedBeta == null) return null
   const data = portfolioDataBySlug[entry.slug]

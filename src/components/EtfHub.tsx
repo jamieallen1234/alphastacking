@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { getEtfHubCategoryRows } from '@/lib/etfCategories'
 import { getEtfHubItems, type EtfHubListItem } from '@/lib/etfHubData'
 import { getEtfHubOverallRatings } from '@/lib/etfHubOverallRatings'
-import { gradeRank, type PortfolioLetterGrade } from '@/lib/portfolioHubGrade'
+import { etfGradeRank, type EtfEfficiencyGrade } from '@/lib/etfEfficiencyGrade'
 import EtfPageHubNav from '@/components/EtfPageHubNav'
 import styles from './EtfHub.module.css'
 
@@ -16,7 +16,7 @@ export interface EtfHubProps {
   edition: 'us' | 'ca'
 }
 
-function EtfRow({ item, grade }: { item: EtfHubListItem; grade: PortfolioLetterGrade | null }) {
+function EtfRow({ item, grade }: { item: EtfHubListItem; grade: EtfEfficiencyGrade | null }) {
   const gradeClass = [
     styles.ratingGrade,
     grade === 'A+' ? styles.ratingGradeAPlus : grade === 'A' ? styles.ratingGradeA : '',
@@ -72,7 +72,7 @@ export default async function EtfHub({ listing, edition }: EtfHubProps) {
           {categoryRows.map((cat) => {
             const items = getEtfHubItems(listing, cat.id, edition)
               .map((item) => ({ item, grade: ratings[item.key] ?? null }))
-              .sort((a, b) => gradeRank(a.grade) - gradeRank(b.grade))
+              .sort((a, b) => etfGradeRank(a.grade) - etfGradeRank(b.grade))
             return (
               <section
                 key={cat.id}

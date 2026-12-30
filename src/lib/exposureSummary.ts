@@ -26,13 +26,14 @@ const EXPOSURE_BY_TICKER: Record<string, ExposureModel> = {
   QLD: { longEquityPct: 200, shortEquityPct: 0, alphaPct: 0 },
   TQQQ: { longEquityPct: 300, shortEquityPct: 0, alphaPct: 0 },
   WX: { longEquityPct: 200, shortEquityPct: 0, alphaPct: 0 },
-  'HSU.TO': { longEquityPct: 200, shortEquityPct: 0, alphaPct: 0 },
+  'SPXU.TO': { longEquityPct: 200, shortEquityPct: 0, alphaPct: 0 },
   'QQU.TO': { longEquityPct: 200, shortEquityPct: 0, alphaPct: 0 },
   'USSL.TO': { longEquityPct: 125, shortEquityPct: 0, alphaPct: 0 },
   'QQQL.TO': { longEquityPct: 125, shortEquityPct: 0, alphaPct: 0 },
   'HEQL.TO': { longEquityPct: 125, shortEquityPct: 0, alphaPct: 0 },
 
   // Long-only equity sleeves
+  VIRT: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
   SPY: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
   XLE: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
   QQQ: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
@@ -63,8 +64,6 @@ const EXPOSURE_BY_TICKER: Record<string, ExposureModel> = {
   RSSY: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 100 },
   RSSB: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 100 },
   HOLD: { longEquityPct: 75, shortEquityPct: 0, alphaPct: 75 },
-  OOQB: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 100 },
-  OOSB: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 100 },
   RSSX: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 100 },
   // Dual non-equity stacks (no listed equity sleeve): 0% equity, 100% + 100% → 200% gross alpha & alts.
   BTGD: { longEquityPct: 0, shortEquityPct: 0, alphaPct: 200 },
@@ -89,6 +88,7 @@ const EXPOSURE_BY_TICKER: Record<string, ExposureModel> = {
   EDV: { longEquityPct: 0, shortEquityPct: 0, alphaPct: 100 },
 
   // Alternatives / macro / arb
+  DBMF: { longEquityPct: 0, shortEquityPct: 0, alphaPct: 100 },
   FLSP: { longEquityPct: 0, shortEquityPct: 0, alphaPct: 100 },
   IALT: { longEquityPct: 0, shortEquityPct: 0, alphaPct: 100 },
   ILS: { longEquityPct: 0, shortEquityPct: 0, alphaPct: 100 },

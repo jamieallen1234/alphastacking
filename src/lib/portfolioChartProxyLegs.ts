@@ -67,8 +67,6 @@ export const CHART_STACK_PRODUCT_PROXY_LEGS: Record<string, ProxyDef> = {
   /** Same 2x-daily VT objective; WLDU live returns extend WX from Mar 2026 to its Jun 2026 listing. */
   WX: { legs: ['WLDU'], grossExposurePct: 100 },
   BTGD: { legs: ['BITO', 'GLD'] },
-  OOQB: { legs: ['QQQ', 'BITO'] },
-  OOSB: { legs: ['SPY', 'BITO'] },
   RSSX: { legs: ['SPY', 'BITO', 'GLD'] },
   /** Pre-listing: 50% cash-flow "cash cows" value + 50% quality-GARP blend; extends joint history before VFLO's inception. */
   VFLO: { legs: [{ blend: [{ symbol: 'COWZ', weight: 0.5 }, { symbol: 'GARP', weight: 0.5 }] }] },

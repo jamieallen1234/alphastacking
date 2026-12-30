@@ -178,7 +178,7 @@ export const usPortfolioRoutes: PortfolioRouteDef[] = [
     rebalance: 'annual',
     title: 'Premia',
     badge: 'Advanced',
-    description: 'Leveraged S&P 500 and Nasdaq-100 funds make up 40% of the portfolio. The rest combines systematic strategies, managed futures and catastrophe bonds.',
+    description: 'Leveraged S&P 500 and Nasdaq-100 funds make up 35% of the portfolio. A 5% stake in Virtu Financial adds exposure to market making alongside systematic strategies, managed futures and catastrophe bonds.',
     addedAt: '2026-05-23',
     weightedBeta: weightedBeta(usPremiaStackHoldings),
   },

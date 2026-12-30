@@ -6,10 +6,8 @@ box once posted. Text is copy-paste ready as written. Every ETF entry's
 Efficiency grade pulled directly from the site's grading engine on the
 date this file was generated. Grades recompute monthly on the live site,
 so re-pull (see "Regenerating grades" below) before posting anything more
-than a few weeks old, in case a grade has moved. Six US tickers (NTSD,
-WDIG, VIRT, OOQB, OOSB, RSIT) return no grade at all, either too new or
-outside the graded fund types; those entries describe the fund only and
-skip the grade clause rather than inventing one.
+than a few weeks old, in case a grade has moved. Some funds have no grade.
+Those entries describe the fund only and skip the grade clause.
 
 **Posting order:** don't post straight down this list. The order here is
 intentionally mixed (not alphabetical, not grouped strictly by category)
@@ -87,11 +85,8 @@ values match what a visitor sees on the ETF page that day.
 - [ ] **VIRT** is the only pure-play HFT stock on the site: market-making revenue accelerates when volatility spikes, no roll drag like VIX ETFs carry. https://alphastacking.co/us-etfs/virt
 - [ ] S&P 500 option structures built as a tail-risk sleeve alongside equity beta. **CAOS**. Learn why it's rated C Alpha Efficiency at alphastacking.co. https://alphastacking.co/us-etfs/caos
 - [ ] **ATTR** pairs actively managed US large-cap exposure with tactical tail-risk options overlays aimed at drawdown mitigation. Learn why it's rated C Alpha Efficiency at alphastacking.co. https://alphastacking.co/us-etfs/attr
-- [ ] ~100% Nasdaq-100, ~100% bitcoin futures, one capital-efficient sleeve. **OOQB**, often shorthanded as "QQQ + BTC." https://alphastacking.co/us-etfs/ooqb
-- [ ] **OOSB** runs the same dual-exposure structure as OOQB, S&P 500 instead of Nasdaq: ~100% equity, ~100% bitcoin futures. https://alphastacking.co/us-etfs/oosb
 - [ ] Large-cap US equity stacked with gold and bitcoin sleeves both. **RSSX**, the Return Stacked line's three-way stack. Learn why it's rated A+ Capital Efficiency and D Alpha Efficiency at alphastacking.co. https://alphastacking.co/us-etfs/rssx
 - [ ] **SPBC** runs 100% S&P 500 equity with a targeted ~10% spot bitcoin overlay via ETPs, rebalanced quarterly. Learn why it's rated A Capital Efficiency and D Alpha Efficiency at alphastacking.co. https://alphastacking.co/us-etfs/spbc
-- [ ] Crude oil and bitcoin futures, roughly balanced notional sleeves, actively managed. **WTIB**. Learn why it's rated B+ Alpha Efficiency at alphastacking.co. https://alphastacking.co/us-etfs/wtib
 - [ ] **BTGD** stacks ~100% bitcoin and ~100% gold exposure via futures and ETPs. Quantify's STKd structure. Learn why it's rated C Alpha Efficiency at alphastacking.co. https://alphastacking.co/us-etfs/btgd
 - [ ] Leveraged long exposure to a blended crypto and precious-metals sleeve. **BEGS**, from Rareview. Learn why it's rated D Alpha Efficiency at alphastacking.co. https://alphastacking.co/us-etfs/begs
 
@@ -128,7 +123,7 @@ values match what a visitor sees on the ETF page that day.
 - [ ] **US Alpha Stack** pairs leveraged U.S. stocks with long/short equity, trend following and systematic alternatives. The portfolio targets beta near 1.0. https://alphastacking.co/portfolios/us-advanced
 - [ ] Momentum, free-cash-flow value, and Nasdaq-100 growth, buffered by long/short equity, no leverage anywhere. That's the **Factor - Momentum & Value Barbell**. https://alphastacking.co/portfolios/us-core-buy-hold
 - [ ] **Trend - CTA / Managed Futures** pairs S&P 500 exposure with trend following and global macro. Managed futures can take long and short positions across markets. https://alphastacking.co/portfolios/alpha-stack
-- [ ] **Premia** pairs leveraged S&P 500 and Nasdaq-100 exposure with systematic strategies, catastrophe bonds and managed futures. https://alphastacking.co/portfolios/premia-stack
+- [ ] **Premia** combines leveraged U.S. equities, systematic strategies, catastrophe bonds and managed futures with a 5% stake in market maker Virtu Financial. https://alphastacking.co/portfolios/premia-stack
 - [ ] **Return Stacked - 5:4:3:2:1** puts its largest allocation in U.S. stocks and managed futures. Gold and energy stocks hedge inflation, while long-term Treasuries hedge deflation. https://alphastacking.co/portfolios/5-4-3-2-1
 - [ ] **LETF Stack - 2x** pairs a 2x S&P 500 leveraged core with long-duration Treasuries, managed futures trend, and gold for cross-regime balance. https://alphastacking.co/portfolios/letf-stack-2x
 - [ ] Same structure as the 2x version, one turn higher: 3x S&P 500 core, Treasuries, trend, gold. **LETF Stack - 3x**, advanced. https://alphastacking.co/portfolios/letf-stack-3x

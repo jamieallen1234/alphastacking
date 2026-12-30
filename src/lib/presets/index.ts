@@ -158,11 +158,12 @@ export const usAlphaStackHoldings: PresetHolding[] = [
 /** Annual rebalance with a 2× equity core and four alternatives sleeves. */
 export const usPremiaStackHoldings: PresetHolding[] = [
   { ticker: 'SSO', weightPct: 25, beta: 2, blurb: 'Targets twice the daily return of the S&P 500.' },
-  { ticker: 'QLD', weightPct: 15, beta: 2.78, blurb: 'Targets twice the daily return of the Nasdaq-100.' },
+  { ticker: 'QLD', weightPct: 10, beta: 2.78, blurb: 'Targets twice the daily return of the Nasdaq-100.' },
   { ticker: 'IALT', weightPct: 20, beta: 0.35, blurb: 'Systematic alternatives across equity, credit and macro strategies.' },
   { ticker: 'FLSP', weightPct: 10, beta: 0, blurb: 'Systematic long/short equity and style premia sleeve.' },
   { ticker: 'ILS', weightPct: 15, beta: 0.05, blurb: catastropheBondBlurb },
   { ticker: 'DBMF', weightPct: 15, beta: 0.05, blurb: 'Managed futures across equities, rates, currencies and commodities.' },
+  { ticker: 'VIRT', weightPct: 5, beta: 0.76, blurb: 'Virtu Financial earns trading spreads as a market maker. Higher trading volume can lift earnings during volatile markets.' },
 ]
 
 /** 35 / 20 / 15 / 20 / 10 annual-rebalance: USSL + QQQL leveraged core, FINN concentrated momentum, managed futures, market-neutral. Weighted beta ~1.00. */
@@ -378,7 +379,7 @@ export const PRESET_DEFINITIONS: PresetDefinition[] = [
     cadDenominated: false,
     rebalanceSchedule: 'annual',
     holdings: usPremiaStackHoldings,
-    extraCacheKeyTags: ['annual-rebal', 'sso-qld-ialt-flsp-ils-dbmf-v1'],
+    extraCacheKeyTags: ['annual-rebal', 'sso-qld-ialt-flsp-ils-dbmf-virt-v2'],
   },
   {
     id: US_INTL_PRESET_ID,

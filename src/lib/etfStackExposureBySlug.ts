@@ -28,8 +28,6 @@ export type EtfStackExposureConfig = {
    */
   equityCoreBenchmarkSymbol?: string
   equityCoreBenchmarkBlend?: Array<{ symbol: string; weightPct: number }>
-  /** When true, `coreBenchmarkBlend` is treated as the equity-only core (every leg is equity). */
-  equityOnlyUsesCoreBlend?: boolean
   /** Explicitly force all-equity stack capital treatment. */
   allEquityStack?: boolean
 }
@@ -112,9 +110,8 @@ export const ETF_STACK_EXPOSURE_BY_SLUG: Record<string, EtfStackExposureConfig> 
     capitalMarketBenchmarkSymbol: 'SPY',
     coreBenchmarkBlend: [
       { symbol: 'SPY', weightPct: 90 },
-      { symbol: 'VDU', weightPct: 60 },
+      { symbol: 'EFA', weightPct: 60 },
     ],
-    equityOnlyUsesCoreBlend: true,
     allEquityStack: true,
   },
   ntsx: {
@@ -231,22 +228,6 @@ export const ETF_STACK_EXPOSURE_BY_SLUG: Record<string, EtfStackExposureConfig> 
     ],
     capitalMarketBenchmarkSymbol: 'SPY',
     coreBenchmarkSymbol: 'IBIT',
-  },
-  ooqb: {
-    components: [
-      { name: 'Nasdaq-100 equity', pct: 100, bucket: 'capital', assetClass: 'equity' },
-      { name: 'Bitcoin futures', pct: 100, bucket: 'alpha', assetClass: 'crypto' },
-    ],
-    capitalMarketBenchmarkSymbol: 'SPY',
-    coreBenchmarkSymbol: 'QQQ',
-  },
-  oosb: {
-    components: [
-      { name: 'S&P 500 equity', pct: 100, bucket: 'capital', assetClass: 'equity' },
-      { name: 'Bitcoin futures', pct: 100, bucket: 'alpha', assetClass: 'crypto' },
-    ],
-    capitalMarketBenchmarkSymbol: 'SPY',
-    coreBenchmarkSymbol: 'SPY',
   },
   begs: {
     components: [

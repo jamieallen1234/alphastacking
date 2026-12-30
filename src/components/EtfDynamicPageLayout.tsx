@@ -377,6 +377,13 @@ export default function EtfDynamicPageLayout({
       {similarEtfs != null && similarEtfs.length > 0 ? (
         <div className={styles.bodySection}>
           <h2>Similar ETFs</h2>
+          <p>
+            Correlation compares each ETF’s daily returns with {def.displayTicker} over the past year.
+            It requires at least 20 matching returns.
+            {def.yahooSymbol === 'GATR' || similarEtfs.some(item => item.ticker === 'GATR')
+              ? ' GATR includes its predecessor mutual fund, GATRX, before December 14, 2026.'
+              : null}
+          </p>
           <div className={styles.similarEtfTableWrap}>
             <table className={styles.similarEtfTable}>
               <thead>
@@ -384,6 +391,7 @@ export default function EtfDynamicPageLayout({
                   <th>Ticker</th>
                   <th>Name</th>
                   <th>Score</th>
+                  <th aria-sort="descending">Correlation (1Y) ↓</th>
                   <th>MER</th>
                   <th>AUM</th>
                 </tr>
@@ -398,6 +406,7 @@ export default function EtfDynamicPageLayout({
                     <td>
                       <strong>{primarySimilarityHeadline.grade}</strong>
                     </td>
+                    <td aria-label="Reference ETF">–</td>
                     <td>{def.mer}</td>
                     <td>{def.aum}</td>
                   </tr>
@@ -411,6 +420,7 @@ export default function EtfDynamicPageLayout({
                     <td>
                       <strong>{item.displayScore}</strong>
                     </td>
+                    <td>{item.correlation1y?.toFixed(2).replace('-0.00', '0.00') ?? 'N/A'}</td>
                     <td>{item.mer}</td>
                     <td>{item.aum}</td>
                   </tr>

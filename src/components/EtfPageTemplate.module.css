@@ -259,8 +259,14 @@
 .similarEtfTable {
   width: 100%;
   border-collapse: collapse;
-  min-width: 640px;
+  min-width: 720px;
   background: rgba(var(--rgb-text), 0.015);
+}
+
+.similarEtfTable th:nth-child(4),
+.similarEtfTable td:nth-child(4) {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .similarEtfTable th,

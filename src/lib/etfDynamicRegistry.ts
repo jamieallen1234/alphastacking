@@ -13,13 +13,9 @@ import {
 import { HFGM_ASGM_SYNTHETIC_ANNUAL_DRAG } from '@/lib/syntheticChartConstants'
 
 const NTSD_CAPITAL_SLEEVE_P2 =
-  'NTSD targets a capital-efficient blend of U.S. large-cap equity with additional developed international equity notional via futures and related instruments. It’s a 90/60-style equity stack, not an uncorrelated managed-futures alpha sleeve.'
+  'NTSD targets 90% U.S. equity and 60% developed international equity exposure. The grade compares the fund’s live return with SPY over the same dates.'
 
-import type {
-  EtfDynamicDef,
-  EtfDynamicEfficiencyDef,
-  EtfDynamicEfficiencyLineDef,
-} from '@/lib/etfDynamicRegistryTypes'
+import type { EtfDynamicDef } from '@/lib/etfDynamicRegistryTypes'
 
 export type {
   EtfDynamicDef,
@@ -131,82 +127,6 @@ export const US_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
     ],
     officialUrl: 'https://quantifyfunds.com/btgd',
     officialLabel: 'Quantify Funds (BTGD)',
-  },
-
-  ooqb: {
-    yahooSymbol: 'OOQB',
-    capitalBucketExposurePct: 100,
-    alphaBucketExposurePct: 100,
-    hubCategoryId: 'crypto',
-    badge: 'Return Stacked - Crypto',
-    h1Title: 'OOQB — One+One™ Nasdaq-100® and Bitcoin ETF',
-    displayTicker: 'OOQB',
-    issuer: 'Volatility Shares',
-    inception: 'Feb 18, 2025',
-    addedToSite: '2026-04-17',
-    structure: 'Stacked Nasdaq-100 + bitcoin',
-    mer: '0.85%',
-    aum: '~$180M',
-    pageTitle: 'OOQB ETF — Alpha Stacking',
-    description: 'One+One Nasdaq-100 and Bitcoin ETF (OOQB).',
-    contentFormat: 'html',
-    lede: cryptoLede(
-      'OOQB',
-      'targets ~100% Nasdaq-100 exposure alongside ~100% bitcoin futures exposure in one listed wrapper.'
-    ),
-    strategyParas: [
-      'Volatility Shares built its franchise engineering listed products around volatility and convexity; OOQB extends that toolkit to “One+One” stacking—Nasdaq-100 futures or swaps plus bitcoin futures so each dollar of NAV carries roughly a dollar of each risk factor before fees.',
-      'Because both sleeves are high-beta, margin and exchange rules can force de-risking faster than a 60/40 fund. If one leg limits up or down while the other remains open, execution gaps can be meaningful.',
-    ],
-    pedigreeParas: ped(
-      `Volatility Shares is best known for VIX-linked ETPs that broke new ground (and new risk education) for U.S. investors; the sponsor’s DNA is derivatives engineering, not plain-vanilla indexing—OOQB inherits that culture: tight operations desks, aggressive disclosure updates, and a user base that understands path risk.`,
-      `Listed AUM across Volatility Shares is meaningful within structured ETPs but small compared to BlackRock or State Street. Expect episodic liquidity pockets around headline crypto moves rather than continuous tight spreads.`,
-    ),
-    outperfParas: [
-      'Outperforms when both Nasdaq and bitcoin trend together, dispersion stays orderly, and <strong>funding markets behave</strong>.',
-      'Underperforms when <strong>bitcoin funding blows out</strong> while Nasdaq gaps down: both legs correlate higher than expected, so each sleeve needs independent drivers to earn.',
-    ],
-    officialUrl:
-      'https://www.sec.gov/Archives/edgar/data/1884021/000121390025015195/ea0230938-03_497k.htm',
-    officialLabel: 'Volatility Shares — SEC summary prospectus (OOQB)',
-  },
-
-  oosb: {
-    yahooSymbol: 'OOSB',
-    capitalBucketExposurePct: 100,
-    alphaBucketExposurePct: 100,
-    hubCategoryId: 'crypto',
-    badge: 'Return Stacked - Crypto',
-    h1Title: 'OOSB — One+One™ S&P 500® and Bitcoin ETF',
-    displayTicker: 'OOSB',
-    issuer: 'Volatility Shares',
-    inception: 'Feb 18, 2025',
-    addedToSite: '2026-04-17',
-    structure: 'Stacked S&P 500 + bitcoin',
-    mer: '0.85%',
-    aum: '~$95M',
-    pageTitle: 'OOSB ETF — Alpha Stacking',
-    description: 'One+One S&P 500 and Bitcoin ETF (OOSB).',
-    contentFormat: 'html',
-    lede: cryptoLede(
-      'OOSB',
-      'targets ~100% S&P 500 exposure alongside ~100% bitcoin futures in a single fund.'
-    ),
-    strategyParas: [
-      'OOSB swaps broad U.S. large-cap beta for Nasdaq in OOQB’s recipe—same stacking idea, different equity factor: you inherit S&P sector breadth (financials, industrials, defensives) alongside bitcoin’s idiosyncratic path.',
-      'Implementation still relies on futures/swap stacks; compare roll yields on S&P futures versus CME bitcoin contracts when contango/backwardation dominates P&L more than cash equity dividends.',
-    ],
-    pedigreeParas: ped(
-      `Volatility Shares remains one of the few issuers repeatedly bringing “vol + crypto + equity stack” ideas to market quickly; regulators and exchanges treat these filings with scrutiny, so prospectus supplements are often the best real-time source for exposure caps.`,
-      `Because OOQB and OOSB share sponsor DNA, stress-test them as siblings: if you own both, you may be doubling bitcoin risk while swapping Nasdaq for S&P—be explicit about the net macro bet.`,
-    ),
-    outperfParas: [
-      'Outperforms when the S&P grinds higher on broad earnings while bitcoin captures a <strong>parallel liquidity bid</strong>: diversification shows up when correlations stay below one even as both rise.',
-      'Underperforms when <strong>macro tightening hits every risk asset</strong> simultaneously: two high-beta sleeves in one wrapper, it needs orderly bull markets with functioning futures markets.',
-    ],
-    officialUrl:
-      'https://www.sec.gov/Archives/edgar/data/1884021/000121390025015194/ea0230935-03_497k.htm',
-    officialLabel: 'Volatility Shares — SEC summary prospectus (OOSB)',
   },
 
   rssx: {
@@ -1245,7 +1165,7 @@ export const US_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
     addedToSite: '2026-06-16',
     structure: 'Active emerging-markets equity',
     mer: '0.86%',
-    aum: 'see ETF Facts',
+    aum: '~$580M',
     pageTitle: 'EMEQ ETF — Alpha Stacking',
     description: 'Nomura Focused Emerging Markets Equity ETF (EMEQ): active emerging-markets equity.',
     contentFormat: 'html',
@@ -1257,7 +1177,7 @@ export const US_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
     ],
     pedigreeParas: ped(
       `EMEQ is advised by Nomura Asset Management USA on the Nomura ETF Trust, with Delaware Management Company in the structure. The fund and trust were rebranded from Macquarie to Nomura effective December 2025 after Nomura acquired Macquarie's U.S. public asset-management business; the emerging-markets team carries over the prior Macquarie fundamental process and sits inside Nomura's large global asset-management group.`,
-      `Versus a passive EM index fund, EMEQ is a manager-skill bet: the edge rests on moat-focused stock selection and valuation discipline holding up across volatile EM cycles. Check the Nomura product page and ETF Facts for current holdings, personnel, and assets before allocating.`,
+      'EMEQ had $580.21 million in assets under management as of December 18, 2026. <a href="https://ycharts.com/companies/EMEQ/total_assets_under_management" target="_blank" rel="noopener noreferrer">YCharts</a>',
     ),
     outperfParas: [
       `Outperforms when <strong>active selection is rewarded</strong> in emerging markets: dispersion is high, fundamentals separate winners from index deadweight, and durable-moat names rerate, often a growth environment for EM with stable or weakening dollar funding.`,
@@ -1608,18 +1528,17 @@ export const US_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
     issuer: 'BlackRock / iShares',
     inception: 'Nov 17, 2026',
     addedToSite: '2026-12-24',
-    structure: 'U.S. large-cap equity and tactical global macro, benchmarked to the S&P 500',
+    structure: 'S&P 500 exposure and global macro',
     mer: '0.85%',
     aum: '~$44.5M',
     pageTitle: 'GMIX ETF | iShares Macro AlphaBeta Active ETF',
     description:
-      'GMIX pairs U.S. large-cap equity exposure with a global macro strategy. See how stocks and index futures combine to deliver roughly 100% equity exposure.',
+      'GMIX targets S&P 500 exposure alongside a global macro strategy.',
     contentFormat: 'html',
     lede:
-      'GMIX combines <strong>global macro</strong> with <strong>roughly 100% U.S. equity exposure</strong>. The S&P 500 is the benchmark. BlackRock can vary the exposure as markets change.',
+      'GMIX targets <strong>S&P 500 exposure</strong> alongside a <strong>global macro</strong> strategy.',
     strategyParas: [
-      'On December 23, 2026, GMIX held stocks worth 80.2% of net assets, plus long S&P 500 futures with 25.2% notional exposure and a 5.1% short in Nasdaq-100 futures. Those positions netted to <strong>100.3% of fund assets</strong>. The Nasdaq short changes the sector mix and can lag the S&P 500 when technology leads.',
-      'The equity sleeve targets U.S. large-cap returns over a business cycle. The macro team takes long and short positions across global equities, bonds, currencies, and commodities. Futures and swaps let the team express those views while holding cash for collateral.',
+      'The macro team takes long and short positions across global equities, bonds, currencies, and commodities. Futures and swaps let the team express those views while holding cash for collateral.',
       'A trade that favors one country’s bonds over another’s can earn a return even if both markets fall, provided the long side loses less than the short side. The risk is that the macro book adds to equity beta just as stocks sell off. The prospectus gives the managers discretion over the allocation to each sleeve.',
     ],
     pedigreeParas: ped(
@@ -1875,7 +1794,7 @@ export const US_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
     h1Title: 'RSSB — Return Stacked® Global Stocks & Bonds ETF',
     displayTicker: 'RSSB',
     issuer: 'Tidal / Return Stacked ETFs',
-    inception: 'Feb 6, 2024',
+    inception: 'Dec 4, 2023',
     addedToSite: '2026-05-05',
     structure: 'Return-stacked global equity + Treasuries',
     capitalBucketExposurePct: 100,
@@ -1901,12 +1820,12 @@ export const US_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
     efficiency: {
       capital: {
         tooltip: capitalEfficiencyTooltip(
-          'RSSB carries a global equity sleeve as the capital bucket. The grade scores that equity component versus SPY under the site framework.'
+          'RSSB targets 100% global equity exposure. The grade compares VT with SPY over RSSB’s live history.'
         ),
       },
       alpha: {
         tooltip: alphaEfficiencyStackedTooltip(
-          'The second sleeve is U.S. Treasury futures layered through derivatives. The alpha grade measures whether that overlay clears hurdle versus costs.'
+          'The estimated Treasury contribution is RSSB’s annualized return minus VT’s. This estimate also captures tracking differences and fund expenses.'
         ),
       },
     },
@@ -2435,9 +2354,7 @@ export const US_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
     efficiency: {
       alpha: {
         grade: 'A',
-        tooltip: alphaEfficiencyUnstackedTooltip(
-          'Alpha is scored as VIRT\'s annualized total return above the risk-free rate. Virtu\'s spread-capture business is not market-directional, so excess return over T-bills is the right hurdle rather than equity beta. Returns are lumpy: very high in volatile years (2018, 2020, 2022) and modest when vol is compressed.'
-        ),
+        tooltip: 'VIRT receives an editorial grade based on its market-making business and historical returns above Treasury bills. The stock can fall during an equity selloff even when trading activity rises.',
       },
     },
   },
@@ -3164,25 +3081,25 @@ export const CA_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
   },
 
   hsu: {
-    yahooSymbol: 'HSU.TO',
-    betaBenchmarkSymbol: 'SPY',
+    yahooSymbol: 'SPXU.TO',
+    betaBenchmarkSymbol: 'XSP.TO',
     hubCategoryId: 'leveraged-equity',
     badge: 'Leveraged equity ETFs (advanced)',
-    h1Title: 'HSU.TO - BetaPro S&P 500 2x Daily Bull ETF',
-    displayTicker: 'HSU',
+    h1Title: 'SPXU.TO - BetaPro S&P 500 2x Daily Bull ETF',
+    displayTicker: 'SPXU',
     issuer: 'Global X Investments Canada',
     inception: 'Jun 17, 2008',
     addedToSite: '2026-04-25',
     structure: '2x daily S&P 500 leverage',
     mer: '1.50%',
     aum: '~$170M CAD',
-    pageTitle: 'HSU.TO ETF - Alpha Stacking',
-    description: 'BetaPro S&P 500 2x Daily Bull ETF (HSU.TO).',
+    pageTitle: 'SPXU.TO ETF - Alpha Stacking',
+    description: 'BetaPro S&P 500 2x Daily Bull ETF (SPXU.TO).',
     contentFormat: 'html',
     lede:
-      'HSU is Global X Canada’s daily-reset leveraged S&P 500 sleeve, targeting about 2x the index’s one-day move before fees and hedging costs.',
+      'SPXU, formerly HSU, targets twice the S&P 500’s daily return before fees and hedging costs.',
     strategyParas: [
-      'HSU uses derivatives and financing tools to target roughly 200% of the S&P 500 on a daily basis. The daily reset matters: multi-day outcomes can diverge materially from 2x simple index return, especially in volatile, mean-reverting tape.',
+      'SPXU uses derivatives and financing tools to target roughly 200% of the S&P 500 on a daily basis. The daily reset matters: multi-day outcomes can diverge materially from 2x simple index return, especially in volatile, mean-reverting tape.',
       'The fund is CAD listed and historically includes currency-hedging mechanics in its structure; compounding drag, financing spread, and path dependence are the core drivers to monitor versus a plain broad-market ETF.',
     ],
     pedigreeParas: fb.GLOBAL_X_INVESTMENTS_CANADA_PEDIGREE_PARAS_HTML,
@@ -3190,8 +3107,8 @@ export const CA_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
       'Outperforms in <strong>persistent uptrends with contained volatility</strong>, when daily compounding can reinforce directional gains and 2x exposure captures strong beta environments.',
       'Underperforms in <strong>choppy, high-volatility ranges</strong> because path dependence and volatility drag accumulate quickly.',
     ],
-    officialUrl: 'https://www.globalx.ca/product/HSU',
-    officialLabel: 'Global X Canada (HSU)',
+    officialUrl: 'https://www.globalx.ca/product/hsu',
+    officialLabel: 'Global X Canada (SPXU)',
   },
 
   hqu: {

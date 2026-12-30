@@ -1,3 +1,4 @@
+import { asEtfGrade, type EtfEfficiencyGrade } from '@/lib/etfEfficiencyGrade'
 import { unstable_cache } from 'next/cache'
 import { CA_ETF_DYNAMIC_REGISTRY, US_ETF_DYNAMIC_REGISTRY } from '@/lib/etfDynamicRegistry'
 import { netListedEquityPctForTicker } from '@/lib/exposureSummary'
@@ -14,7 +15,7 @@ import {
 } from '@/lib/getCachedEtfChart'
 import { fetchDailySeries, type PriceSeries } from '@/lib/yahooFinance'
 
-export type PortfolioBuilderEfficiencyGrade = 'A+' | 'A' | 'B+' | 'B' | 'C' | 'D'
+export type PortfolioBuilderEfficiencyGrade = EtfEfficiencyGrade
 
 const LETF_SYMBOLS = new Set([
   'SSO',
@@ -87,11 +88,6 @@ export type PortfolioBuilderEtfOption = {
   hasPreciousMetalsExposure: boolean
 }
 
-function asGrade(v: string | undefined): PortfolioBuilderEfficiencyGrade | null {
-  if (v === 'A+' || v === 'A' || v === 'B+' || v === 'B' || v === 'C' || v === 'D') return v
-  return null
-}
-
 async function buildOptionsForUniverse(universe: 'us' | 'ca'): Promise<PortfolioBuilderEtfOption[]> {
   const registry = universe === 'us' ? US_ETF_DYNAMIC_REGISTRY : CA_ETF_DYNAMIC_REGISTRY
   /** De-dupe benchmark fetches when many tickers share SPY or XSP.TO (CAD default). */
@@ -127,9 +123,9 @@ async function buildOptionsForUniverse(universe: 'us' | 'ca'): Promise<Portfolio
         !stackedEligible &&
         merged.efficiency?.alpha != null &&
         (allowAlphaByCategory || !stackLines || stackLines.hasNonEquitySleeve)
-      const capitalGrade = asGrade(merged.efficiency?.capital?.grade)
-      const alphaGrade = asGrade(merged.efficiency?.alpha?.grade)
-      const stackedGrade = asGrade(merged.efficiency?.stacked?.grade)
+      const capitalGrade = asEtfGrade(merged.efficiency?.capital?.grade)
+      const alphaGrade = asEtfGrade(merged.efficiency?.alpha?.grade)
+      const stackedGrade = asEtfGrade(merged.efficiency?.stacked?.grade)
       const netEquityPct = netListedEquityPctForTicker(def.yahooSymbol)
       const hasCryptoExposure = builderHasCryptoExposure(slug, def.hubCategoryId)
       const hasPreciousMetalsExposure = builderHasPreciousMetalsExposure(slug)
@@ -184,7 +180,7 @@ const DAY = 86400
 
 export const getCachedPortfolioBuilderOptionsUs = unstable_cache(
   async () => buildOptionsForUniverse('us'),
-  ['portfolio-builder-options-v15-gmix', 'us'],
+  ['portfolio-builder-options-v21-completed-sessions', 'us'],
   { revalidate: DAY }
 )
 
@@ -196,6 +192,6 @@ export const getCachedPortfolioBuilderOptionsCa = unstable_cache(
     ])
     return [...ca, ...us].sort((a, b) => a.displayTicker.localeCompare(b.displayTicker))
   },
-  ['portfolio-builder-options-v15-gmix', 'ca'],
+  ['portfolio-builder-options-v21-completed-sessions', 'ca'],
   { revalidate: DAY }
 )

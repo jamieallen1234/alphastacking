@@ -8,6 +8,7 @@ import {
   overlapCalendarDaysForPresetUi,
   PRESET_RANGE_MIN_DAYS,
 } from '@/lib/presetChartRanges'
+import { etfGradeRank } from '@/lib/etfEfficiencyGrade'
 import type { PortfolioBuilderEtfOption } from '@/lib/portfolioBuilderEtfOptions'
 import type { PortfolioPrefillHolding } from '@/lib/portfolioBuilderPrefill'
 import { portfolioHasMeaningfulAlphaOrAltsExposure } from '@/lib/portfolioBuilderHasAlphaAltsExposure'
@@ -30,7 +31,6 @@ type BuilderRow = {
 }
 
 const MAX_ROWS = 20
-const GRADE_RANK: Record<string, number> = { 'A+': 0, A: 1, 'B+': 2, B: 3, C: 4, D: 5 }
 
 function newRow(id: number): BuilderRow {
   return {
@@ -69,11 +69,6 @@ function parseAllocation(v: string): number | null {
   const n = parseInt(t, 10)
   if (!Number.isFinite(n) || n < 0) return null
   return n
-}
-
-function gradeSortKey(g: PortfolioBuilderEtfOption['capitalGrade']): number {
-  if (g == null) return 99
-  return GRADE_RANK[g] ?? 99
 }
 
 /** Category filters that should also list long/short funds with net equity ≥ 80%. */
@@ -248,7 +243,7 @@ function rowEligibleOptions(options: PortfolioBuilderEtfOption[], row: BuilderRo
         : row.efficiencyKind === 'stacked'
           ? b.stackedGrade
           : b.alphaGrade
-    const r = gradeSortKey(ag) - gradeSortKey(bg)
+    const r = etfGradeRank(ag) - etfGradeRank(bg)
     if (r !== 0) return r
     return a.displayTicker.localeCompare(b.displayTicker)
   })

@@ -72,18 +72,6 @@ const caPath = (key: string) => `/ca/etfs/${key}`
 /** US-listed crypto / digital sleeves (US hub only; CA hub shows “Coming soon” under the same heading) */
 const CRYPTO_HUB_LIST: EtfHubListItem[] = [
   us(
-    'ooqb',
-    'OOQB — One+One™ Nasdaq-100® and Bitcoin ETF',
-    'Volatility Shares: ~100% Nasdaq-100 and ~100% bitcoin futures exposure in one capital-efficient sleeve (listed as OOQB; often discussed as “QQQ + BTC”).',
-    usPath('ooqb')
-  ),
-  us(
-    'oosb',
-    'OOSB — One+One™ S&P 500® and Bitcoin ETF',
-    "Volatility Shares: ~100% S&P 500 and ~100% bitcoin futures, dual exposure similar to OOQB's structure.",
-    usPath('oosb')
-  ),
-  us(
     'rssx',
     'RSSX — Return Stacked U.S. Stocks & Gold/Bitcoin ETF',
     'Return Stacked® line: large-cap U.S. equity stacked with gold and bitcoin sleeves.',
@@ -397,7 +385,7 @@ export const ETF_HUB_US: Record<EtfHubCategoryId, EtfHubListItem[]> = {
     us(
       'gmix',
       'GMIX - iShares Macro AlphaBeta Active ETF',
-      'Roughly 100% U.S. equity exposure alongside tactical long/short positions across global stocks, bonds, currencies, and commodities.',
+      'Targets S&P 500 exposure alongside long and short positions in global stocks, bonds, currencies, and commodities.',
       usPath('gmix')
     ),
     us(
@@ -653,7 +641,7 @@ export const ETF_HUB_CA: Record<EtfHubCategoryId, EtfHubListItem[]> = {
     ),
     ca(
       'hsu',
-      'HSU.TO - BetaPro S&P 500 2x Daily Bull ETF',
+      'SPXU.TO - BetaPro S&P 500 2x Daily Bull ETF',
       '2x daily S&P 500 exposure in CAD for tactical high-beta positioning.',
       caPath('hsu')
     ),

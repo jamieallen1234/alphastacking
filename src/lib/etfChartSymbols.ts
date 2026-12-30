@@ -5,8 +5,6 @@
 export const ETF_CHART_SYMBOLS = [
   'BEGS',
   'BTGD',
-  'OOQB',
-  'OOSB',
   'RSSX',
   'MATE',
   'RSBT',
@@ -56,7 +54,7 @@ export const ETF_CHART_SYMBOLS = [
   'ASGM',
   'GMIX',
   'HFGM',
-  'HSU.TO',
+  'SPXU.TO',
   'QQU.TO',
   'USSL.TO',
   'QQQL.TO',

@@ -47,6 +47,8 @@ const EXPOSURE_BY_TICKER: Record<string, ExposureModel> = {
   COWZ: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
   PTF: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
   'ZLB.TO': { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
+  'FCMO.NE': { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
+  'FCCM.NE': { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
   'FINN.NE': { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
   'TEC.TO': { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
   'EIT-UN.TO': { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },

@@ -135,7 +135,7 @@ values match what a visitor sees on the ETF page that day.
 
 - [ ] **Global + Long/Short** pairs 70% in long/short equity with 30% in leveraged U.S. and global stocks. https://alphastacking.co/ca/portfolios/ca-international
 - [ ] **US & Canada - Low Beta & Long/Short** pairs leveraged U.S. stocks with low-volatility Canadian stocks and long/short equity. https://alphastacking.co/ca/portfolios/ca-core-buy-hold
-- [ ] **Factor - Momentum & Value** puts 55% in momentum and Nasdaq growth. Low-volatility Canadian stocks and U.S. large-cap value make up the rest. https://alphastacking.co/ca/portfolios/ca-factor-fcmo
-- [ ] **S&P 500 + Macro Stack** pairs leveraged S&P 500 exposure with global macro, trend following and futures carry. Merger arbitrage makes up 20% of the portfolio. https://alphastacking.co/ca/portfolios/ca-sso-dglm-rgbm-arb
+- [ ] **Factor - Momentum & Value** pairs Canadian and U.S. momentum with global growth and Nasdaq exposure. Low-volatility Canadian stocks and U.S. value make up 45% of the portfolio. https://alphastacking.co/ca/portfolios/ca-factor-fcmo
+- [ ] **S&P 500 + Macro Stack** pairs leveraged S&P 500 exposure with global macro, trend following and futures carry. Merger arbitrage makes up 15% of the portfolio. https://alphastacking.co/ca/portfolios/ca-sso-dglm-rgbm-arb
 - [ ] **Canadian Alpha Stack** pairs leveraged U.S. stocks and global innovators with managed futures and market-neutral equity. https://alphastacking.co/ca/portfolios/ca-alpha-stack
 - [ ] **Alpha Quadrants** (CA) runs the same four-sleeve model as its US counterpart: shared growth beta, four distinct alpha sources on top (long/short equity, factor premia, systematic premia, managed futures). https://alphastacking.co/ca/portfolios/ca-four-alpha-quadrants

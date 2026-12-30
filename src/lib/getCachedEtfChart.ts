@@ -5,7 +5,7 @@ import {
   type PriceSeries,
   type YahooRange,
 } from '@/lib/yahooFinance'
-import { CAD_SPY_PROXY_SYMBOL } from '@/lib/cadUsdConversion'
+import { CAD_SPY_PROXY_SYMBOL, isCadListedSymbol } from '@/lib/cadUsdConversion'
 import { isAllowedEtfChartSymbol, type EtfChartYahooSymbol } from '@/lib/etfChartSymbols'
 import { fetchGatrPredecessorHistory, GATR_LISTING_SEC, GATR_PREDECESSOR_START_SEC } from '@/lib/gatrPredecessorHistory'
 import { buildPreInceptionProductStackMerge } from '@/lib/syntheticProxyMerge'
@@ -33,7 +33,7 @@ export interface EtfChartPayload {
 /** Default benchmark for beta: CAD-listed → CAD-hedged S&P 500 proxy ({@link CAD_SPY_PROXY_SYMBOL}), else SPY. */
 export function defaultBetaBenchmarkForSymbol(yahooSymbol: string): string {
   const sym = yahooSymbol.trim().toUpperCase()
-  return sym.endsWith('.TO') ? CAD_SPY_PROXY_SYMBOL : 'SPY'
+  return isCadListedSymbol(sym) ? CAD_SPY_PROXY_SYMBOL : 'SPY'
 }
 
 /** Safe empty series when Yahoo is unavailable or symbol is not chartable (SSR must not 500). */

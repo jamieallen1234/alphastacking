@@ -76,7 +76,7 @@ const getCachedRatingsCa = unstable_cache(
     void registrySignature
     return buildRatingsForUniverse('ca')
   },
-  ['etf-hub-overall-ratings-v8', 'ca'],
+  ['etf-hub-overall-ratings-v9', 'ca'],
   { revalidate: DAY }
 )
 

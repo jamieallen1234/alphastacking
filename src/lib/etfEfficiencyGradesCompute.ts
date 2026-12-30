@@ -1,6 +1,6 @@
 import { alphaLetterFromScorePp, capitalLetterFromScorePp, provisionalEtfGrade } from '@/lib/etfEfficiencyGrade'
 import type { EtfDynamicDef, EtfDynamicEfficiencyDef } from '@/lib/etfDynamicRegistryTypes'
-import { CAD_SPY_PROXY_SYMBOL } from '@/lib/cadUsdConversion'
+import { CAD_SPY_PROXY_SYMBOL, isCadListedSymbol } from '@/lib/cadUsdConversion'
 import { isAllowedEtfChartSymbol } from '@/lib/etfChartSymbols'
 import { EFFICIENCY_PROVISIONAL_FOOTNOTE } from '@/lib/etfEfficiencyTooltipFraming'
 import {
@@ -150,14 +150,14 @@ function alphaScorePpWithBetaBonus(baseScorePp: number, beta: number | null): nu
 function inferStackedEquityBenchmarkSymbol(def: EtfDynamicDef): string {
   const text = `${def.h1Title} ${def.structure ?? ''} ${def.lede}`.toLowerCase()
   if (text.includes('nasdaq-100') || text.includes('nasdaq 100')) return 'QQQ'
-  if (def.yahooSymbol.endsWith('.TO')) return 'VFV.TO'
+  if (isCadListedSymbol(def.yahooSymbol)) return 'VFV.TO'
   return 'SPY'
 }
 
 function capitalMarketBenchmarkSymbol(def: EtfDynamicDef, slug?: string): string {
   const mapped = slug ? ETF_STACK_EXPOSURE_BY_SLUG[slug]?.capitalMarketBenchmarkSymbol : undefined
   if (mapped) return mapped
-  return def.yahooSymbol.endsWith('.TO') ? 'VFV.TO' : 'SPY'
+  return isCadListedSymbol(def.yahooSymbol) ? 'VFV.TO' : 'SPY'
 }
 
 function buildSyntheticBlendSeries(
@@ -364,7 +364,7 @@ export async function computeMonthlyEfficiencyPatchForSlug(
     } else {
       const marketSym = mapped
         ? capitalMarketBenchmarkSymbol(def, slug)
-        : sym.endsWith('.TO') ? CAD_SPY_PROXY_SYMBOL : 'SPY'
+        : isCadListedSymbol(sym) ? CAD_SPY_PROXY_SYMBOL : 'SPY'
       market = marketSym === 'SPY' && spyShared ? spyShared : await fetchDailySeries(marketSym, '5y')
       benchmark = market
       if (mappedStackResidual) {

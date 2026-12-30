@@ -3176,7 +3176,7 @@ export const CA_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
 
   qqql: {
     yahooSymbol: 'QQQL.TO',
-    betaBenchmarkSymbol: 'QQQ',
+    betaBenchmarkSymbol: 'XSP.TO',
     hubCategoryId: 'leveraged-equity',
     badge: 'Leveraged equity ETFs (advanced)',
     h1Title: 'QQQL.TO - Global X Enhanced NASDAQ-100 Index ETF',

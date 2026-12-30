@@ -1,6 +1,9 @@
 import { portfolios } from '@/lib/portfolios'
 import {
   caAlphaFlagshipHoldings,
+  caAlphaStackHoldings,
+  caCoreBuyHoldHoldings,
+  caFactorFcmoHoldings,
   caFactorGrowthValueHoldings,
   caFourAlphaQuadrantsHoldings,
   caInternationalHoldings,
@@ -278,7 +281,7 @@ export const caPortfolioRoutes: PortfolioRouteDef[] = [
       'Leveraged U.S. stocks make up 65% of the portfolio. Low-volatility Canadian stocks and long/short equity make up the rest.',
     featured: true,
     addedAt: '2026-04-15',
-    weightedBeta: 1.011,
+    weightedBeta: weightedBeta(caCoreBuyHoldHoldings),
   },
   {
     slug: 'ca-factor-fcmo',
@@ -287,9 +290,9 @@ export const caPortfolioRoutes: PortfolioRouteDef[] = [
     hubSection: 'factor',
     rebalance: 'none',
     title: 'Factor - Momentum & Value',
-    description: 'Momentum and Nasdaq growth account for 55% of the portfolio. Low-volatility Canadian stocks and U.S. large-cap value make up the rest.',
+    description: 'Canadian and U.S. momentum funds each make up 10% of the portfolio. Global growth and the Nasdaq-100 add 35%, alongside low-volatility Canadian stocks and U.S. value.',
     addedAt: '2026-05-25',
-    weightedBeta: 0.92,
+    weightedBeta: weightedBeta(caFactorFcmoHoldings),
   },
   {
     slug: 'ca-factor-growth-value',
@@ -310,7 +313,7 @@ export const caPortfolioRoutes: PortfolioRouteDef[] = [
     rebalance: 'annual',
     title: 'S&P 500 + Macro Stack',
     description:
-      'Leveraged S&P 500 exposure paired with global macro, trend following and futures carry. Merger arbitrage makes up 20% of the portfolio.',
+      'Leveraged S&P 500 exposure paired with global macro, trend following and futures carry. Merger arbitrage makes up 15% of the portfolio.',
     addedAt: '2026-04-25',
     weightedBeta: weightedBeta(caSsoDglmRgbmArbHoldings),
   },
@@ -323,7 +326,7 @@ export const caPortfolioRoutes: PortfolioRouteDef[] = [
     title: 'Canadian Alpha Stack',
     description: 'Leveraged U.S. stocks and global innovators make up 70% of the portfolio. Managed futures and market-neutral equity make up the rest.',
     addedAt: '2026-05-23',
-    weightedBeta: 0.957,
+    weightedBeta: weightedBeta(caAlphaStackHoldings),
   },
   {
     slug: 'ca-aggressive',

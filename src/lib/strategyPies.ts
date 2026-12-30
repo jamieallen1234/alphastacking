@@ -41,6 +41,7 @@ const FACTOR_FUNDS: Record<string, string> = {
   RNIN: 'US small- and mid-cap',
   'ZLB.TO': 'Canadian equity',
   'FCMO.NE': 'US large-cap',
+  'FCCM.NE': 'Canadian equity',
   'FINN.NE': 'Global equity',
   'TEC.TO': 'Global technology equity',
 }

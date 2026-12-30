@@ -192,6 +192,6 @@ export const getCachedPortfolioBuilderOptionsCa = unstable_cache(
     ])
     return [...ca, ...us].sort((a, b) => a.displayTicker.localeCompare(b.displayTicker))
   },
-  ['portfolio-builder-options-v22-canadian-tickers', 'ca'],
+  ['portfolio-builder-options-v24-qqql-benchmark', 'ca'],
   { revalidate: DAY }
 )

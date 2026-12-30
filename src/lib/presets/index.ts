@@ -112,10 +112,13 @@ export const usFactorGrowthValueHoldings: PresetHolding[] = [
   { ticker: 'COPY', weightPct: 20, beta: 0.62, blurb: 'Value. U.S. and foreign stocks selected for valuation and backed by insider buying or company buybacks.' },
 ]
 
+// One-year daily return beta versus XSP.TO through December 29, 2026.
+const QQQL_BETA = 1.47
+
 export const caInternationalHoldings: PresetHolding[] = [
   { ticker: 'SSO', weightPct: 15, beta: 2, blurb: 'Targets twice the daily return of the S&P 500.' },
   { ticker: 'HEQL.TO', weightPct: 10, beta: 1.25, blurb: 'Targets 1.25× global equity exposure across Canada, the U.S. and international markets.' },
-  { ticker: 'QQQL.TO', weightPct: 5, beta: 1.25, blurb: 'Targets 1.25× Nasdaq-100 exposure without currency hedging.' },
+  { ticker: 'QQQL.TO', weightPct: 5, beta: QQQL_BETA, blurb: 'Targets 1.25× Nasdaq-100 exposure without currency hedging.' },
   { ticker: 'PFLS.TO', weightPct: 10, beta: 0.48, blurb: 'Global long/short equity with moderate net exposure.' },
   { ticker: 'ATSX.TO', weightPct: 20, beta: 0.8, blurb: 'Canadian long/short equity with 150% long and 50% short exposure.' },
   { ticker: 'ORR', weightPct: 25, beta: 0.55, blurb: 'Global long/short equity based on fundamental stock selection.' },
@@ -124,22 +127,23 @@ export const caInternationalHoldings: PresetHolding[] = [
 
 export const caCoreBuyHoldHoldings: PresetHolding[] = [
   { ticker: 'USSL.TO', weightPct: 35, beta: 1.25, blurb: '1.25× S&P 500 (charts: 1.25× VFV.TO TR + Canadian borrow on extra 0.25× notional; unhedged S&P proxy for this sleeve).' },
-  { ticker: 'QQQL.TO', weightPct: 30, beta: 1.25, blurb: '1.25× Nasdaq-100 (charts: 1.25× QQQ TR in CAD + Canadian borrow on extra 0.25× notional).' },
+  { ticker: 'QQQL.TO', weightPct: 30, beta: QQQL_BETA, blurb: '1.25× Nasdaq-100 (charts: 1.25× ZQQ.TO total return in CAD + Canadian borrow on extra 0.25× notional).' },
   { ticker: 'ZLB.TO', weightPct: 20, beta: 0.63, blurb: 'BMO Low Volatility Canadian Equity.' },
   { ticker: 'PFLS.TO', weightPct: 15, beta: 0.48, blurb: 'Long/short equity (~160% / ~100% gross).' },
 ]
 
-/** 20 / 10 / 25 / 25 / 20 buy-and-hold: concentrated active momentum (FINN) + rules-based momentum (FCMO) + Nasdaq growth + Canadian low-vol + US small-cap value. */
+/** Buy-and-hold with Canadian and U.S. momentum, global growth, low volatility and value. */
 export const caFactorFcmoHoldings: PresetHolding[] = [
   { ticker: 'FINN.NE', weightPct: 20, beta: 1.53, blurb: 'Fidelity Global Innovators ETF — Mark Schmehl\'s concentrated, actively managed global momentum sleeve, benchmarked to the Nasdaq Composite.' },
   { ticker: 'FCMO.NE', weightPct: 10, beta: 1.0, blurb: 'Fidelity U.S. Momentum ETF, a 100-stock U.S. large-cap momentum factor rebalanced quarterly.' },
-  { ticker: 'QQQL.TO', weightPct: 25, beta: 1.25, blurb: '1.25× Nasdaq-100 (charts: 1.25× QQQ TR in CAD + Canadian borrow on extra 0.25× notional).' },
+  { ticker: 'FCCM.NE', weightPct: 10, beta: 0.5, blurb: 'Fidelity Canadian Momentum ETF selects Canadian large-cap stocks with strong momentum signals.' },
+  { ticker: 'QQQL.TO', weightPct: 15, beta: QQQL_BETA, blurb: '1.25× Nasdaq-100 (charts: 1.25× ZQQ.TO total return in CAD + Canadian borrow on extra 0.25× notional).' },
   { ticker: 'ZLB.TO', weightPct: 25, beta: 0.63, blurb: 'BMO Low Volatility Canadian Equity, a defensive low-beta anchor.' },
   { ticker: 'VFLO', weightPct: 20, beta: 0.75, blurb: 'Large-cap free-cash-flow quality tilt — value factor via high-FCF yield selection.' },
 ]
 
 export const caFactorGrowthValueHoldings: PresetHolding[] = [
-  { ticker: 'QQQL.TO', weightPct: 30, beta: 1.25, blurb: 'Growth. Enhanced Nasdaq-100 exposure at about 1.25×.' },
+  { ticker: 'QQQL.TO', weightPct: 30, beta: QQQL_BETA, blurb: 'Growth. Enhanced Nasdaq-100 exposure at about 1.25×.' },
   { ticker: 'FINN.NE', weightPct: 20, beta: 1.53, blurb: 'Growth. Active global equity focused on innovative companies.' },
   { ticker: 'ORR', weightPct: 20, beta: 0.55, blurb: 'Value side. Global long/short equity adds a lower-beta stock-selection sleeve.' },
   { ticker: 'VFLO', weightPct: 15, beta: 0.75, blurb: 'Value. U.S. large-cap stocks selected for free cash flow yield.' },
@@ -166,10 +170,10 @@ export const usPremiaStackHoldings: PresetHolding[] = [
   { ticker: 'VIRT', weightPct: 5, beta: 0.76, blurb: 'Virtu Financial earns trading spreads as a market maker. Higher trading volume can lift earnings during volatile markets.' },
 ]
 
-/** 35 / 20 / 15 / 20 / 10 annual-rebalance: USSL + QQQL leveraged core, FINN concentrated momentum, managed futures, market-neutral. Weighted beta ~1.00. */
+/** 35 / 20 / 15 / 20 / 10 annual-rebalance: USSL + QQQL leveraged core, FINN concentrated momentum, managed futures, market-neutral. */
 export const caAlphaStackHoldings: PresetHolding[] = [
   { ticker: 'USSL.TO', weightPct: 35, beta: 1.25, blurb: '1.25x S&P 500 (proxied via 1.25x VFV.TO in CAD).' },
-  { ticker: 'QQQL.TO', weightPct: 20, beta: 1.25, blurb: '1.25x Nasdaq-100 — tech growth tilt alongside S&P 500 core.' },
+  { ticker: 'QQQL.TO', weightPct: 20, beta: QQQL_BETA, blurb: '1.25x Nasdaq-100 — tech growth tilt alongside S&P 500 core.' },
   { ticker: 'FINN.NE', weightPct: 15, beta: 1.53, blurb: 'Fidelity Global Innovators ETF — concentrated, actively managed global momentum sleeve run by Mark Schmehl.' },
   { ticker: 'DGLM.TO', weightPct: 20, beta: 0.35, blurb: 'Systematic global macro managed futures sleeve.' },
   { ticker: 'PFMN.TO', weightPct: 10, beta: 0.12, blurb: 'Market-neutral long/short equity.' },
@@ -200,9 +204,9 @@ export const caSsoDglmRgbmArbHoldings: PresetHolding[] = [
   { ticker: 'SSO', weightPct: 30, beta: 2, blurb: 'Targets twice the daily return of the S&P 500.' },
   { ticker: 'RSSY', weightPct: 10, beta: 1, blurb: 'Return-stacked equity + systematic futures yield (carry) sleeve.' },
   { ticker: 'MATE', weightPct: 10, beta: 1.6, blurb: 'Return-stacked 100% S&P 500 + 100% managed futures.' },
-  { ticker: 'DGLM.TO', weightPct: 10, beta: 0.35, blurb: 'Systematic global macro alternatives sleeve.' },
+  { ticker: 'DGLM.TO', weightPct: 15, beta: 0.35, blurb: 'Systematic global macro alternatives sleeve.' },
   { ticker: 'RGBM.TO', weightPct: 10, beta: 0.85, blurb: 'Return-stacked global balanced + macro sleeve.' },
-  { ticker: 'ARB.TO', weightPct: 20, beta: 0.05, blurb: 'Event-driven merger/SPAC arbitrage diversifier.' },
+  { ticker: 'ARB.TO', weightPct: 15, beta: 0.05, blurb: 'Event-driven merger/SPAC arbitrage diversifier.' },
   { ticker: 'ASGM', weightPct: 10, beta: 0.96, blurb: 'Global equities paired with systematic macro trades across stocks, rates, currencies and commodities.' },
 ]
 
@@ -447,7 +451,7 @@ export const PRESET_DEFINITIONS: PresetDefinition[] = [
     cadDenominated: true,
     rebalanceSchedule: 'none',
     holdings: caFactorFcmoHoldings,
-    extraCacheKeyTags: ['buy-hold', 'finn-fcmo-ne-qqql-zlb-vflo-v2'],
+    extraCacheKeyTags: ['buy-hold', 'finn-fcmo-fccm-qqql-zlb-vflo-v3'],
   },
   {
     id: CA_FACTOR_GROWTH_VALUE_PRESET_ID,
@@ -490,7 +494,7 @@ export const PRESET_DEFINITIONS: PresetDefinition[] = [
     extraCacheKeyTags: [
       'cad-xsp-bench-vfv-ussl-proxy',
       'annual-rebal',
-      'sso-rssy-mate-dglm-rgbm-arb-asgm-v4',
+      'sso-rssy-mate-dglm-rgbm-arb-asgm-v5',
       'dglm-dbmf-proxy-v1',
     ],
   },

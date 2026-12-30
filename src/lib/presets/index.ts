@@ -44,7 +44,7 @@ export function presetWeights(p: PresetDefinition): number[] {
 export const US_5_4_3_2_1_PRESET_ID = 'us-5-4-3-2-1-v7'
 export const US_PREMIA_STACK_PRESET_ID = 'us-premia-stack-v3'
 export const US_INTL_PRESET_ID = 'us-intl-v2'
-export const US_ADVANCED_PRESET_ID = 'us-advanced-v1'
+export const US_ADVANCED_PRESET_ID = 'us-advanced-v2'
 export const US_CORE_BH_PRESET_ID = 'us-core-bh-v4'
 export const US_FACTOR_GROWTH_VALUE_PRESET_ID = 'us-factor-growth-value-v1'
 export const CA_INTL_PRESET_ID = 'ca-intl-v12'
@@ -57,7 +57,7 @@ export const CA_FACTOR_GROWTH_VALUE_PRESET_ID = 'ca-factor-growth-value-v1'
 export const US_LONG_SHORT_EQUITY_PRESET_ID = 'us-long-short-equity-v2'
 export const US_ALPHA_FLAGSHIP_PRESET_ID = 'us-alpha-flagship-v3'
 export const CA_ALPHA_FLAGSHIP_PRESET_ID = 'ca-alpha-flagship-v7'
-export const US_PERSONAL_PRESET_ID = 'us-personal-v1'
+export const US_PERSONAL_PRESET_ID = 'us-personal-v2'
 export const CA_PERSONAL_PRESET_ID = 'ca-personal-v3'
 export const US_FOUR_ALPHA_QUADRANTS_PRESET_ID = 'us-four-alpha-quadrants-v4'
 export const CA_FOUR_ALPHA_QUADRANTS_PRESET_ID = 'ca-four-alpha-quadrants-v5'
@@ -90,8 +90,7 @@ export const usAdvancedHoldings: PresetHolding[] = [
   { ticker: 'SSO', weightPct: 12.5, beta: 2, blurb: '2× S&P 500 — leveraged core beta.' },
   { ticker: 'MATE', weightPct: 12.5, beta: 1, blurb: 'Managed futures sleeve (charts may proxy pre-history with RSST).' },
   { ticker: 'RSSY', weightPct: 5, beta: 1, blurb: 'Systematic futures yield (carry) sleeve.' },
-  { ticker: 'ORR', weightPct: 20, beta: 0.5, blurb: 'Lower-beta diversifier.' },
-  { ticker: 'CLSE', weightPct: 7.5, beta: 0.6, blurb: 'U.S. long/short equity.' },
+  { ticker: 'ORR', weightPct: 27.5, beta: 0.5, blurb: 'Fundamental stock selection across global long and short positions.' },
   { ticker: 'FLSP', weightPct: 12.5, beta: 0, blurb: 'Risk premia sleeve.' },
   { ticker: 'IALT', weightPct: 12.5, beta: 0.35, blurb: 'Multi-strategy alternatives sleeve.' },
 ]
@@ -213,9 +212,8 @@ export const caSsoDglmRgbmArbHoldings: PresetHolding[] = [
 export const usPersonalHoldings: PresetHolding[] = [
   { ticker: 'SSO', weightPct: 10, beta: 2, blurb: 'Targets twice the daily return of the S&P 500.' },
   { ticker: 'QLD', weightPct: 5, beta: 2.78, blurb: 'Targets twice the daily return of the Nasdaq-100.' },
-  { ticker: 'ORR', weightPct: 20, beta: 0.55, blurb: 'Fundamental stock selection across global long and short positions.' },
+  { ticker: 'ORR', weightPct: 30, beta: 0.55, blurb: 'Fundamental stock selection across global long and short positions.' },
   { ticker: 'CLSE', weightPct: 10, beta: 0.6, blurb: 'Systematic U.S. long/short equity with a net-long bias.' },
-  { ticker: 'GATR', weightPct: 10, beta: 0.72, blurb: 'Long/short equity focused on small- and mid-cap stocks with a tilt toward financials.' },
   { ticker: 'VFLO', weightPct: 20, beta: 0.75, blurb: 'U.S. large-cap stocks selected for free cash flow yield.' },
   { ticker: 'RNIN', weightPct: 10, beta: 0.63, blurb: 'U.S. small- and mid-cap stocks selected for cash flow, profitability and valuation.' },
   { ticker: 'MATE', weightPct: 15, beta: 1, blurb: 'U.S. large-cap stocks paired with trend-following managed futures.' },

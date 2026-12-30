@@ -12,6 +12,7 @@ import {
   caSsoDglmRgbmArbHoldings,
   usPremiaStackHoldings,
   us54321Holdings,
+  usAdvancedHoldings,
   usAlphaFlagshipHoldings,
   usAlphaStackHoldings,
   usFactorGrowthValueHoldings,
@@ -124,7 +125,7 @@ export const usPortfolioRoutes: PortfolioRouteDef[] = [
     description:
       'Leveraged U.S. stocks make room for long/short equity, trend following and systematic alternatives. The portfolio targets beta near 1.0.',
     addedAt: '2026-04-20',
-    weightedBeta: 1.009,
+    weightedBeta: weightedBeta(usAdvancedHoldings),
   },
   {
     slug: 'us-core-buy-hold',

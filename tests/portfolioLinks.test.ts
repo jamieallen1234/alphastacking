@@ -2,7 +2,36 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { getStrategyGuideForEtf } from '@/lib/etfStrategyGuide'
 import { getPortfolioProxyEtfNav } from '@/lib/portfolioProxyEtfNav'
-import { PRESET_DEFINITIONS } from '@/lib/presets'
+import { caFourAlphaQuadrantsHoldings, PRESET_DEFINITIONS, usFourAlphaQuadrantsHoldings } from '@/lib/presets'
+import { pieConfigForPreset } from '@/lib/strategyPies'
+
+test('Canadian Alpha Quadrants splits SSO and keeps Nasdaq exposure with premia', () => {
+  const holdings = caFourAlphaQuadrantsHoldings
+  const { slices } = pieConfigForPreset('ca-four-alpha-quadrants', holdings)
+  assert.equal(holdings.filter(h => h.ticker === 'SSO').length, 1)
+  assert.deepEqual(slices.map(slice => slice.weightPct), [25, 25, 25, 25])
+  const byLabel = new Map(slices.map(slice => [slice.label, slice]))
+  assert.match(byLabel.get('Long/short')!.growthComponent!, /SSO/)
+  assert.match(byLabel.get('Managed futures')!.growthComponent!, /SSO/)
+  assert.match(byLabel.get('Managed futures')!.alpha!, /ASGM/)
+  assert.match(byLabel.get('Premia/carry')!.growthComponent!, /TQQQ/)
+  assert.match(byLabel.get('Premia/carry')!.alpha!, /ILS/)
+})
+
+test('U.S. Alpha Quadrants splits SSO and counts RNIN in the factor sleeve', () => {
+  const holdings = usFourAlphaQuadrantsHoldings
+  const { slices } = pieConfigForPreset('four-alpha-quadrants', holdings)
+  assert.deepEqual(holdings.filter(h => h.weightPct % 5 !== 0).map(h => h.ticker).sort(), ['RNIN', 'VFLO'])
+  assert.equal(holdings.find(h => h.ticker === 'RNIN')?.weightPct, 7.5)
+  assert.equal(holdings.find(h => h.ticker === 'VFLO')?.weightPct, 7.5)
+  assert.deepEqual(slices.map(slice => slice.weightPct), [25, 25, 25, 25])
+  const byLabel = new Map(slices.map(slice => [slice.label, slice]))
+  assert.match(byLabel.get('Factor')!.alpha!, /RNIN/)
+  assert.match(byLabel.get('Managed futures')!.alpha!, /ASGM/)
+  assert.match(byLabel.get('Long/short')!.growthComponent!, /SSO/)
+  assert.match(byLabel.get('Managed futures')!.growthComponent!, /SSO/)
+  assert.match(byLabel.get('Premia/carry')!.growthComponent!, /TQQQ/)
+})
 
 test('RSSY links to the risk-premia guide, not the managed-futures guide', () => {
   assert.deepEqual(getStrategyGuideForEtf('rssy', 'return-stacked-ge-2x'), {

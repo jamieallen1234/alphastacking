@@ -38,6 +38,7 @@ const STACK_SPLIT: Record<string, [string | null, string]> = {
 const FACTOR_FUNDS: Record<string, string> = {
   SPMO: 'US large-cap',
   VFLO: 'US large-cap',
+  RNIN: 'US small- and mid-cap',
   'ZLB.TO': 'Canadian equity',
   'FCMO.NE': 'US large-cap',
   'FINN.NE': 'Global equity',
@@ -175,7 +176,12 @@ function uniqueIndexes(set: Set<string>): string {
  * funds into sections, then assign each growth engine to a section by leverage/beta.
  * Returns slices summing to ~100% of capital weight, sorted largest-first.
  */
-export function buildPairedSlices(holdings: HoldingInput[]): StrategyPieSlice[] {
+export function buildPairedSlices(holdings: HoldingInput[], slug?: string): StrategyPieSlice[] {
+  const canadianQuadrants = slug === 'ca-four-alpha-quadrants'
+  const quadrants = canadianQuadrants || slug === 'four-alpha-quadrants'
+  const alphaFunds = canadianQuadrants
+    ? { ...ALPHA_FUNDS, 'PFMN.TO': 'Premia/carry', ILS: 'Premia/carry' }
+    : ALPHA_FUNDS
   const sections = new Map<string, Section>()
   const add = (
     category: string,
@@ -199,15 +205,24 @@ export function buildPairedSlices(holdings: HoldingInput[]): StrategyPieSlice[] 
   for (const h of holdings) {
     const t = h.ticker.toUpperCase()
     const w = h.weightPct
-    if (STACK_SPLIT[t]) {
+    if (quadrants && t === 'SSO') {
+      // One holding in the backtest, split equally across two quadrants in the legend.
+      const growth = { growthFund: t, index: GROWTH_FUNDS[t] }
+      add('Long/short', w / 2, growth)
+      add('Managed futures', w / 2, growth)
+    } else if (quadrants && t === 'TQQQ') {
+      add('Premia/carry', w, { growthFund: t, index: GROWTH_FUNDS[t] })
+    } else if (quadrants && t === 'ASGM') {
+      add('Managed futures', w, { growthFund: t, alphaFund: t, index: 'Global' })
+    } else if (STACK_SPLIT[t]) {
       const [index, category] = STACK_SPLIT[t]
       add(category, w, { growthFund: index ? t : undefined, alphaFund: t, index })
     } else if (FACTOR_FUNDS[t]) {
       add('Factor', w, { growthFund: t, alphaFund: t, index: FACTOR_FUNDS[t] })
     } else if (GROWTH_FUNDS[t]) {
       growthQueue.push({ ticker: t, weight: w, index: GROWTH_FUNDS[t] })
-    } else if (ALPHA_FUNDS[t]) {
-      add(ALPHA_FUNDS[t], w, { alphaFund: t, needy: true })
+    } else if (alphaFunds[t]) {
+      add(alphaFunds[t], w, { alphaFund: t, needy: true })
     } else {
       add(`Unclassified (${t})`, w, { alphaFund: t })
     }
@@ -266,7 +281,13 @@ export function buildPairedSlices(holdings: HoldingInput[]): StrategyPieSlice[] 
     const hasGrowth = indexLabel.length > 0
     const growthTickers = [...new Set(s.growthFunds)].join(', ')
     const alphaTickers = [...new Set(s.alphaFunds)].join(', ')
-    const phrase = ALPHA_PHRASE[s.category]
+    let phrase = ALPHA_PHRASE[s.category]
+    if (s.category === 'Premia/carry' && s.alphaFunds.includes('ILS')) {
+      phrase = 'systematic premia and catastrophe bonds'
+    }
+    if (s.category === 'Managed futures' && s.alphaFunds.includes('ASGM')) {
+      phrase = 'managed futures and global macro'
+    }
     // Title is just the alpha category; the paired index is shown on the "Growth:" line.
     // No description: the Alpha/Growth lines already say it.
     return {
@@ -322,7 +343,7 @@ const CUSTOM_PIE_CONFIG: Record<string, PieConfig> = {
  */
 export function pieConfigForPreset(slug: string, holdings: HoldingInput[]): PieConfig {
   const barbellBySlug: Record<string, string[]> = {
-    'alpha-flagship': ['VFLO', 'SPMO', 'QLD'],
+    'alpha-flagship': ['VFLO', 'RNIN', 'QLD'],
     'ca-alpha-flagship': ['VFLO', 'FINN.NE'],
     'us-personal': ['VFLO', 'RNIN', 'QLD'],
     'ca-personal': ['VFLO', 'RNIN', 'FINN.NE'],
@@ -346,6 +367,9 @@ export function pieConfigForPreset(slug: string, holdings: HoldingInput[]): PieC
       { label: 'Managed futures', tickers: ['MATE'] },
       { label: 'Long/short equity', tickers: longShortTickers },
     ]
+    if (slug === 'alpha-flagship' && holdings.some(({ ticker }) => ticker === 'ILS')) {
+      groups.push({ label: 'Catastrophe bonds', tickers: ['ILS'] })
+    }
     return {
       centerLabel: personal ? 'My portfolio' : 'Alpha Flagship',
       centerSubLabel: `${groups.length} sleeves`,
@@ -380,7 +404,7 @@ export function pieConfigForPreset(slug: string, holdings: HoldingInput[]): PieC
   }
   const custom = CUSTOM_PIE_CONFIG[slug]
   if (custom) return custom
-  const slices = buildPairedSlices(holdings)
+  const slices = buildPairedSlices(holdings, slug)
   if (slug === 'long-short-equity') {
     const dbmf = slices.find((slice) => slice.label === 'Managed futures')
     if (dbmf) {

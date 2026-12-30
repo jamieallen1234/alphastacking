@@ -38,6 +38,7 @@ export const ETF_CHART_SYMBOLS = [
   'STRN',
   'AVUV',
   'RNIN',
+  'SMRI',
   'AVDV',
   'COWZ',
   'PTF',

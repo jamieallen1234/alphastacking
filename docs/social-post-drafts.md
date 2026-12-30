@@ -125,23 +125,23 @@ values match what a visitor sees on the ETF page that day.
 ## US Portfolios (12)
 
 - [ ] **US Multi-Strategy** is a diversified US-listed mix built with intentional beta near 1.0. https://alphastacking.co/portfolios/us-international
-- [ ] **US Alpha Stack** runs an LETF-heavy core alongside trend, long/short equity, alternatives, and macro sleeves, beta near 1.0. https://alphastacking.co/portfolios/us-advanced
+- [ ] **US Alpha Stack** pairs leveraged U.S. stocks with long/short equity, trend following and systematic alternatives. The portfolio targets beta near 1.0. https://alphastacking.co/portfolios/us-advanced
 - [ ] Momentum, free-cash-flow value, and Nasdaq-100 growth, buffered by long/short equity, no leverage anywhere. That's the **Factor - Momentum & Value Barbell**. https://alphastacking.co/portfolios/us-core-buy-hold
-- [ ] **Trend - CTA / Managed Futures** pairs S&P 500 exposure with trend following and global macro. IALT adds equity and credit strategies. https://alphastacking.co/portfolios/alpha-stack
-- [ ] **Premia** pairs SSO and QLD with systematic premia, multi-strategy alternatives, catastrophe bonds and managed futures. https://alphastacking.co/portfolios/premia-stack
-- [ ] Five return-stacked ETFs, one for each macro regime: Growth, Inflation, Recession, Mean-reversion, Deflation. **Return Stacked - 5:4:3:2:1**. https://alphastacking.co/portfolios/5-4-3-2-1
+- [ ] **Trend - CTA / Managed Futures** pairs S&P 500 exposure with trend following and global macro. Managed futures can take long and short positions across markets. https://alphastacking.co/portfolios/alpha-stack
+- [ ] **Premia** pairs leveraged S&P 500 and Nasdaq-100 exposure with systematic strategies, catastrophe bonds and managed futures. https://alphastacking.co/portfolios/premia-stack
+- [ ] **Return Stacked - 5:4:3:2:1** puts its largest allocation in U.S. stocks and managed futures. Gold and energy stocks hedge inflation, while long-term Treasuries hedge deflation. https://alphastacking.co/portfolios/5-4-3-2-1
 - [ ] **LETF Stack - 2x** pairs a 2x S&P 500 leveraged core with long-duration Treasuries, managed futures trend, and gold for cross-regime balance. https://alphastacking.co/portfolios/letf-stack-2x
 - [ ] Same structure as the 2x version, one turn higher: 3x S&P 500 core, Treasuries, trend, gold. **LETF Stack - 3x**, advanced. https://alphastacking.co/portfolios/letf-stack-3x
-- [ ] **Long/Short Equity** runs net-long long/short across US and global markets, paired with capital-efficient international equity and cross-asset diversifiers in futures, commodities, and currencies. https://alphastacking.co/portfolios/long-short-equity
+- [ ] **Long/Short Equity** puts 60% in long/short stock selection, 30% in leveraged S&P 500 exposure and 10% in managed futures. https://alphastacking.co/portfolios/long-short-equity
 - [ ] About 90% equity notional (US large-cap plus developed international), 36% bonds, 26% gold, all through return-stacked wrappers. **Risk Parity - All Weather**. https://alphastacking.co/portfolios/risk-parity
 - [ ] **Alpha Quadrants** runs four sleeves, each pairing a shared growth-beta engine with its own alpha source: long/short equity, factor premia, systematic premia, managed futures. https://alphastacking.co/portfolios/four-alpha-quadrants
 
 ## CA Portfolios (7)
 
 - [ ] **Global + Long/Short** blends CAD-diversified US and Canadian sleeves with intentional beta near 1.0. https://alphastacking.co/ca/portfolios/ca-international
-- [ ] A levered US growth stack paired with Canadian low-vol equity and preferred income. **US & Canada - Low Beta & Long/Short**. https://alphastacking.co/ca/portfolios/ca-core-buy-hold
-- [ ] **Factor - Momentum & Value** pairs Canadian-listed momentum and Nasdaq growth with US small-cap value, 60% growth and 40% value, buy and hold. https://alphastacking.co/ca/portfolios/ca-factor-fcmo
-- [ ] Three positions, buy and hold: concentrated levered US growth plus a Canadian market-neutral long/short sleeve. **US + Long/Short**. https://alphastacking.co/ca/portfolios/ca-ussl-qqql-hdge
-- [ ] **S&P 500 + Macro Stack** pairs leveraged S&P 500 exposure with global macro strategies from ASGM, DGLM and RGBM. MATE adds trend following, RSSY adds futures carry and ARB targets merger spreads. https://alphastacking.co/ca/portfolios/ca-sso-dglm-rgbm-arb
-- [ ] A leveraged S&P 500 and Nasdaq core, paired with managed futures and market-neutral sleeves. **Canadian Alpha Stack**. https://alphastacking.co/ca/portfolios/ca-alpha-stack
+- [ ] **US & Canada - Low Beta & Long/Short** pairs leveraged U.S. stocks with low-volatility Canadian stocks and long/short equity. https://alphastacking.co/ca/portfolios/ca-core-buy-hold
+- [ ] **Factor - Momentum & Value** puts 55% in momentum and Nasdaq growth. Low-volatility Canadian stocks and U.S. large-cap value make up the rest. https://alphastacking.co/ca/portfolios/ca-factor-fcmo
+- [ ] **US + Long/Short** pairs leveraged S&P 500 and Nasdaq-100 exposure with global and Canadian long/short equity. https://alphastacking.co/ca/portfolios/ca-ussl-qqql-hdge
+- [ ] **S&P 500 + Macro Stack** pairs leveraged S&P 500 exposure with global macro, trend following and futures carry. Merger arbitrage makes up 20% of the portfolio. https://alphastacking.co/ca/portfolios/ca-sso-dglm-rgbm-arb
+- [ ] **Canadian Alpha Stack** pairs leveraged U.S. stocks and global innovators with managed futures and market-neutral equity. https://alphastacking.co/ca/portfolios/ca-alpha-stack
 - [ ] **Alpha Quadrants** (CA) runs the same four-sleeve model as its US counterpart: shared growth beta, four distinct alpha sources on top (long/short equity, factor premia, systematic premia, managed futures). https://alphastacking.co/ca/portfolios/ca-four-alpha-quadrants

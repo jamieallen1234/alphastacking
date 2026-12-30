@@ -935,6 +935,46 @@ export const US_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
     officialLabel: 'Avantis (AVUV)',
   },
 
+  smri: {
+    yahooSymbol: 'SMRI',
+    hubCategoryId: 'factor-value',
+    badge: 'Factor - Value',
+    h1Title: 'SMRI - Bushido Capital US Equity ETF',
+    displayTicker: 'SMRI',
+    issuer: 'Bushido Capital / Sepio Capital',
+    inception: 'Sep 13, 2023',
+    addedToSite: '2026-12-29',
+    structure: 'Active U.S. value equity',
+    mer: '0.71%',
+    aum: '~$701M',
+    pageTitle: 'SMRI ETF - Alpha Stacking',
+    description:
+      'Bushido Capital US Equity ETF (SMRI) holds 30 to 50 U.S. stocks selected for free cash flow, returns on capital and valuation.',
+    contentFormat: 'html',
+    lede:
+      'SMRI is an active <strong>U.S. value</strong> ETF that typically holds <strong>30 to 50 equally weighted stocks</strong>. The manager looks for profitable companies trading below the value of their expected cash flows.',
+    strategyParas: [
+      'The initial screen draws from the Russell 1000 and S&P 500 and excludes financial companies and unprofitable businesses. Sepio ranks the rest by free cash flow relative to enterprise value, return on invested capital and management’s capital allocation record.',
+      'The manager estimates <strong>cash flow across a full business cycle</strong> to avoid mistaking peak earnings for lasting value. A falling share price can create an opportunity if the business still earns strong returns on capital. A permanent decline in margins can erase that discount.',
+    ],
+    pedigreeParas: ped(
+      '<strong>Sepio Capital</strong> is the sub-adviser. Partner and chief investment officer John Beatson has managed SMRI since its September 2023 launch. Empowered Funds, operating as EA Advisers, serves as investment adviser.',
+      'The fund charges 0.71% annually. Portfolio turnover reached 168% in the fiscal year ended July 31, 2026. Trading costs can reduce the return from buying at a discount.',
+    ),
+    outperfParas: [
+      'Favorable tape. <strong>Value stocks re-rate</strong> as cash flows hold up and investors revisit companies they had priced for a downturn. Equal weighting gives each successful pick a meaningful impact.',
+      'Hostile tape. <strong>Value discounts widen</strong> as earnings estimates fall or a handful of expensive growth stocks lead the index. The financials screen can also leave SMRI behind during a bank rally.',
+    ],
+    officialUrl: 'https://bushidoetf.com/smri/',
+    officialLabel: 'Bushido Capital (SMRI)',
+    sources: [
+      {
+        label: 'SEC summary prospectus (SMRI)',
+        url: 'https://www.sec.gov/Archives/edgar/data/1592900/000159290026005276/bushidocapitalusequityetf.htm',
+      },
+    ],
+  },
+
   rnin: {
     yahooSymbol: 'RNIN',
     hubCategoryId: 'factor-value',

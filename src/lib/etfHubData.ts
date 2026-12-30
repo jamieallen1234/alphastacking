@@ -277,6 +277,12 @@ export const ETF_HUB_US: Record<EtfHubCategoryId, EtfHubListItem[]> = {
       usPath('avuv')
     ),
     us(
+      'smri',
+      'SMRI - Bushido Capital US Equity ETF',
+      'Active U.S. value portfolio of 30 to 50 stocks selected for cash flow, profitability and valuation.',
+      usPath('smri')
+    ),
+    us(
       'rnin',
       'RNIN - Bushido Capital US SMID Cap Equity ETF',
       'Active U.S. SMID value: free-cash-flow, return-on-capital, and valuation screens paired with bottom-up research.',

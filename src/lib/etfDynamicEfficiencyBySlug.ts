@@ -371,6 +371,13 @@ export const US_ETF_DYNAMIC_EFFICIENCY: Record<string, EtfDynamicEfficiencyDef> 
       ),
     },
   },
+  smri: {
+    capital: {
+      tooltip: capitalEfficiencyTooltip(
+        'SMRI selects U.S. stocks for free cash flow, return on invested capital and valuation. The grade compares its live equity return with SPY after costs.'
+      ),
+    },
+  },
   rnin: {
     capital: {
       tooltip: capitalEfficiencyTooltip(

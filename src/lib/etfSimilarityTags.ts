@@ -87,6 +87,7 @@ export const ETF_SIMILARITY_TAGS_BY_SLUG_US: Record<string, EtfSimilarityTagBund
   avuv: bundle(['value', 'us', 'small_cap', 'active'], [], 'manual'),
   /** Active U.S. SMID value: free cash flow, return-on-capital, and valuation screens. */
   rnin: bundle(['value', 'quality', 'fcf_growth', 'us', 'mid_cap', 'small_cap', 'active'], [], 'manual'),
+  smri: bundle(['value', 'quality', 'fcf_growth', 'us', 'large_cap', 'mid_cap', 'concentrated', 'active'], [], 'manual'),
   avdv: bundle(['value', 'developed_ex_us', 'small_cap', 'active'], [], 'manual'),
   sgrt: bundle(['value', 'earnings_growth', 'us', 'large_cap', 'active'], [], 'manual'),
   copy: bundle(['value', 'global', 'large_cap', 'active'], [], 'seeded'),

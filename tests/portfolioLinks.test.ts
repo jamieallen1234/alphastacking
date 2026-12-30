@@ -5,6 +5,15 @@ import { getPortfolioProxyEtfNav } from '@/lib/portfolioProxyEtfNav'
 import { caFourAlphaQuadrantsHoldings, PRESET_DEFINITIONS, usFourAlphaQuadrantsHoldings } from '@/lib/presets'
 import { pieConfigForPreset } from '@/lib/strategyPies'
 
+test('Both 60/40 Alpha Stack charts show the equity and alpha targets', () => {
+  for (const region of ['us', 'ca']) {
+    const preset = PRESET_DEFINITIONS.find(p => p.id.startsWith(`${region}-sixty-forty-`))
+    assert.ok(preset)
+    const { slices } = pieConfigForPreset(`${region}-sixty-forty`, preset.holdings)
+    assert.deepEqual(slices.map(s => [s.label, s.weightPct]), [['Equity', 60], ['Alpha', 40]])
+  }
+})
+
 test('Canadian Alpha Quadrants splits SSO and keeps Nasdaq exposure with premia', () => {
   const holdings = caFourAlphaQuadrantsHoldings
   const { slices } = pieConfigForPreset('ca-four-alpha-quadrants', holdings)

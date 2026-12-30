@@ -3,7 +3,9 @@ import {
   caAlphaFlagshipHoldings,
   caFactorGrowthValueHoldings,
   caFourAlphaQuadrantsHoldings,
+  caInternationalHoldings,
   caPersonalHoldings,
+  caSixtyFortyHoldings,
   caSsoDglmRgbmArbHoldings,
   usPremiaStackHoldings,
   us54321Holdings,
@@ -13,6 +15,7 @@ import {
   usFourAlphaQuadrantsHoldings,
   usLongShortEquityHoldings,
   usPersonalHoldings,
+  usSixtyFortyHoldings,
   weightedBeta,
 } from '@/lib/presets'
 
@@ -231,9 +234,9 @@ export const usPortfolioRoutes: PortfolioRouteDef[] = [
     hubSection: 'retirement',
     rebalance: 'none',
     title: '60/40 Alpha Stack',
-    description: 'U.S. stocks paired with long/short equity, managed futures and merger arbitrage. The portfolio targets equity beta near 0.5.',
+    description: 'U.S. value stocks and long/short equity pair with managed futures and global macro. Merger arbitrage and catastrophe bonds add income with low equity beta.',
     addedAt: '2026-08-16',
-    weightedBeta: 0.497,
+    weightedBeta: weightedBeta(usSixtyFortyHoldings),
   },
 ]
 
@@ -256,13 +259,13 @@ export const caPortfolioRoutes: PortfolioRouteDef[] = [
     slug: 'ca-international',
     region: 'ca',
     kind: 'live',
-    hubSection: 'multi-strat',
+    hubSection: 'long-short',
     rebalance: 'annual',
     title: 'Global + Long/Short',
-    description: 'U.S. and global stocks paired with Canadian-listed long/short strategies. The portfolio targets beta near 1.0 in Canadian dollars.',
+    description: 'Global and Canadian long/short equity accounts for 70% of the portfolio. Leveraged U.S. and global stocks bring weighted beta near 1.0.',
     featured: true,
     addedAt: '2026-04-15',
-    weightedBeta: 1.010,
+    weightedBeta: weightedBeta(caInternationalHoldings),
   },
   {
     slug: 'ca-core-buy-hold',
@@ -298,18 +301,6 @@ export const caPortfolioRoutes: PortfolioRouteDef[] = [
     description: 'Half the portfolio combines Nasdaq growth with global innovators. The other half pairs U.S. value stocks with global long/short equity.',
     addedAt: '2026-12-23',
     weightedBeta: weightedBeta(caFactorGrowthValueHoldings),
-  },
-  {
-    slug: 'ca-ussl-qqql-hdge',
-    region: 'ca',
-    kind: 'live',
-    hubSection: 'long-short',
-    rebalance: 'none',
-    title: 'US + Long/Short',
-    description:
-      'Leveraged S&P 500 and Nasdaq-100 exposure accounts for 75% of the portfolio. The remaining 25% goes to global and Canadian long/short equity.',
-    addedAt: '2026-04-15',
-    weightedBeta: 1.090,
   },
   {
     slug: 'ca-sso-dglm-rgbm-arb',
@@ -390,9 +381,9 @@ export const caPortfolioRoutes: PortfolioRouteDef[] = [
     hubSection: 'retirement',
     rebalance: 'none',
     title: '60/40 Alpha Stack',
-    description: 'U.S. stocks paired with managed futures, long/short equity and Canadian merger arbitrage. The portfolio targets equity beta near 0.5.',
+    description: 'U.S. value stocks and long/short equity pair with managed futures and global macro. Canadian-listed funds add merger arbitrage and market-neutral equity.',
     addedAt: '2026-08-16',
-    weightedBeta: 0.465,
+    weightedBeta: weightedBeta(caSixtyFortyHoldings),
     hubOrder: 2,
   },
   {

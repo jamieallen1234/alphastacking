@@ -47,9 +47,8 @@ export const US_INTL_PRESET_ID = 'us-intl-v2'
 export const US_ADVANCED_PRESET_ID = 'us-advanced-v1'
 export const US_CORE_BH_PRESET_ID = 'us-core-bh-v4'
 export const US_FACTOR_GROWTH_VALUE_PRESET_ID = 'us-factor-growth-value-v1'
-export const CA_INTL_PRESET_ID = 'ca-intl-v10'
+export const CA_INTL_PRESET_ID = 'ca-intl-v12'
 export const CA_CORE_BH_PRESET_ID = 'ca-core-bh-v6'
-export const CA_USSL_QQQL_HDGE_PRESET_ID = 'ca-ussl-qqql-hdge-v3'
 export const CA_SSO_DGLM_RGBM_ARB_PRESET_ID = 'ca-sso-dglm-rgbm-arb-v4'
 export const US_ALPHA_STACK_PRESET_ID = 'us-alpha-stack-v8'
 export const CA_ALPHA_STACK_PRESET_ID = 'ca-alpha-stack-v7'
@@ -64,8 +63,8 @@ export const US_FOUR_ALPHA_QUADRANTS_PRESET_ID = 'us-four-alpha-quadrants-v4'
 export const CA_FOUR_ALPHA_QUADRANTS_PRESET_ID = 'ca-four-alpha-quadrants-v5'
 export const US_BOND_ALT_PRESET_ID = 'us-bond-alt-v2'
 export const CA_BOND_ALT_PRESET_ID = 'ca-bond-alt-v2'
-export const US_SIXTY_FORTY_PRESET_ID = 'us-sixty-forty-v2'
-export const CA_SIXTY_FORTY_PRESET_ID = 'ca-sixty-forty-v1'
+export const US_SIXTY_FORTY_PRESET_ID = 'us-sixty-forty-v4'
+export const CA_SIXTY_FORTY_PRESET_ID = 'ca-sixty-forty-v2'
 export const CA_GRANDMAS_PORTFOLIO_PRESET_ID = 'ca-grandmas-portfolio-v2'
 // Bump when the holdings change so every range gets a distinct preset-chart cache entry.
 export const CA_DIVIDENDS_PRESET_ID = 'ca-dividends-v2'
@@ -114,13 +113,13 @@ export const usFactorGrowthValueHoldings: PresetHolding[] = [
 ]
 
 export const caInternationalHoldings: PresetHolding[] = [
-  { ticker: 'SSO', weightPct: 20, beta: 2, blurb: '2× S&P 500 — US leveraged equity' },
-  { ticker: 'HEQL.TO', weightPct: 10, beta: 1.25, blurb: '1.25× Global equity' },
-  { ticker: 'QLD', weightPct: 10, beta: 2, blurb: '2× Nasdaq-100 leveraged equity.' },
-  { ticker: 'HDGE.TO', weightPct: 15, beta: 0.5, blurb: 'Long/short equity (~110% / ~50% gross).' },
-  { ticker: 'PFLS.TO', weightPct: 15, beta: 0.48, blurb: 'Long/short equity (~160% / ~100% gross).' },
-  { ticker: 'PFMN.TO', weightPct: 15, beta: 0.12, blurb: 'Market-neutral long/short equity.' },
-  { ticker: 'ATSX.TO', weightPct: 15, beta: 0.8, blurb: '150/50 Canadian long/short equity (TSX 60).' },
+  { ticker: 'SSO', weightPct: 15, beta: 2, blurb: 'Targets twice the daily return of the S&P 500.' },
+  { ticker: 'HEQL.TO', weightPct: 10, beta: 1.25, blurb: 'Targets 1.25× global equity exposure across Canada, the U.S. and international markets.' },
+  { ticker: 'QQQL.TO', weightPct: 5, beta: 1.25, blurb: 'Targets 1.25× Nasdaq-100 exposure without currency hedging.' },
+  { ticker: 'PFLS.TO', weightPct: 10, beta: 0.48, blurb: 'Global long/short equity with moderate net exposure.' },
+  { ticker: 'ATSX.TO', weightPct: 20, beta: 0.8, blurb: 'Canadian long/short equity with 150% long and 50% short exposure.' },
+  { ticker: 'ORR', weightPct: 25, beta: 0.55, blurb: 'Global long/short equity based on fundamental stock selection.' },
+  { ticker: 'PFAE.TO', weightPct: 15, beta: 1, blurb: 'Canadian long/short equity with 130% long and 30% short exposure.' },
 ]
 
 export const caCoreBuyHoldHoldings: PresetHolding[] = [
@@ -145,14 +144,6 @@ export const caFactorGrowthValueHoldings: PresetHolding[] = [
   { ticker: 'ORR', weightPct: 20, beta: 0.55, blurb: 'Value side. Global long/short equity adds a lower-beta stock-selection sleeve.' },
   { ticker: 'VFLO', weightPct: 15, beta: 0.75, blurb: 'Value. U.S. large-cap stocks selected for free cash flow yield.' },
   { ticker: 'RNIN', weightPct: 15, beta: 0.59, blurb: 'Value. Active U.S. small- and mid-cap stocks selected for cash flow, profitability and valuation.' },
-]
-
-/** 50 / 25 / 15 / 10 buy-and-hold: levered US large-cap + NDX + Canadian long/short sleeves. */
-export const caUsslQqqlHdgeHoldings: PresetHolding[] = [
-  { ticker: 'USSL.TO', weightPct: 50, beta: 1.25, blurb: '1.25× S&P 500 (charts: 1.25× VFV.TO TR + Canadian borrow on extra 0.25× notional; unhedged S&P proxy for this sleeve).' },
-  { ticker: 'QQQL.TO', weightPct: 25, beta: 1.25, blurb: '1.25× Nasdaq-100 (charts: 1.25× QQQ TR in CAD + Canadian borrow on extra 0.25× notional).' },
-  { ticker: 'PFLS.TO', weightPct: 15, beta: 0.48, blurb: 'Long/short equity (~160% / ~100% gross).' },
-  { ticker: 'ATSX.TO', weightPct: 10, beta: 0.8, blurb: '150/50 Canadian long/short equity (TSX 60).' },
 ]
 
 /** Quarterly rebalance with global macro, trend following and multi-strategy alternatives. */
@@ -312,22 +303,26 @@ export const caBondAltHoldings: PresetHolding[] = [
   { ticker: 'ILS', weightPct: 10, beta: 0.05, blurb: catastropheBondBlurb },
 ]
 
-/** 20 / 15 / 15 / 15 / 10 / 10 / 10 / 5 buy-and-hold, benchmarked against AOR. No leveraged equity; MATE anchors the growth sleeve, VFLO adds value-factor equity, CLSE/ORR add long/short, and low-beta alternatives include a catastrophe-bond sleeve. Weighted beta ~0.50. */
+/** Buy-and-hold portfolio benchmarked against AOR. */
 export const usSixtyFortyHoldings: PresetHolding[] = [
-  { ticker: 'MATE', weightPct: 20, beta: 1.0, blurb: 'Return-stacked 100% S&P 500 + 100% managed futures, the growth engine and trend-following alpha in one fund.' },
-  { ticker: 'VFLO', weightPct: 15, beta: 0.75, blurb: 'Large-cap free-cash-flow value tilt, an unleveraged equity growth sleeve with a shallower drawdown than pure momentum or deep-value funds.' },
-  { ticker: 'CLSE', weightPct: 15, beta: 0.6, blurb: 'US long/short equity, security selection and dispersion with a lower-net-correlation drawdown buffer.' },
-  { ticker: 'ORR', weightPct: 15, beta: 0.55, blurb: 'Militia global long/short equity, fundamental stock selection across regions.' },
+  { ticker: 'MATE', weightPct: 10, beta: 1.0, blurb: 'S&P 500 exposure paired with trend-following managed futures.' },
+  { ticker: 'ASGM', weightPct: 10, beta: 0.96, blurb: 'Global equities paired with systematic macro trades across stocks, rates, currencies and commodities.' },
+  { ticker: 'VFLO', weightPct: 5, beta: 0.75, blurb: 'U.S. large-cap stocks selected for free cash flow yield.' },
+  { ticker: 'RNIN', weightPct: 10, beta: 0.63, blurb: 'U.S. small- and mid-cap stocks selected for cash flow, profitability and valuation.' },
+  { ticker: 'CLSE', weightPct: 10, beta: 0.6, blurb: 'Systematic U.S. long/short equity with a net-long bias.' },
+  { ticker: 'ORR', weightPct: 20, beta: 0.55, blurb: 'Global long/short equity based on fundamental stock selection.' },
   { ticker: 'DBMF', weightPct: 10, beta: 0.05, blurb: 'iMGP diversified trend-following managed futures, flat-to-positive in sustained equity drawdowns.' },
   { ticker: 'FLSP', weightPct: 10, beta: 0, blurb: 'Systematic long/short equity and style premia, value, carry, and momentum harvested market-neutral.' },
   { ticker: 'MRGR', weightPct: 10, beta: 0.05, blurb: 'Merger arbitrage, a shallow-drawdown event-driven diversifier with a long track record since 2013.' },
   { ticker: 'ILS', weightPct: 5, beta: 0.05, blurb: catastropheBondBlurb },
 ]
 
-/** 20 / 15 / 15 / 10 / 10 / 10 / 10 / 10 buy-and-hold, benchmarked against VBAL. No leveraged equity; MATE anchors the growth sleeve, VFLO adds value-factor equity, ORR (long/short) and PFLS.TO/ARB.TO/PFMN.TO (Canadian-listed diversifiers) stand in for the traditional bond sleeve. Weighted beta ~0.47, max drawdown ~11.4% (beats VBAL's ~12.3%). */
+/** Canadian-dollar buy-and-hold portfolio benchmarked against VBAL.TO. */
 export const caSixtyFortyHoldings: PresetHolding[] = [
-  { ticker: 'MATE', weightPct: 20, beta: 1.0, blurb: 'Return-stacked 100% S&P 500 + 100% managed futures, the growth engine and trend-following alpha in one fund.' },
-  { ticker: 'VFLO', weightPct: 15, beta: 0.75, blurb: 'Large-cap free-cash-flow value tilt, an unleveraged equity growth sleeve with a shallower drawdown than pure momentum or deep-value funds.' },
+  { ticker: 'MATE', weightPct: 10, beta: 1.0, blurb: 'S&P 500 exposure paired with trend-following managed futures.' },
+  { ticker: 'ASGM', weightPct: 10, beta: 0.96, blurb: 'Global equities paired with systematic macro trades across stocks, rates, currencies and commodities.' },
+  { ticker: 'VFLO', weightPct: 5, beta: 0.75, blurb: 'U.S. large-cap stocks selected for free cash flow yield.' },
+  { ticker: 'RNIN', weightPct: 10, beta: 0.59, blurb: 'U.S. small- and mid-cap stocks selected for cash flow, profitability and valuation.' },
   { ticker: 'ORR', weightPct: 15, beta: 0.55, blurb: 'Militia global long/short equity, fundamental stock selection across regions.' },
   { ticker: 'PFLS.TO', weightPct: 10, beta: 0.48, blurb: 'Global long/short equity with moderate net exposure, a Canadian-listed diversifier with a real track record back to 2020.' },
   { ticker: 'DBMF', weightPct: 10, beta: 0.05, blurb: 'iMGP diversified trend-following managed futures, flat-to-positive in sustained equity drawdowns.' },
@@ -462,14 +457,6 @@ export const PRESET_DEFINITIONS: PresetDefinition[] = [
     extraCacheKeyTags: ['buy-hold'],
   },
   {
-    id: CA_USSL_QQQL_HDGE_PRESET_ID,
-    region: 'ca',
-    cadDenominated: true,
-    rebalanceSchedule: 'none',
-    holdings: caUsslQqqlHdgeHoldings,
-    extraCacheKeyTags: ['cad-xsp-bench-vfv-ussl-proxy', 'buy-hold', 'ussl-qqql-hdge-60-15-25'],
-  },
-  {
     id: US_ALPHA_STACK_PRESET_ID,
     region: 'us',
     cadDenominated: false,
@@ -585,7 +572,7 @@ export const PRESET_DEFINITIONS: PresetDefinition[] = [
     rebalanceSchedule: 'none',
     holdings: usSixtyFortyHoldings,
     benchmarkSymbol: 'AOR',
-    extraCacheKeyTags: ['buy-hold', 'mate-vflo-clse-orr-dbmf-flsp-mrgr-ils-v2'],
+    extraCacheKeyTags: ['buy-hold', 'mate-asgm-vflo-rnin-clse-orr-dbmf-flsp-mrgr-ils-v4'],
   },
   {
     id: CA_SIXTY_FORTY_PRESET_ID,
@@ -594,7 +581,7 @@ export const PRESET_DEFINITIONS: PresetDefinition[] = [
     rebalanceSchedule: 'none',
     holdings: caSixtyFortyHoldings,
     benchmarkSymbol: 'VBAL.TO',
-    extraCacheKeyTags: ['buy-hold', 'mate-cowz-clse-pfls-dbmf-flsp-pfmn-arb-v1'],
+    extraCacheKeyTags: ['buy-hold', 'mate-asgm-vflo-rnin-orr-pfls-dbmf-flsp-pfmn-arb-v2'],
   },
   {
     id: CA_GRANDMAS_PORTFOLIO_PRESET_ID,

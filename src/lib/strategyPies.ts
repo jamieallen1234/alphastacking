@@ -342,6 +342,29 @@ const CUSTOM_PIE_CONFIG: Record<string, PieConfig> = {
  * category pie from its holdings, so new portfolios get a pie automatically.
  */
 export function pieConfigForPreset(slug: string, holdings: HoldingInput[]): PieConfig {
+  if (slug === 'us-sixty-forty' || slug === 'ca-sixty-forty') {
+    // The target mix describes strategy roles. Stacked funds can contribute to both.
+    return {
+      centerLabel: '60/40',
+      centerSubLabel: 'Target mix',
+      slices: [
+        {
+          label: 'Equity',
+          weightPct: 60,
+          color: SLICE_PALETTE[0],
+          description: 'U.S. value stocks, global equities and net equity exposure from long/short funds.',
+        },
+        {
+          label: 'Alpha',
+          weightPct: 40,
+          color: SLICE_PALETTE[1],
+          description: slug === 'us-sixty-forty'
+            ? 'Managed futures, global macro, systematic premia, merger arbitrage and catastrophe bonds.'
+            : 'Managed futures, global macro, systematic premia, merger arbitrage and market-neutral equity.',
+        },
+      ],
+    }
+  }
   const barbellBySlug: Record<string, string[]> = {
     'alpha-flagship': ['VFLO', 'RNIN', 'QLD'],
     'ca-alpha-flagship': ['VFLO', 'FINN.NE'],
@@ -404,10 +427,11 @@ export function pieConfigForPreset(slug: string, holdings: HoldingInput[]): PieC
   }
   const custom = CUSTOM_PIE_CONFIG[slug]
   if (custom) return custom
-  if (slug === 'long-short-equity') {
+  if (slug === 'long-short-equity' || slug === 'ca-international') {
+    const isCanadian = slug === 'ca-international'
     const groups = [
-      { label: 'Long/short equity', tickers: ['ORR', 'CLSE', 'GATR'] },
-      { label: 'Leveraged S&P 500', tickers: ['SSO'] },
+      { label: 'Long/short equity', tickers: isCanadian ? ['ORR', 'PFAE.TO', 'ATSX.TO', 'PFLS.TO'] : ['ORR', 'CLSE', 'GATR'] },
+      { label: isCanadian ? 'Leveraged equity' : 'Leveraged S&P 500', tickers: isCanadian ? ['SSO', 'HEQL.TO', 'QQQL.TO'] : ['SSO'] },
     ]
     return {
       centerLabel: 'Equity',

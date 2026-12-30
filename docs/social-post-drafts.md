@@ -136,12 +136,11 @@ values match what a visitor sees on the ETF page that day.
 - [ ] About 90% equity notional (US large-cap plus developed international), 36% bonds, 26% gold, all through return-stacked wrappers. **Risk Parity - All Weather**. https://alphastacking.co/portfolios/risk-parity
 - [ ] **Alpha Quadrants** runs four sleeves, each pairing a shared growth-beta engine with its own alpha source: long/short equity, factor premia, systematic premia, managed futures. https://alphastacking.co/portfolios/four-alpha-quadrants
 
-## CA Portfolios (7)
+## CA Portfolios (6)
 
-- [ ] **Global + Long/Short** blends CAD-diversified US and Canadian sleeves with intentional beta near 1.0. https://alphastacking.co/ca/portfolios/ca-international
+- [ ] **Global + Long/Short** pairs 70% in long/short equity with 30% in leveraged U.S. and global stocks. https://alphastacking.co/ca/portfolios/ca-international
 - [ ] **US & Canada - Low Beta & Long/Short** pairs leveraged U.S. stocks with low-volatility Canadian stocks and long/short equity. https://alphastacking.co/ca/portfolios/ca-core-buy-hold
 - [ ] **Factor - Momentum & Value** puts 55% in momentum and Nasdaq growth. Low-volatility Canadian stocks and U.S. large-cap value make up the rest. https://alphastacking.co/ca/portfolios/ca-factor-fcmo
-- [ ] **US + Long/Short** pairs leveraged S&P 500 and Nasdaq-100 exposure with global and Canadian long/short equity. https://alphastacking.co/ca/portfolios/ca-ussl-qqql-hdge
 - [ ] **S&P 500 + Macro Stack** pairs leveraged S&P 500 exposure with global macro, trend following and futures carry. Merger arbitrage makes up 20% of the portfolio. https://alphastacking.co/ca/portfolios/ca-sso-dglm-rgbm-arb
 - [ ] **Canadian Alpha Stack** pairs leveraged U.S. stocks and global innovators with managed futures and market-neutral equity. https://alphastacking.co/ca/portfolios/ca-alpha-stack
 - [ ] **Alpha Quadrants** (CA) runs the same four-sleeve model as its US counterpart: shared growth beta, four distinct alpha sources on top (long/short equity, factor premia, systematic premia, managed futures). https://alphastacking.co/ca/portfolios/ca-four-alpha-quadrants

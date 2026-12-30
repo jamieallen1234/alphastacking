@@ -73,6 +73,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/portfolios/upro-premia-stack", destination: "/portfolios/premia-stack", permanent: false },
       { source: "/ca/portfolios/upro-premia-stack", destination: "/ca/portfolios/premia-stack", permanent: false },
+      { source: "/ca/portfolios/ca-ussl-qqql-hdge", destination: "/ca/portfolios/ca-international", permanent: true },
       { source: "/ca-etfs", destination: "/ca/etfs", permanent: true },
       { source: "/strategies", destination: "/portfolios", permanent: true },
       { source: "/ca/strategies", destination: "/ca/portfolios", permanent: true },

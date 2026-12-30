@@ -55,7 +55,7 @@ export const US_ALPHA_STACK_PRESET_ID = 'us-alpha-stack-v8'
 export const CA_ALPHA_STACK_PRESET_ID = 'ca-alpha-stack-v7'
 export const CA_FACTOR_FCMO_PRESET_ID = 'ca-factor-fcmo-v4'
 export const CA_FACTOR_GROWTH_VALUE_PRESET_ID = 'ca-factor-growth-value-v1'
-export const US_LONG_SHORT_EQUITY_PRESET_ID = 'us-long-short-equity-v1'
+export const US_LONG_SHORT_EQUITY_PRESET_ID = 'us-long-short-equity-v2'
 export const US_ALPHA_FLAGSHIP_PRESET_ID = 'us-alpha-flagship-v3'
 export const CA_ALPHA_FLAGSHIP_PRESET_ID = 'ca-alpha-flagship-v7'
 export const US_PERSONAL_PRESET_ID = 'us-personal-v1'
@@ -195,14 +195,13 @@ export const us54321Holdings: PresetHolding[] = [
   { ticker: 'ZROZ', weightPct: 5, beta: -0.35, blurb: 'Long-duration zero-coupon Treasuries are the deflation hedge.' },
 ]
 
-/** Buy-and-hold model with leveraged S&P 500 exposure and four long/short strategies. */
+/** Buy-and-hold model with leveraged S&P 500 exposure and three long/short strategies. */
 export const usLongShortEquityHoldings: PresetHolding[] = [
   // GATR uses its predecessor's five-year beta versus the S&P 500, as of September 30, 2026.
-  { ticker: 'GATR', weightPct: 10, beta: 0.72, blurb: 'Long/short equity focused on small- and mid-cap stocks, with a net-long bias and a tilt toward financials.' },
-  { ticker: 'CLSE', weightPct: 20, beta: 0.6, blurb: 'Systematic U.S. long/short equity with a net-long bias.' },
+  { ticker: 'GATR', weightPct: 20, beta: 0.72, blurb: 'Long/short equity focused on small- and mid-cap stocks, with a net-long bias and a tilt toward financials.' },
+  { ticker: 'CLSE', weightPct: 30, beta: 0.6, blurb: 'Systematic U.S. long/short equity with a net-long bias.' },
   { ticker: 'ORR', weightPct: 30, beta: 0.55, blurb: 'Global long/short equity based on fundamental stock selection.' },
-  { ticker: 'DBMF', weightPct: 10, beta: 0.05, blurb: 'Long and short positions across equities, currencies, commodities, and bonds.' },
-  { ticker: 'SSO', weightPct: 30, beta: 2, blurb: '2× daily S&P 500 exposure raises equity beta.' },
+  { ticker: 'SSO', weightPct: 20, beta: 2, blurb: '2× daily S&P 500 exposure raises equity beta.' },
 ]
 
 export const caSsoDglmRgbmArbHoldings: PresetHolding[] = [
@@ -492,7 +491,7 @@ export const PRESET_DEFINITIONS: PresetDefinition[] = [
     cadDenominated: false,
     rebalanceSchedule: 'none',
     holdings: usLongShortEquityHoldings,
-    extraCacheKeyTags: ['buy-hold', 'gatr-clse-orr-dbmf-sso-v6'],
+    extraCacheKeyTags: ['buy-hold', 'gatr-clse-orr-sso-v7'],
   },
   {
     id: CA_SSO_DGLM_RGBM_ARB_PRESET_ID,

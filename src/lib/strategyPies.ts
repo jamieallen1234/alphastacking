@@ -404,12 +404,22 @@ export function pieConfigForPreset(slug: string, holdings: HoldingInput[]): PieC
   }
   const custom = CUSTOM_PIE_CONFIG[slug]
   if (custom) return custom
-  const slices = buildPairedSlices(holdings, slug)
   if (slug === 'long-short-equity') {
-    const dbmf = slices.find((slice) => slice.label === 'Managed futures')
-    if (dbmf) {
-      dbmf.alpha = 'Long and short positions across equities, currencies, commodities, and bonds (DBMF)'
+    const groups = [
+      { label: 'Long/short equity', tickers: ['ORR', 'CLSE', 'GATR'] },
+      { label: 'Leveraged S&P 500', tickers: ['SSO'] },
+    ]
+    return {
+      centerLabel: 'Equity',
+      centerSubLabel: '2 sleeves',
+      slices: groups.map(({ label, tickers }, index) => ({
+        label,
+        color: SLICE_PALETTE[index],
+        weightPct: holdings.filter(h => tickers.includes(h.ticker)).reduce((sum, h) => sum + h.weightPct, 0),
+        description: tickers.join(', '),
+      })),
     }
   }
+  const slices = buildPairedSlices(holdings, slug)
   return { slices, centerLabel: 'Growth', centerSubLabel: 'shared core' }
 }

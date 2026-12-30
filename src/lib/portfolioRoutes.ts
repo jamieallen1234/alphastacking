@@ -197,7 +197,7 @@ export const usPortfolioRoutes: PortfolioRouteDef[] = [
     hubSection: 'long-short',
     rebalance: 'none',
     title: 'Long/Short Equity',
-    description: 'Long/short stock selection accounts for 60% of the portfolio. Leveraged S&P 500 exposure adds 30%, with 10% in managed futures.',
+    description: 'Three long/short strategies account for 80% of the portfolio, spanning global stocks and U.S. companies of all sizes. The remaining 20% adds leveraged S&P 500 exposure.',
     addedAt: '2026-05-24',
     weightedBeta: weightedBeta(usLongShortEquityHoldings),
   },

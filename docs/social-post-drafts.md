@@ -132,7 +132,7 @@ values match what a visitor sees on the ETF page that day.
 - [ ] **Return Stacked - 5:4:3:2:1** puts its largest allocation in U.S. stocks and managed futures. Gold and energy stocks hedge inflation, while long-term Treasuries hedge deflation. https://alphastacking.co/portfolios/5-4-3-2-1
 - [ ] **LETF Stack - 2x** pairs a 2x S&P 500 leveraged core with long-duration Treasuries, managed futures trend, and gold for cross-regime balance. https://alphastacking.co/portfolios/letf-stack-2x
 - [ ] Same structure as the 2x version, one turn higher: 3x S&P 500 core, Treasuries, trend, gold. **LETF Stack - 3x**, advanced. https://alphastacking.co/portfolios/letf-stack-3x
-- [ ] **Long/Short Equity** puts 60% in long/short stock selection, 30% in leveraged S&P 500 exposure and 10% in managed futures. https://alphastacking.co/portfolios/long-short-equity
+- [ ] **Long/Short Equity** pairs 80% in global and U.S. long/short stock selection with 20% in leveraged S&P 500 exposure. https://alphastacking.co/portfolios/long-short-equity
 - [ ] About 90% equity notional (US large-cap plus developed international), 36% bonds, 26% gold, all through return-stacked wrappers. **Risk Parity - All Weather**. https://alphastacking.co/portfolios/risk-parity
 - [ ] **Alpha Quadrants** runs four sleeves, each pairing a shared growth-beta engine with its own alpha source: long/short equity, factor premia, systematic premia, managed futures. https://alphastacking.co/portfolios/four-alpha-quadrants
 

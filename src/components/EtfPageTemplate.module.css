@@ -237,18 +237,6 @@
   border-bottom: 0;
 }
 
-.similarEtfList {
-  margin: 0;
-  padding-left: 1.1rem;
-}
-
-.similarEtfList li {
-  margin: 0 0 0.45rem;
-  font-size: 14px;
-  line-height: 1.6;
-  color: rgba(var(--rgb-text), 0.75);
-}
-
 .similarEtfTableWrap {
   width: 100%;
   overflow-x: auto;
@@ -263,6 +251,11 @@
   background: rgba(var(--rgb-text), 0.015);
 }
 
+.similarEtfTable.pairingTable {
+  min-width: 560px;
+}
+
+.pairingTable td:last-child,
 .similarEtfTable th:nth-child(4),
 .similarEtfTable td:nth-child(4) {
   white-space: nowrap;

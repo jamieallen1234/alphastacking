@@ -164,6 +164,14 @@ export async function getCachedEtfChart(
   }
 }
 
+/** Use adjusted closes for ETF comparisons, including GATRX before its conversion to GATR. */
+export async function getEtfComparisonPrices(symbol: string): Promise<PriceSeries | null> {
+  if (symbol !== 'GATR') return fetchDailySeries(symbol, '1y').catch(() => null)
+  const chart = await getCachedEtfChart(symbol, '1y')
+  if (chart.range !== '1y') return null
+  return { symbol, timestamps: chart.timestamps, prices: chart.values }
+}
+
 /** MATE historically used `max` default in one path; keep 1y for hub parity. */
 export async function getCachedMateChart(range: YahooRange = '1y') {
   return getCachedEtfChart('MATE', range)

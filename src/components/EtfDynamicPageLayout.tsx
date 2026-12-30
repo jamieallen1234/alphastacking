@@ -2,9 +2,10 @@ import type { ReactNode } from 'react'
 import Link from 'next/link'
 import EtfPageTemplate, { etfPageStyles as styles } from '@/components/EtfPageTemplate'
 import EtfPageDisclaimers from '@/components/EtfPageDisclaimers'
+import EtfPortfolioPairings from '@/components/EtfPortfolioPairings'
 import BreadcrumbJsonLd from '@/components/BreadcrumbJsonLd'
 import type { EtfDynamicDef } from '@/lib/etfDynamicRegistryTypes'
-import { chartBetaDisplay } from '@/lib/etfPageFormat'
+import { chartBetaDisplay, etfDisplayName, formatEtfMetric } from '@/lib/etfPageFormat'
 import { getEtfHubCategoryRows } from '@/lib/etfCategories'
 import { getEtfHubItems } from '@/lib/etfHubData'
 import type { EtfChartPayload } from '@/lib/getCachedEtfChart'
@@ -30,11 +31,6 @@ function efficiencyGradeToShow(grade: string | null | undefined): string | null 
   const g = grade?.trim()
   if (!g || g === 'N/A') return null
   return g
-}
-
-function similarEtfDisplayName(title: string): string {
-  const m = title.match(/^[A-Z0-9.+-]+\s(?:—|-)\s(.+)$/)
-  return m?.[1] ?? title
 }
 
 function buildEfficiencyMetaExtras(def: EtfDynamicDef, chart: EtfChartPayload, slug?: string): ReactNode {
@@ -407,7 +403,7 @@ export default function EtfDynamicPageLayout({
                     <td>
                       <strong>{primarySimilarityHeadline.shortTicker}</strong>
                     </td>
-                    <td>{similarEtfDisplayName(def.h1Title)}</td>
+                    <td>{etfDisplayName(def.h1Title)}</td>
                     <td>
                       <strong>{primarySimilarityHeadline.grade}</strong>
                     </td>
@@ -421,11 +417,11 @@ export default function EtfDynamicPageLayout({
                     <td>
                       <a href={`${hubBase}/${item.slug}`}>{item.ticker}</a>
                     </td>
-                    <td>{similarEtfDisplayName(item.name)}</td>
+                    <td>{etfDisplayName(item.name)}</td>
                     <td>
                       <strong>{item.displayScore}</strong>
                     </td>
-                    <td>{item.correlation1y?.toFixed(2).replace('-0.00', '0.00') ?? 'N/A'}</td>
+                    <td>{item.correlation1y == null ? 'N/A' : formatEtfMetric(item.correlation1y)}</td>
                     <td>{item.mer}</td>
                     <td>{item.aum}</td>
                   </tr>
@@ -436,6 +432,9 @@ export default function EtfDynamicPageLayout({
         </div>
       ) : null}
 
+      {def.yahooSymbol !== 'VIRT' && (
+        <EtfPortfolioPairings symbol={def.yahooSymbol} isCa={isCaHub} />
+      )}
       {portfolioFirst ? null : usPortfolioSection}
       {canadianPortfolioMemberships != null ? (
         <PortfolioMembershipSection

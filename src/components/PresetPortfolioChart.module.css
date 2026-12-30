@@ -55,6 +55,7 @@
 }
 
 .chartFootnotes {
+  scroll-margin-top: 20vh;
   margin-top: 1rem;
   padding-top: 0.75rem;
   border-top: 0.5px solid var(--color-border-faint);

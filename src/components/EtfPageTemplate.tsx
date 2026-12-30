@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react'
+import { Suspense, type ReactNode } from 'react'
 import Link from 'next/link'
+import EtfBackLink from '@/components/EtfBackLink'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import EtfPageHubNav from '@/components/EtfPageHubNav'
@@ -74,15 +75,16 @@ export default function EtfPageTemplate({
 }: EtfPageTemplateProps) {
   const issuerLabel = meta.issuerRole === 'manager' ? 'Manager' : 'Issuer'
   const splitMetaRows = meta.structureStartsNewRow && meta.structure != null && meta.structure !== ''
+  const hubHref = `${hubBase}#${hubCategoryId}`
 
   return (
     <main className={styles.main}>
       <Nav />
       <section className={styles.section}>
         <EtfPageHubNav variant={variant} />
-        <Link href={`${hubBase}#${hubCategoryId}`} className={styles.back}>
-          ← ETFs
-        </Link>
+        <Suspense fallback={<Link href={hubHref} className={styles.back}>← ETFs</Link>}>
+          <EtfBackLink hubHref={hubHref} className={styles.back} />
+        </Suspense>
         <div className={styles.badgeRow}>
           <span className={styles.badge}>{badge}</span>
           {tagChips && tagChips.length > 0 ? (

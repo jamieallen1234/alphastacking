@@ -8,6 +8,7 @@ import styles from './PresetHoldingsTable.module.css'
 
 interface PresetHoldingsTableProps {
   holdings: PresetHolding[]
+  portfolioPath: string
   weightedBeta: number
   estimatedDistributionYieldPct?: number
   distributionYieldAsOf?: string
@@ -19,6 +20,7 @@ interface PresetHoldingsTableProps {
 
 export default function PresetHoldingsTable({
   holdings,
+  portfolioPath,
   weightedBeta,
   estimatedDistributionYieldPct,
   distributionYieldAsOf,
@@ -39,8 +41,9 @@ export default function PresetHoldingsTable({
         <tbody>
           {holdings.map((h) => {
             const nav = getPortfolioProxyEtfNav(h.ticker, usEtfHubBase)
+            const rowId = `holding-${h.ticker}`
             return (
-              <tr key={h.ticker}>
+              <tr key={h.ticker} id={rowId}>
                 <td className={styles.ticker}>
                   {nav?.external ? (
                     <a
@@ -52,7 +55,10 @@ export default function PresetHoldingsTable({
                       {h.ticker}
                     </a>
                   ) : nav ? (
-                    <Link href={nav.href} className={styles.tickerLink}>
+                    <Link
+                      href={{ pathname: nav.href, query: { from: `${portfolioPath}#${rowId}` } }}
+                      className={styles.tickerLink}
+                    >
                       {h.ticker}
                     </Link>
                   ) : (

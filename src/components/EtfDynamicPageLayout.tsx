@@ -5,6 +5,8 @@ import EtfPageDisclaimers from '@/components/EtfPageDisclaimers'
 import BreadcrumbJsonLd from '@/components/BreadcrumbJsonLd'
 import type { EtfDynamicDef } from '@/lib/etfDynamicRegistryTypes'
 import { chartBetaDisplay } from '@/lib/etfPageFormat'
+import { getEtfHubCategoryRows } from '@/lib/etfCategories'
+import { getEtfHubItems } from '@/lib/etfHubData'
 import type { EtfChartPayload } from '@/lib/getCachedEtfChart'
 import type { EtfPageHubBase } from '@/components/EtfPageTemplate'
 import {
@@ -237,6 +239,9 @@ export default function EtfDynamicPageLayout({
   const isCaHub = hubBase.startsWith('/ca')
   const homePath = isCaHub ? '/ca' : '/'
   const hubLabel = hubBase === '/ca/etfs' ? 'CA ETFs' : 'US ETFs'
+  const hubCategory = getEtfHubCategoryRows(variant).find(({ id }) =>
+    getEtfHubItems(variant, id).some(item => item.key === slug)
+  )
   const strategyGuide = slug ? getStrategyGuideForEtf(slug, def.hubCategoryId) : undefined
   const hasReturnStackingGuide = slug === 'rgbm'
   const portfolioFirst = slug === 'tqqq'
@@ -268,7 +273,7 @@ export default function EtfDynamicPageLayout({
     <EtfPageTemplate
       variant={variant}
       hubBase={hubBase}
-      hubCategoryId={def.hubCategoryId}
+      hubCategoryId={hubCategory?.id ?? def.hubCategoryId}
       badge={def.badge}
       heading={def.h1Title}
       lede={def.lede}

@@ -57,6 +57,7 @@ function ProxyLink({
   hubBase: PortfolioUsEtfHubBase
   children: React.ReactNode
 }) {
+  const pathname = usePathname()
   const nav = getPortfolioProxyEtfNav(ticker, hubBase)
   if (!nav) return <>{children}</>
   if (nav.external) {
@@ -66,8 +67,11 @@ function ProxyLink({
       </a>
     )
   }
+  const href = /^\/(?:ca\/)?portfolios\/[a-z0-9-]+$/.test(pathname)
+    ? { pathname: nav.href, query: { from: `${pathname}#chart-notes` } }
+    : nav.href
   return (
-    <Link href={nav.href} className={styles.proxyLink}>
+    <Link href={href} className={styles.proxyLink}>
       {children}
     </Link>
   )
@@ -808,7 +812,7 @@ export default function PresetPortfolioChart({
         </div>
       ) : null}
       {chartCurrency === 'CAD' || footnote !== 'none' ? (
-        <div className={styles.chartFootnotes}>
+        <div id={pathname.includes('/portfolios/') ? 'chart-notes' : undefined} className={styles.chartFootnotes}>
           <div className={styles.chartDisclaimerRow}>
             <span className={styles.footnoteMark} aria-hidden="true">
               *

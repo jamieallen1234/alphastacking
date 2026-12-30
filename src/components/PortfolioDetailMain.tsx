@@ -191,6 +191,7 @@ async function LiveLayout({
 
         <PresetHoldingsTable
           holdings={preset.holdings}
+          portfolioPath={`${backHref}/${def.slug}`}
           weightedBeta={wb}
           estimatedDistributionYieldPct={preset.estimatedDistributionYieldPct}
           distributionYieldAsOf={preset.distributionYieldAsOf}

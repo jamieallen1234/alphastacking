@@ -419,7 +419,7 @@ export const ETF_HUB_US: Record<EtfHubCategoryId, EtfHubListItem[]> = {
     us(
       'qld',
       'QLD — ProShares Ultra QQQ',
-      '2x daily Nasdaq-100 exposure with daily reset leverage.',
+      'Targets 2× the daily Nasdaq-100 return. Alpha Flagship holds 15% in QLD.',
       usPath('qld')
     ),
     us(
@@ -430,14 +430,14 @@ export const ETF_HUB_US: Record<EtfHubCategoryId, EtfHubListItem[]> = {
     ),
     us(
       'upro',
-      'UPRO — ProShares UltraPro S&P500',
-      '3x daily S&P 500 exposure designed for tactical high-beta positioning.',
+      'UPRO — ProShares UltraPro S&P 500',
+      'Targets 3× the daily S&P 500 return. US Alpha Stack holds 7.5% in UPRO.',
       usPath('upro')
     ),
     us(
       'sso',
-      'SSO — ProShares Ultra S&P500',
-      '2x daily S&P 500 exposure via derivatives and daily reset leverage.',
+      'SSO — ProShares Ultra S&P 500',
+      'Targets 2× the daily S&P 500 return. US Alpha Stack holds 12.5% in SSO.',
       usPath('sso')
     ),
   ],
@@ -624,7 +624,7 @@ export const ETF_HUB_CA: Record<EtfHubCategoryId, EtfHubListItem[]> = {
     ca(
       'hqu',
       'QQU.TO - BetaPro NASDAQ-100 2x Daily Bull ETF',
-      '2x daily Nasdaq-100 exposure with daily reset leverage.',
+      'Targets 2× the daily Nasdaq-100 return. Alpha Flagship holds 15% in QLD.',
       caPath('hqu')
     ),
     ca(

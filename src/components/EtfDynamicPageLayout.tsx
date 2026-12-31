@@ -240,11 +240,11 @@ export default function EtfDynamicPageLayout({
   )
   const strategyGuide = slug ? getStrategyGuideForEtf(slug, def.hubCategoryId) : undefined
   const hasReturnStackingGuide = slug === 'rgbm'
-  const portfolioFirst = slug === 'tqqq'
+  const portfolioFirst = slug != null && ['sso', 'upro', 'qld', 'tqqq'].includes(slug)
   const usPortfolioSection = portfolioMemberships != null ? (
     <PortfolioMembershipSection
       heading={portfolioFirst
-        ? `Portfolios that hold ${def.displayTicker}`
+        ? `${isCaHub ? 'US portfolios' : 'Portfolios'} that hold ${def.displayTicker}`
         : `Top ${isCaHub ? 'US ' : ''}portfolios that hold ${def.displayTicker}`}
       memberships={portfolioMemberships}
       portfolioBase={`${isCaHub ? '/ca' : ''}/portfolios`}

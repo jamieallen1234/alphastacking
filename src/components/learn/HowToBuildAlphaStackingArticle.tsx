@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { portfoliosPath, learnPath, usEtfHubPath, portfolioBuilderPath } from '@/lib/siteRegion'
 import { WHAT_IS_ALPHA_SLUG, learnArticlePath } from '@/lib/learnArticles'
+import { caAlphaStackHoldings, usAdvancedHoldings, weightedBeta } from '@/lib/presets'
 import styles from './LearnArticle.module.css'
 
 export default function HowToBuildAlphaStackingArticle({ edition }: { edition: 'us' | 'ca' }) {
@@ -8,7 +9,11 @@ export default function HowToBuildAlphaStackingArticle({ edition }: { edition: '
   const portfoliosHref = portfoliosPath(isCa)
   const learnHref = learnPath(isCa)
   const builderHref = portfolioBuilderPath(isCa)
-  const etfHref = usEtfHubPath(isCa)
+  const etfHref = isCa ? '/ca/etfs' : usEtfHubPath(false)
+  const holdings = isCa ? caAlphaStackHoldings : usAdvancedHoldings
+  const modelName = isCa ? 'Canadian Alpha Stack' : 'US Alpha Stack'
+  const modelSlug = isCa ? 'ca-alpha-stack' : 'us-advanced'
+  const currency = isCa ? 'C$' : '$'
   const definitionsHref = `${learnArticlePath(isCa, WHAT_IS_ALPHA_SLUG)}#s3`
 
   return (
@@ -18,11 +23,11 @@ export default function HowToBuildAlphaStackingArticle({ edition }: { edition: '
           <span className={styles.eyebrow}>Portfolio construction</span>
           <span className={styles.readTime}>~6 min read</span>
         </div>
-        <h1 className={styles.title}>How to build an alpha stacking portfolio</h1>
+        <h1 className={styles.title}>How to build an alpha stacking portfolio{isCa && ' in Canada'}</h1>
         <p className={styles.deck}>
-          Equity is the core. Everything else is sized around it: trend-following, long/short, and macro
-          sleeves that can earn when stocks aren&apos;t. Construction logic first, then a worked portfolio
-          example.
+          {isCa
+            ? 'Start with C$10,000 and five Canadian-listed ETFs. See how U.S. stocks, global macro and market-neutral equity contribute to portfolio beta in Canadian dollars.'
+            : 'Start with $10,000 and eight ETFs. See how much equity exposure you get from leveraged funds and how much capital is left for other strategies.'}
         </p>
       </header>
 
@@ -64,7 +69,7 @@ export default function HowToBuildAlphaStackingArticle({ edition }: { edition: '
           The four building blocks
         </h2>
         <p className={styles.body}>
-          Every alpha stacking portfolio draws from the same four building blocks.
+          A portfolio can combine these four strategies in different proportions.
         </p>
         <div className={styles.principles}>
           <div className={styles.principle}>
@@ -81,8 +86,8 @@ export default function HowToBuildAlphaStackingArticle({ edition }: { edition: '
             <p className={styles.principleText}>
               Managed futures funds (DBMF, KMLM, MATE) trend-follow across equities, bonds,
               currencies, and commodities. In a sustained equity decline, falling rates and rising
-              volatility create clean trends that managed futures can capture. They earned
-              significantly in 2022 when everything else was falling.
+              volatility can create trends that managed futures capture. A sudden reversal can
+              erase those gains before the fund adjusts its positions.
             </p>
           </div>
           <div className={styles.principle}>
@@ -112,46 +117,68 @@ export default function HowToBuildAlphaStackingArticle({ edition }: { edition: '
           How the sleeves fit together
         </h2>
         <p className={styles.body}>
-          The key constraint is{' '}
-          <Link href={definitionsHref} className={styles.inlineLink}>
-            total beta
-          </Link>
-          : how much the portfolio moves with the broad stock market. A beta of 1.0 tracks the S&amp;P 500
-          roughly in line. Add multiple leveraged sleeves without accounting for how they interact and you
-          can end up with something that behaves like 3&times; the index, far more volatile than intended.
+          <Link href={definitionsHref} className={styles.inlineLink}>Beta</Link> measures how sensitive
+          a fund is to changes in a market benchmark. A beta of 1 means the fund tends to move
+          about 1% for every 1% move in the benchmark. To estimate portfolio beta, multiply
+          each fund’s beta by its share of the portfolio and add the results.
         </p>
         <p className={styles.body}>
-          The target is usually a total beta near 1.0 with the return sources spread across multiple
-          sleeves. If the equity sleeve is 2&times; levered, you hold a smaller dollar allocation to
-          keep total beta near 1.0. For example: 35% in SSO (2&times;, beta ~2.0) contributes about
-          0.70 of total beta. Adding 20% MATE (stacked equity + managed futures, beta ~1.4)
-          contributes another 0.28. The remaining allocation to CLSE, FLSP, and MRGR brings total
-          beta to roughly 1.0 while adding return sources that aren&apos;t equity-dependent.
+          {isCa
+            ? 'A 35% position in USSL.TO with a beta of 1.25 contributes 0.35 × 1.25 = 0.4375. You trade it in Canadian dollars, but its U.S. holdings still expose you to currency moves.'
+            : 'A 12.5% position in SSO with a beta of 2 contributes 0.125 × 2 = 0.25. A 7.5% position in UPRO adds 0.075 × 3 = 0.225. Together they use 20% of the capital and contribute 0.475 to beta.'}
         </p>
       </section>
 
       <section className={styles.section} aria-labelledby="s4">
         <h2 id="s4" className={styles.sectionTitle}>
-          A worked example: US Alpha Stack
+          A {currency}10,000 example with {modelName}
         </h2>
         <p className={styles.body}>
-          The{' '}
-          <Link href={`${portfoliosHref}/us-advanced`} className={styles.inlineLink}>
-            US Alpha Stack
-          </Link>{' '}
-          model portfolio illustrates how these principles translate into actual weights. It uses a
-          leveraged equity sleeve as the core, sized to keep total beta near 1.0, then layers in
-          managed futures, long/short equity, and systematic alternatives, each chosen for its
-          independent edge.
+          The <Link href={`${portfoliosHref}/${modelSlug}`} className={styles.inlineLink}>{modelName}</Link>{' '}
+          model uses the target weights and beta estimates below.
+        </p>
+        <div className={styles.allocationTable}>
+          <table className={styles.comparisonTable} aria-labelledby="s4">
+            <thead>
+              <tr>
+                <th scope="col">ETF</th>
+                <th scope="col">Weight</th>
+                <th scope="col">Amount</th>
+                <th scope="col">Beta</th>
+                <th scope="col">Beta contribution</th>
+              </tr>
+            </thead>
+            <tbody>
+              {holdings.map(({ ticker, weightPct, beta }) => (
+                <tr key={ticker}>
+                  <th scope="row">{ticker}</th>
+                  <td>{weightPct}%</td>
+                  <td>{currency}{(weightPct * 100).toLocaleString('en-US')}</td>
+                  <td>{beta.toFixed(2)}</td>
+                  <td>{(weightPct * beta / 100).toFixed(4)}</td>
+                </tr>
+              ))}
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">Total</th>
+                <td>100%</td>
+                <td>{currency}10,000</td>
+                <td />
+                <td><strong>{weightedBeta(holdings).toFixed(5)}</strong></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <p className={styles.body}>
+          {isCa
+            ? 'USSL.TO, QQQL.TO and FINN.NE put 70% of the capital in equities. DGLM.TO trades across markets and PFMN.TO pairs long and short stock positions. A trend reversal can hurt DGLM.TO, and PFMN.TO can lose money when its short positions outperform its long positions. Compare the portfolio with XSP.TO in Canadian dollars. XSP.TO hedges currency exposure, so exchange rates can affect the gap between the two returns.'
+            : 'ORR takes long and short stock positions. MATE adds trend following and RSSY adds futures carry. The daily resets in SSO and UPRO can compound losses in a volatile market. Annual rebalancing restores the weights, but the funds’ betas can change between reviews.'}
         </p>
         <p className={styles.body}>
-          The model rebalances annually. Daily-resetting leverage drifts over time, and annual rebalancing
-          keeps the beta target intact. Use it as a starting point in the{' '}
-          <Link href={builderHref} className={styles.inlineLink}>
-            portfolio builder
-          </Link>
-          , copy the weights, adjust the sleeves, and see how the historical chart changes versus
-          SPY.
+          Use the <Link href={builderHref} className={styles.inlineLink}>portfolio builder</Link>{' '}
+          to compare the mix with {isCa ? 'XSP.TO' : 'SPY'}. Check the largest peak-to-trough loss
+          alongside the total return.
         </p>
       </section>
 

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { CA_ETF_DYNAMIC_REGISTRY, US_ETF_DYNAMIC_REGISTRY } from '@/lib/etfDynamicRegistry'
-import { caPortfolioRoutes, usPortfolioRoutes } from '@/lib/portfolioRoutes'
+import { caPortfolioRoutes, portfolioHubRoutes, usPortfolioRoutes } from '@/lib/portfolioRoutes'
 import { getSiteUrl } from '@/lib/siteUrl'
 import { STRATEGY_LEARN_TOPICS } from '@/lib/strategyLearnTopics'
 
@@ -126,11 +126,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     paths.add(`/ca/learn/${topic.slug}`)
   }
 
-  for (const r of usPortfolioRoutes) {
+  for (const r of portfolioHubRoutes(usPortfolioRoutes)) {
     paths.add(`/portfolios/${r.slug}`)
     paths.add(`/ca/portfolios/${r.slug}`)
   }
-  for (const r of caPortfolioRoutes) {
+  for (const r of portfolioHubRoutes(caPortfolioRoutes)) {
     paths.add(`/ca/portfolios/${r.slug}`)
   }
 

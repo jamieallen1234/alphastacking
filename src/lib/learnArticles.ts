@@ -83,7 +83,7 @@ export const LEARN_ARTICLES: LearnArticleMeta[] = [
     eyebrow: 'Portfolio construction',
     read: '~6 min read',
     title: 'How to build an alpha stacking portfolio',
-    deck: 'The four sleeve types, how total beta works, and a worked example using the US Alpha Stack model portfolio.',
+    deck: 'See how each ETF contributes to portfolio beta and how to allocate $10,000 across stocks, managed futures and long/short strategies.',
     publishedDate: '2026-04-19',
   },
   {

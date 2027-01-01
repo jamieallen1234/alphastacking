@@ -101,6 +101,8 @@ export interface PortfolioChartPayload {
   /** User-facing benchmark name. */
   benchmarkLabel: string
   benchmarkValues: number[]
+  /** SPY in CAD on the portfolio's chart dates, normalized to the same starting balance. */
+  spyValues?: number[]
   benchmarkTotalReturnPercent: number | null
   /** Portfolio total return minus benchmark over the charted window (same dates). */
   excessAlphaPercent: number | null
@@ -597,6 +599,9 @@ export async function computePortfolioChart(params: {
 
   const valueLine = points.map((p) => p.value * CHART_NOTIONAL_START_USD)
   const spyInChartCurrency = spySeries && cadDenominated ? seriesInCad('SPY', spySeries) : spySeries
+  const spyValues = cadDenominated && benchmarkSymbol !== 'SPY' && spyInChartCurrency
+    ? normalizedBenchmarkByNyDays(spyInChartCurrency, dayKeys)?.map(v => v * CHART_NOTIONAL_START_USD)
+    : undefined
   const portfolioCloses = new Map(dayKeys.map((day, i) => [day, valueLine[i]!]))
   const spyCorrelation = spyInChartCurrency
     ? matchedReturnStats(portfolioCloses, comparisonCloses(spyInChartCurrency))?.correlation ?? null
@@ -622,6 +627,7 @@ export async function computePortfolioChart(params: {
     benchmarkSymbol,
     benchmarkLabel,
     benchmarkValues: benchLine,
+    ...(spyValues ? { spyValues } : {}),
     benchmarkTotalReturnPercent,
     excessAlphaPercent,
     maxDrawdownPortfolioPercent,

@@ -65,6 +65,8 @@ export default function PresetIntlChartPanel({
   holdings = [],
 }: PresetIntlChartPanelProps) {
   const [payload, setPayload] = useState(initialPayload)
+  const [showSpy, setShowSpy] = useState(false)
+  const canShowSpy = payload.spyValues?.length === payload.values.length && payload.values.length >= 2
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   // MAX payload for the blended scorecard (fetched once on mount).
@@ -173,10 +175,23 @@ export default function PresetIntlChartPanel({
             </button>
           )
         })}
+        {payload.chartCurrency === 'CAD' && payload.benchmarkSymbol !== 'SPY' && (
+          <button
+            type="button"
+            className={`${styles.rangeBtn} ${styles.spyToggle}`}
+            aria-pressed={showSpy && canShowSpy}
+            disabled={!canShowSpy}
+            title={canShowSpy ? 'Compare with SPY in Canadian dollars' : 'SPY data unavailable for this range'}
+            onClick={() => setShowSpy(current => !current)}
+          >
+            SPY (CAD)
+          </button>
+        )}
       </div>
       {error ? <p className={styles.rangeError}>{error}</p> : null}
       <PresetPortfolioChart
         payload={payload}
+        showSpy={showSpy && canShowSpy}
         weightedBeta={weightedBeta}
         showScorecard
         exposureSummary={exposureSummary}

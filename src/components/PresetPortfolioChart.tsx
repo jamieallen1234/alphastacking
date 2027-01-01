@@ -301,6 +301,7 @@ function SyntheticModelingLine({
 
 interface PresetPortfolioChartProps {
   payload: PortfolioChartPayload
+  showSpy?: boolean
   /** Replaces the default "Portfolio" label in metrics, legend, and chart tooltip. */
   portfolioLabel?: string
   /** `minimal`: single-line Yahoo / educational note. `none`: no footnotes or synthetic notes. */
@@ -697,6 +698,7 @@ function PortfolioMetricsAndScorecard({
 
 export default function PresetPortfolioChart({
   payload,
+  showSpy = false,
   portfolioLabel = 'Portfolio',
   footnote = 'default',
   showMaxDrawdown = true,
@@ -754,6 +756,9 @@ export default function PresetPortfolioChart({
             color: 'var(--color-blue)',
             label: benchmarkLabel,
           },
+          ...(showSpy && payload.spyValues?.length === values.length
+            ? [{ values: payload.spyValues, color: 'var(--color-green)', label: 'SPY (CAD)' }]
+            : []),
         ]
       : null
 
@@ -786,20 +791,12 @@ export default function PresetPortfolioChart({
       />
       <div className={styles.legendChartWrap}>
         <div className={styles.legend}>
-          <span className={styles.legendItem}>
-            <span className={styles.legendSwatch} style={{ background: 'var(--color-gold)' }} />
-            {portfolioLabel}
-          </span>
-          {comparisonSeries ? (
-            <span className={styles.legendItem}>
-              <span className={styles.legendSwatch} style={{ background: 'var(--color-green)' }} />
-              {comparisonLabel}
+          {chartSeries.map(line => (
+            <span key={line.label} className={styles.legendItem}>
+              <span className={styles.legendSwatch} style={{ background: line.color }} />
+              {line.label}
             </span>
-          ) : null}
-          <span className={styles.legendItem}>
-            <span className={styles.legendSwatch} style={{ background: 'var(--color-blue)' }} />
-            {benchmarkLabel}
-          </span>
+          ))}
         </div>
         <ReturnLineChart
           series={chartSeries}

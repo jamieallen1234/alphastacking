@@ -54,6 +54,30 @@
   background: rgba(var(--rgb-gold), 0.06);
 }
 
+.spyToggle {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.spyToggle::before {
+  content: '';
+  width: 0.65rem;
+  height: 0.65rem;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+}
+
+.spyToggle[aria-pressed='true'] {
+  color: var(--color-green);
+  border-color: var(--color-green);
+}
+
+.spyToggle[aria-pressed='true']::before {
+  background: currentColor;
+}
+
 .rangeError {
   font-family: var(--font-mono);
   font-size: 11px;

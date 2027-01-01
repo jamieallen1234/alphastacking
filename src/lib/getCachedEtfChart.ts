@@ -26,6 +26,8 @@ export interface EtfChartPayload {
   totalReturnPercent: number | null
   /** One-year beta against SPY in the listing currency. */
   beta1y: number | null
+  /** Pearson correlation of the same matched returns used for beta. */
+  spyCorrelation1y: number | null
   /** Yahoo first session (unix sec); drives disabling long chart ranges for new listings. */
   firstListedTsSec: number | null
   /** Start of documented predecessor history when the chart includes a fund conversion. */
@@ -42,6 +44,7 @@ export function emptyEtfChartPayload(symbol: string, range: YahooRange = '1y'): 
     values: [],
     totalReturnPercent: null,
     beta1y: null,
+    spyCorrelation1y: null,
     firstListedTsSec: null,
   }
 }
@@ -102,9 +105,9 @@ async function buildEtfChartPayload(
     ? series.prices.map((price) => (price / first) * START_NOTIONAL)
     : series.prices
 
-  const beta1y = benchmarkSeries
-    ? computeBetaVsBenchmark(series, fx ? convertUsdPricesToCad(benchmarkSeries, fx) : benchmarkSeries)
-    : (await getCachedEtfChart(yahooSymbol, '1y')).beta1y
+  const { beta1y, spyCorrelation1y } = benchmarkSeries
+    ? computeSpyMetrics(series, fx ? convertUsdPricesToCad(benchmarkSeries, fx) : benchmarkSeries)
+    : await getCachedEtfChart(yahooSymbol, '1y')
 
   return {
     symbol: series.symbol,
@@ -115,6 +118,7 @@ async function buildEtfChartPayload(
     ...(showSharePrice ? { valueBasis: 'adjusted-share-price' as const } : {}),
     totalReturnPercent: first && last && first > 0 ? ((last / first - 1) * 100) : null,
     beta1y,
+    spyCorrelation1y,
     firstListedTsSec,
     ...(predecessor ? { historyStartTsSec: GATR_PREDECESSOR_START_SEC } : {}),
   }
@@ -131,7 +135,7 @@ function getEtfChartCachedLoader(
   if (!loader) {
     const cached = unstable_cache(
       async () => buildEtfChartPayload(sym, range),
-      ['etf-chart', 'v8-spy-listing-currency', 'v5-first-listed', 'notional-10k', 'adj-close', 'beta-1y', sym, range,
+      ['etf-chart', 'v9-spy-correlation', 'v5-first-listed', 'notional-10k', 'adj-close', 'beta-1y', sym, range,
         ...(sym === 'TQQQ' ? ['daily-adjusted-share-price'] : []),
       ],
       { revalidate: DAY }
@@ -147,7 +151,7 @@ function getEtfChartCachedLoader(
   return loader
 }
 
-/** Cached ETF price series + one-year beta against SPY. */
+/** Cached ETF price series with one-year beta and correlation against SPY. */
 export async function getCachedEtfChart(
   yahooSymbol: string,
   range: YahooRange = '1y'
@@ -200,7 +204,10 @@ export async function getCachedBaaaChart(range: YahooRange = '1y') {
   return getCachedEtfChart('BAAA.TO', range)
 }
 
-export function computeBetaVsBenchmark(etf: PriceSeries, benchmark: PriceSeries): number | null {
-  const beta = matchedReturnStats(comparisonCloses(etf), comparisonCloses(benchmark))?.beta
-  return beta == null ? null : Number(formatEtfMetric(beta))
+function computeSpyMetrics(etf: PriceSeries, spy: PriceSeries) {
+  const stats = matchedReturnStats(comparisonCloses(etf), comparisonCloses(spy))
+  return {
+    beta1y: stats ? Number(formatEtfMetric(stats.beta)) : null,
+    spyCorrelation1y: stats?.correlation ?? null,
+  }
 }

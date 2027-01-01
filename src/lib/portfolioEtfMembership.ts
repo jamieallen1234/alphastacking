@@ -4,6 +4,7 @@ import { HUB_SLUG_TO_PRESET_ID } from '@/lib/loadPortfolioHubAlpha'
 import { getCachedPresetChart1y, getCachedPresetChartMax } from '@/lib/getCachedPresetChart'
 import {
   US_PORTFOLIO_CATEGORIES,
+  CA_PORTFOLIO_CATEGORIES,
   caPortfolioRoutes,
   portfolioHubRoutes,
   type PortfolioRouteDef,
@@ -32,7 +33,8 @@ function routesForRegion(region: PortfolioEtfMembershipRegion): PortfolioRouteDe
 }
 
 function categoryLabel(route: PortfolioRouteDef): string {
-  return US_PORTFOLIO_CATEGORIES.find((category) => category.id === route.hubSection)?.title
+  const categories = route.region === 'ca' ? CA_PORTFOLIO_CATEGORIES : US_PORTFOLIO_CATEGORIES
+  return categories.find((category) => category.id === route.hubSection)?.title
     ?? route.hubSection
 }
 

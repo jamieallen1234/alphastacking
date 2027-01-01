@@ -281,6 +281,7 @@ export default function EtfDynamicPageLayout({
         structureLabel: 'Category',
         structureStartsNewRow: true,
         beta: chartBetaDisplay(chart),
+        spyCorrelation: chart.spyCorrelation1y == null ? 'N/A' : formatEtfMetric(chart.spyCorrelation1y),
       }}
       metaExtras={buildEfficiencyMetaExtras(def, chart, slug)}
       tagChips={tagChips}

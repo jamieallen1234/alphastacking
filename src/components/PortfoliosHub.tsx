@@ -4,7 +4,9 @@ import Footer from '@/components/Footer'
 import PortfolioHubNav from '@/components/PortfolioHubNav'
 import {
   caPortfolioRoutes,
+  CA_PORTFOLIO_CATEGORIES,
   US_PORTFOLIO_CATEGORIES,
+  type PortfolioHubCategoryDef,
   type PortfolioRouteDef,
   portfolioHubRoutes,
   usPortfolioRoutes,
@@ -24,10 +26,11 @@ export interface PortfoliosHubProps {
 
 function portfolioNavCategories(
   routes: PortfolioRouteDef[],
+  categories: PortfolioHubCategoryDef[],
   idPrefix: string,
   countryLabel?: string
 ) {
-  return US_PORTFOLIO_CATEGORIES
+  return categories
     .filter((category) => routes.some((route) => route.hubSection === category.id))
     .map((category) => ({
       id: `${idPrefix}${category.id}`,
@@ -35,10 +38,10 @@ function portfolioNavCategories(
     }))
 }
 
-const US_PORTFOLIO_NAV_CATEGORIES = portfolioNavCategories(usPortfolioRoutes, '')
+const US_PORTFOLIO_NAV_CATEGORIES = portfolioNavCategories(usPortfolioRoutes, US_PORTFOLIO_CATEGORIES, '')
 const CA_PORTFOLIO_NAV_CATEGORIES = [
-  ...portfolioNavCategories(caPortfolioRoutes, 'ca-', 'Canada'),
-  ...portfolioNavCategories(usPortfolioRoutes, 'ca-us-', 'United States'),
+  ...portfolioNavCategories(caPortfolioRoutes, CA_PORTFOLIO_CATEGORIES, 'ca-', 'Canada'),
+  ...portfolioNavCategories(usPortfolioRoutes, US_PORTFOLIO_CATEGORIES, 'ca-us-', 'United States'),
 ]
 
 function formatHubAlpha(pct: number): string {
@@ -231,7 +234,7 @@ export default function PortfoliosHub({ edition, hubDataBySlug }: PortfoliosHubP
           Canada
         </h2>
 
-        {US_PORTFOLIO_CATEGORIES.map((cat, catIdx) => {
+        {CA_PORTFOLIO_CATEGORIES.map((cat, catIdx) => {
           const live = portfolioHubRoutes(
             caPortfolioRoutes.filter((r) => r.hubSection === cat.id)
           )

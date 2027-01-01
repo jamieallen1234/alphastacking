@@ -13,7 +13,7 @@ export type EtfPageStyles = typeof styles
 
 export type EtfPageHubBase = '/us-etfs' | '/ca/etfs' | '/ca/us-etfs'
 
-/** Meta rows: row 1 = Ticker/Issuer/Inception; row 2 = Category/ Beta / MER / AUM */
+/** Meta rows: ticker, issuer and inception, then category, market sensitivity, fees and assets. */
 export type EtfPageMeta = {
   ticker: string
   issuerOrManager: string
@@ -26,6 +26,7 @@ export type EtfPageMeta = {
   structureLabel?: string
   structureStartsNewRow?: boolean
   beta: string
+  spyCorrelation: string
 }
 
 export type EtfPageTemplateProps = {
@@ -76,6 +77,16 @@ export default function EtfPageTemplate({
   const issuerLabel = meta.issuerRole === 'manager' ? 'Manager' : 'Issuer'
   const splitMetaRows = meta.structureStartsNewRow && meta.structure != null && meta.structure !== ''
   const hubHref = `${hubBase}#${hubCategoryId}`
+  const marketMetrics = (
+    <li className={styles.marketMetrics}>
+      <span>
+        <strong>Beta:</strong> {meta.beta}
+      </span>
+      <span title="One-year correlation of daily returns with SPY in the listing currency">
+        <strong>SPY correlation:</strong> {meta.spyCorrelation}
+      </span>
+    </li>
+  )
 
   return (
     <main className={styles.main}>
@@ -123,9 +134,7 @@ export default function EtfPageTemplate({
                 {' '}
                 {meta.structure}
               </li>
-              <li>
-                <strong>Beta:</strong> {meta.beta}
-              </li>
+              {marketMetrics}
               <li>
                 <strong>MER:</strong> {meta.mer}
               </li>
@@ -152,9 +161,7 @@ export default function EtfPageTemplate({
                 {meta.structure}
               </li>
             ) : null}
-            <li>
-              <strong>Beta:</strong> {meta.beta}
-            </li>
+            {marketMetrics}
             <li>
               <strong>MER:</strong> {meta.mer}
             </li>

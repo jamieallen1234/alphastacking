@@ -91,6 +91,7 @@ const EXPOSURE_BY_TICKER: Record<string, ExposureModel> = {
 
   // Alternatives / macro / arb
   DBMF: { longEquityPct: 0, shortEquityPct: 0, alphaPct: 100 },
+  KMLM: { longEquityPct: 0, shortEquityPct: 0, alphaPct: 100 },
   FLSP: { longEquityPct: 0, shortEquityPct: 0, alphaPct: 100 },
   IALT: { longEquityPct: 0, shortEquityPct: 0, alphaPct: 100 },
   ILS: { longEquityPct: 0, shortEquityPct: 0, alphaPct: 100 },

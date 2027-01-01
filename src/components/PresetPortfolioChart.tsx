@@ -585,7 +585,7 @@ function PortfolioMetricsAndScorecard({
         ) : null}
         <div className={styles.metricTooltipHost} tabIndex={0}>
           <div className={styles.metricBig}>
-            {payload.spyCorrelation == null ? 'N/A' : formatEtfMetric(payload.spyCorrelation)}
+            {payload.spyCorrelation == null ? 'N/A' : formatEtfMetric(payload.spyCorrelation, 3)}
           </div>
           <div className={styles.metricSub}>SPY correlation</div>
           <span className={styles.metricTooltip} role="tooltip">

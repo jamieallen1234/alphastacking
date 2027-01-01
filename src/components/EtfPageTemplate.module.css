@@ -110,6 +110,12 @@
   font-weight: 500;
 }
 
+.marketMetrics {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: inherit;
+}
+
 .metaRowBreak {
   flex-basis: 100%;
 }

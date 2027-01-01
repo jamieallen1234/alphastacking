@@ -25,6 +25,7 @@ import {
   CA_GRANDMAS_PORTFOLIO_PRESET_ID,
   CA_INTL_PRESET_ID,
   CA_LOW_BETA_INCOME_PRESET_ID,
+  CA_LOW_CORRELATION_PRESET_ID,
   CA_SIXTY_FORTY_PRESET_ID,
   CA_SSO_DGLM_RGBM_ARB_PRESET_ID,
   US_5_4_3_2_1_PRESET_ID,
@@ -111,6 +112,7 @@ const CA_SLUG_TO_PRESET_ID: Record<string, string> = {
   'ca-grandmas-portfolio': CA_GRANDMAS_PORTFOLIO_PRESET_ID,
   'ca-dividends': CA_DIVIDENDS_PRESET_ID,
   'ca-low-beta-income': CA_LOW_BETA_INCOME_PRESET_ID,
+  'ca-low-correlation': CA_LOW_CORRELATION_PRESET_ID,
   'ca-bond-alternative': CA_BOND_ALT_PRESET_ID,
   'ca-sixty-forty': CA_SIXTY_FORTY_PRESET_ID,
 }

@@ -16,6 +16,6 @@ export function etfDisplayName(title: string): string {
   return m?.[1] ?? title
 }
 
-export function formatEtfMetric(value: number): string {
-  return value.toFixed(2).replace('-0.00', '0.00')
+export function formatEtfMetric(value: number, digits = 2): string {
+  return value.toFixed(digits).replace(/^-0\.0+$/, (zero) => zero.slice(1))
 }

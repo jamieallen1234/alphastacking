@@ -11,6 +11,7 @@ export type PortfolioHubSection =
   | 'factor'
   | 'trend'
   | 'long-short'
+  | 'low-correlation'
   | 'retirement'
 
 export interface PortfolioHubCategoryDef {
@@ -27,6 +28,11 @@ export const US_PORTFOLIO_CATEGORIES: PortfolioHubCategoryDef[] = [
   { id: 'trend', title: 'Trend / CTA', subtitle: 'Managed futures strategies that follow trends across markets.' },
   { id: 'long-short', title: 'Long/Short', subtitle: 'Stock selection across long and short positions in U.S. and global markets.' },
   { id: 'retirement', title: 'Retirement', subtitle: 'Income portfolios, bond alternatives and balanced strategies.' },
+]
+
+export const CA_PORTFOLIO_CATEGORIES: PortfolioHubCategoryDef[] = [
+  ...US_PORTFOLIO_CATEGORIES,
+  { id: 'low-correlation', title: 'Low Correlation', subtitle: 'Portfolios that target a five-year correlation below 0.20 with SPY in Canadian dollars.' },
 ]
 
 export interface PortfolioRouteDef {
@@ -207,6 +213,16 @@ export const usPortfolioRoutes: PortfolioRouteDef[] = [
 
 /** Curated routes for Canada (`/ca/portfolios/...`) */
 export const caPortfolioRoutes: PortfolioRouteDef[] = [
+  {
+    slug: 'ca-low-correlation',
+    region: 'ca',
+    kind: 'live',
+    hubSection: 'low-correlation',
+    rebalance: 'annual',
+    title: 'Trend, Energy & Gold',
+    description: 'Half the portfolio tracks managed futures. U.S. energy stocks, Canadian long/short equity and a small gold allocation make up the rest. The portfolio targets five-year correlation below 0.20 with SPY in CAD. Each fund has a 25% cap at annual rebalancing.',
+    addedAt: '2027-01-01',
+  },
   {
     slug: 'ca-personal',
     region: 'ca',
@@ -413,6 +429,10 @@ export const HUB_SECTION_LABEL: Record<
   'long-short': {
     heading: 'Long/Short',
     blurb: 'Net-long long/short equity across US and global markets.',
+  },
+  'low-correlation': {
+    heading: 'Low Correlation',
+    blurb: 'Portfolios that target a five-year correlation below 0.20 with SPY in Canadian dollars.',
   },
   'retirement': {
     heading: 'Retirement',

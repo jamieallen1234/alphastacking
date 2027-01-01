@@ -71,6 +71,7 @@ export const CA_GRANDMAS_PORTFOLIO_PRESET_ID = 'ca-grandmas-portfolio-v2'
 // Bump when the holdings change so every range gets a distinct preset-chart cache entry.
 export const CA_DIVIDENDS_PRESET_ID = 'ca-dividends-v2'
 export const CA_LOW_BETA_INCOME_PRESET_ID = 'ca-low-beta-income-v1'
+export const CA_LOW_CORRELATION_PRESET_ID = 'ca-low-correlation-v3'
 
 // -------------------- Holdings --------------------
 const catastropheBondBlurb =
@@ -363,6 +364,14 @@ export const caLowBetaIncomeHoldings: PresetHolding[] = [
   { ticker: 'HFR.TO', weightPct: 30, blurb: 'Ultra-short investment-grade corporate bonds with duration generally below one year.' },
 ]
 
+export const caLowCorrelationHoldings: PresetHolding[] = [
+  { ticker: 'KMLM', weightPct: 25, blurb: 'Trend following across commodity, currency and bond futures.' },
+  { ticker: 'DBMF', weightPct: 25, blurb: 'Replicates managed futures positions across stocks, bonds, currencies and commodities.' },
+  { ticker: 'XLE', weightPct: 25, blurb: 'U.S. energy producers give the portfolio exposure to oil and gas prices.' },
+  { ticker: 'GDMN', weightPct: 5, blurb: 'Gold miners and gold futures add exposure to bullion prices. The futures amplify gains and losses.' },
+  { ticker: 'ATSX.TO', weightPct: 20, blurb: 'Canadian long/short equity pairs 150% long exposure with 50% short exposure.' },
+]
+
 // -------------------- Registry --------------------
 export const PRESET_DEFINITIONS: PresetDefinition[] = [
   {
@@ -614,6 +623,14 @@ export const PRESET_DEFINITIONS: PresetDefinition[] = [
     estimatedDistributionYieldPct: 4.7,
     distributionYieldAsOf: 'September 10, 2026',
     extraCacheKeyTags: ['buy-hold', 'baaa-cvd-arb-eit-hfr-low-beta-income-v8'],
+  },
+  {
+    id: CA_LOW_CORRELATION_PRESET_ID,
+    region: 'ca',
+    cadDenominated: true,
+    rebalanceSchedule: 'annual',
+    holdings: caLowCorrelationHoldings,
+    extraCacheKeyTags: ['annual-rebal', 'kmlm-dbmf-xle-gdmn-atsx-v3'],
   },
 ]
 

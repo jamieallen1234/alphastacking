@@ -59,10 +59,10 @@ export default function MethodologyPage({ edition }: { edition: 'us' | 'ca' }) {
             selected range and require at least 20 matched returns.
           </p>
           <p>
-            We measure each fund’s beta against SPY over the past year. For Canadian listings, we
+            We measure each fund’s beta and correlation against SPY over the past year. For Canadian listings, we
             convert SPY to Canadian dollars. For U.S. listings, we use U.S. dollars. We match returns
-            between trading dates and skip zero-volume sessions. Both editions use the same beta
-            for each ticker. A 25% position with a beta of 1.20 contributes 0.30 to portfolio beta.
+            between trading dates and skip zero-volume sessions. Both measures require at least 20 matched
+            returns. A 25% position with a beta of 1.20 contributes 0.30 to portfolio beta.
           </p>
         </div>
 

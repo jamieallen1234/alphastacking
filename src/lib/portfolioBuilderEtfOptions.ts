@@ -27,8 +27,19 @@ const LETF_SYMBOLS = new Set([
  * Keeping these options here makes model-portfolio prefill links fully editable in the builder
  * without inventing a full ETF profile before its research write-up is ready.
  */
-const CA_PORTFOLIO_SUPPLEMENTAL_OPTIONS = [
+const PORTFOLIO_SUPPLEMENTAL_OPTIONS = [
   {
+    universe: 'us',
+    slug: 'xle',
+    symbol: 'XLE',
+    displayTicker: 'XLE',
+    title: 'Energy Select Sector SPDR ETF',
+    category: 'Energy',
+    capitalEligible: true,
+    alphaEligible: false,
+  },
+  {
+    universe: 'ca',
     slug: 'hpr-preferred-share',
     symbol: 'HPR.TO',
     displayTicker: 'HPR',
@@ -123,11 +134,8 @@ async function buildOptionsForUniverse(universe: 'us' | 'ca'): Promise<Portfolio
       } satisfies PortfolioBuilderEtfOption
     })
   )
-  if (universe === 'us') return rows.sort((a, b) => a.displayTicker.localeCompare(b.displayTicker))
-
-  const supplementalRows = CA_PORTFOLIO_SUPPLEMENTAL_OPTIONS.map(def => ({
+  const supplementalRows = PORTFOLIO_SUPPLEMENTAL_OPTIONS.filter(def => def.universe === universe).map(def => ({
     ...def,
-    universe: 'ca' as const,
     stackedEligible: false,
     capitalGrade: null,
     alphaGrade: null,
@@ -145,7 +153,7 @@ const DAY = 86400
 
 export const getCachedPortfolioBuilderOptionsUs = unstable_cache(
   async () => buildOptionsForUniverse('us'),
-  ['portfolio-builder-options-v23', 'us'],
+  ['portfolio-builder-options-v24', 'us'],
   { revalidate: DAY }
 )
 
@@ -157,6 +165,6 @@ export const getCachedPortfolioBuilderOptionsCa = unstable_cache(
     ])
     return [...ca, ...us].sort((a, b) => a.displayTicker.localeCompare(b.displayTicker))
   },
-  ['portfolio-builder-options-v27', 'ca'],
+  ['portfolio-builder-options-v28', 'ca'],
   { revalidate: DAY }
 )

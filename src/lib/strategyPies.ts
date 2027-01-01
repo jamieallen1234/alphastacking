@@ -346,6 +346,26 @@ const CUSTOM_PIE_CONFIG: Record<string, PieConfig> = {
  * category pie from its holdings, so new portfolios get a pie automatically.
  */
 export function pieConfigForPreset(slug: string, holdings: HoldingInput[]): PieConfig {
+  if (slug === 'ca-low-correlation') {
+    const strategies = [
+      { label: 'Managed futures', tickers: ['KMLM', 'DBMF'] },
+      { label: 'U.S. energy', tickers: ['XLE'] },
+      { label: 'Gold miners and futures', tickers: ['GDMN'] },
+      { label: 'Canadian long/short equity', tickers: ['ATSX.TO'] },
+    ]
+    return {
+      centerLabel: 'Low correlation',
+      centerSubLabel: 'Target mix',
+      slices: strategies.map(({ label, tickers }, index) => ({
+        label,
+        weightPct: holdings
+          .filter(({ ticker }) => tickers.includes(ticker))
+          .reduce((sum, holding) => sum + holding.weightPct, 0),
+        color: SLICE_PALETTE[index],
+        description: tickers.join(', '),
+      })),
+    }
+  }
   if (slug === 'us-sixty-forty' || slug === 'ca-sixty-forty') {
     // The target mix describes strategy roles. Stacked funds can contribute to both.
     return {

@@ -23,11 +23,61 @@ const LETF_SYMBOLS = new Set([
 ])
 
 /**
- * Funds used by live model portfolios that do not yet have an on-site ETF research page.
+ * Funds used in portfolio comparisons that do not yet have an on-site ETF research page.
  * Keeping these options here makes model-portfolio prefill links fully editable in the builder
  * without inventing a full ETF profile before its research write-up is ready.
  */
 const PORTFOLIO_SUPPLEMENTAL_OPTIONS = [
+  {
+    universe: 'us',
+    slug: 'gld',
+    symbol: 'GLD',
+    displayTicker: 'GLD',
+    title: 'SPDR Gold Shares',
+    category: 'Gold',
+    capitalEligible: false,
+    alphaEligible: true,
+  },
+  {
+    universe: 'us',
+    slug: 'uup',
+    symbol: 'UUP',
+    displayTicker: 'UUP',
+    title: 'Invesco DB US Dollar Index Bullish Fund',
+    category: 'Currency',
+    capitalEligible: false,
+    alphaEligible: true,
+  },
+  {
+    universe: 'us',
+    slug: 'enfr',
+    symbol: 'ENFR',
+    displayTicker: 'ENFR',
+    title: 'Alerian Energy Infrastructure ETF',
+    category: 'Energy',
+    capitalEligible: true,
+    alphaEligible: false,
+  },
+  {
+    universe: 'us',
+    slug: 'dfiv',
+    symbol: 'DFIV',
+    displayTicker: 'DFIV',
+    title: 'Dimensional International Value ETF',
+    category: 'International value',
+    capitalEligible: true,
+    alphaEligible: false,
+  },
+  {
+    universe: 'us',
+    slug: 'bno',
+    symbol: 'BNO',
+    displayTicker: 'BNO',
+    title: 'United States Brent Oil Fund',
+    category: 'Energy',
+    capitalEligible: false,
+    alphaEligible: true,
+  },
   {
     universe: 'us',
     slug: 'xle',
@@ -143,7 +193,7 @@ async function buildOptionsForUniverse(universe: 'us' | 'ca'): Promise<Portfolio
     beta: null,
     netEquityPct: netListedEquityPctForTicker(def.symbol),
     hasCryptoExposure: false,
-    hasPreciousMetalsExposure: false,
+    hasPreciousMetalsExposure: def.symbol === 'GLD',
   } satisfies PortfolioBuilderEtfOption))
 
   return [...rows, ...supplementalRows].sort((a, b) => a.displayTicker.localeCompare(b.displayTicker))
@@ -153,7 +203,7 @@ const DAY = 86400
 
 export const getCachedPortfolioBuilderOptionsUs = unstable_cache(
   async () => buildOptionsForUniverse('us'),
-  ['portfolio-builder-options-v24', 'us'],
+  ['portfolio-builder-options-v27', 'us'],
   { revalidate: DAY }
 )
 
@@ -165,6 +215,6 @@ export const getCachedPortfolioBuilderOptionsCa = unstable_cache(
     ])
     return [...ca, ...us].sort((a, b) => a.displayTicker.localeCompare(b.displayTicker))
   },
-  ['portfolio-builder-options-v28', 'ca'],
+  ['portfolio-builder-options-v31', 'ca'],
   { revalidate: DAY }
 )

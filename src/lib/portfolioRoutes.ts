@@ -28,11 +28,13 @@ export const US_PORTFOLIO_CATEGORIES: PortfolioHubCategoryDef[] = [
   { id: 'trend', title: 'Trend / CTA', subtitle: 'Managed futures strategies that follow trends across markets.' },
   { id: 'long-short', title: 'Long/Short', subtitle: 'Stock selection across long and short positions in U.S. and global markets.' },
   { id: 'retirement', title: 'Retirement', subtitle: 'Income portfolios, bond alternatives and balanced strategies.' },
+  { id: 'low-correlation', title: 'Low Correlation', subtitle: 'Portfolios that seek lower correlation with SPY in U.S. dollars.' },
 ]
 
 export const CA_PORTFOLIO_CATEGORIES: PortfolioHubCategoryDef[] = [
-  ...US_PORTFOLIO_CATEGORIES,
-  { id: 'low-correlation', title: 'Low Correlation', subtitle: 'Portfolios that target a five-year correlation below 0.20 with SPY in Canadian dollars.' },
+  ...US_PORTFOLIO_CATEGORIES.map((category) => category.id === 'low-correlation'
+    ? { ...category, subtitle: 'Portfolios that target a five-year correlation below 0.20 with SPY in Canadian dollars.' }
+    : category),
 ]
 
 export interface PortfolioRouteDef {
@@ -56,6 +58,16 @@ export interface PortfolioRouteDef {
 
 /** Curated routes for US (`/portfolios/...`) */
 export const usPortfolioRoutes: PortfolioRouteDef[] = [
+  {
+    slug: 'us-low-correlation',
+    region: 'us',
+    kind: 'live',
+    hubSection: 'low-correlation',
+    rebalance: 'annual',
+    title: 'Trend, Energy, Gold & Long/Short',
+    description: 'Half the portfolio tracks managed futures. U.S. energy stocks, global long/short equity, gold miners and gold futures make up the rest. The portfolio rebalances annually and targets five-year correlation below 0.20 with SPY in USD.',
+    addedAt: '2027-01-01',
+  },
   {
     slug: 'us-personal',
     region: 'us',
@@ -432,7 +444,7 @@ export const HUB_SECTION_LABEL: Record<
   },
   'low-correlation': {
     heading: 'Low Correlation',
-    blurb: 'Portfolios that target a five-year correlation below 0.20 with SPY in Canadian dollars.',
+    blurb: 'Portfolios that target a five-year correlation below 0.20 with SPY in the portfolio currency.',
   },
   'retirement': {
     heading: 'Retirement',

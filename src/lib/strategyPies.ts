@@ -346,12 +346,14 @@ const CUSTOM_PIE_CONFIG: Record<string, PieConfig> = {
  * category pie from its holdings, so new portfolios get a pie automatically.
  */
 export function pieConfigForPreset(slug: string, holdings: HoldingInput[]): PieConfig {
-  if (slug === 'ca-low-correlation') {
+  if (slug === 'ca-low-correlation' || slug === 'us-low-correlation') {
     const strategies = [
       { label: 'Managed futures', tickers: ['KMLM', 'DBMF'] },
       { label: 'U.S. energy', tickers: ['XLE'] },
       { label: 'Gold miners and futures', tickers: ['GDMN'] },
-      { label: 'Canadian long/short equity', tickers: ['ATSX.TO'] },
+      slug === 'us-low-correlation'
+        ? { label: 'Global long/short equity', tickers: ['ORR'] }
+        : { label: 'Canadian long/short equity', tickers: ['ATSX.TO'] },
     ]
     return {
       centerLabel: 'Low correlation',

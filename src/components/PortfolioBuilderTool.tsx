@@ -52,23 +52,22 @@ function prefillRowsFromHoldings(holdings: PortfolioPrefillHolding[]): BuilderRo
   return holdings.map((h, i) => ({
     ...newRow(i + 1),
     symbol: h.ticker.trim(),
-    allocation: String(Math.round(h.weightPct)),
+    allocation: String(h.weightPct),
     efficiencyKind: 'all',
     category: 'all',
   }))
 }
 
-/** Integer % only: strips non-digits; if user typed or pasted a decimal, keeps the whole part. */
+/** Keep the decimal separator while editing, including on keyboards that use a comma. */
 function sanitizeAllocationInput(raw: string): string {
-  if (raw === '') return ''
-  const head = raw.split(/[.,]/)[0]
-  return head.replace(/\D/g, '')
+  const clean = raw.replace(',', '.').replace(/[^\d.]/g, '')
+  return clean.match(/^\d*(?:\.\d*)?/)?.[0] ?? ''
 }
 
 function parseAllocation(v: string): number | null {
   const t = v.trim()
   if (!t) return null
-  const n = parseInt(t, 10)
+  const n = Number(t)
   if (!Number.isFinite(n) || n < 0) return null
   return n
 }
@@ -495,7 +494,7 @@ export default function PortfolioBuilderTool({
       }),
     [rows]
   )
-  const allocationValid = totalAllocation === 100
+  const allocationValid = Math.abs(totalAllocation - 100) < 1e-9
   const firstRowComplete = useMemo(() => {
     const r = rows[0]
     if (!r) return false
@@ -580,7 +579,7 @@ export default function PortfolioBuilderTool({
       }),
     [slotB.rows]
   )
-  const allocationValidB = totalAllocationB === 100
+  const allocationValidB = Math.abs(totalAllocationB - 100) < 1e-9
   const canGenerateB =
     !hasIncompleteRowB && allocationValidB && slotB.rows.length > 0 && !slotB.loading
   const builderErrorB = useMemo(() => {
@@ -711,8 +710,7 @@ export default function PortfolioBuilderTool({
                           : `${slotPrefix}${row.id}-alloc`
                       }
                       className={styles.input}
-                      inputMode="numeric"
-                      pattern="[0-9]*"
+                      inputMode="decimal"
                       value={row.allocation}
                       onChange={(e) =>
                         slot.updateRow(row.id, {
@@ -820,7 +818,7 @@ export default function PortfolioBuilderTool({
                     aria-live="polite"
                     aria-atomic="true"
                   >
-                    {totalAlloc} / 100%
+                    {Number(totalAlloc.toFixed(8))} / 100%
                   </output>
                 </div>
                 <div className={styles.totalMidSpacer} aria-hidden="true" />

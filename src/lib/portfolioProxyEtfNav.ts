@@ -8,6 +8,12 @@ export type PortfolioUsEtfHubBase = '/us-etfs' | '/ca/us-etfs'
  * Keys must match Yahoo-style tickers used in charts (uppercase).
  */
 const OFFICIAL_ETF_HOME: Record<string, string> = {
+  DFJ: 'https://www.wisdomtree.com/us/products/equity/dfj',
+  GLD: 'https://www.spdrgoldshares.com/usa/',
+  DFIV: 'https://www.dimensional.com/us-en/funds/dfiv/',
+  BNO: 'https://www.uscfinvestments.com/bno',
+  UUP: 'https://www.invesco.com/us/en/financial-products/etfs/invesco-db-us-dollar-index-bullish-fund.html',
+  ENFR: 'https://www.alpsfunds.com/exchange-traded-funds/enfr',
   SPY: 'https://www.ssga.com/us/en/intermediary/etfs/funds/spdr-sp-500-etf-trust-spy',
   XLE: 'https://www.ssga.com/us/en/intermediary/etfs/state-street-energy-select-sector-spdr-etf-xle',
   EFA: 'https://www.ishares.com/us/products/239516/ishares-msci-eafe-etf',

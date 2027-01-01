@@ -96,6 +96,11 @@ export const ETF_CHART_SYMBOLS = [
   'GARP',
   'SFLO',
   // Portfolio holdings without dedicated ETF pages.
+  'GLD',
+  'DFIV',
+  'BNO',
+  'UUP',
+  'ENFR',
   'QQQ',
   'XLE',
   'ZROZ',

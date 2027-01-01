@@ -236,6 +236,15 @@ function SyntheticModelingLine({
           </p>
         )
       }
+      if (ticker === 'COPY') {
+        if (!m.stackedProxySpliced) return null
+        return (
+          <p key={`copy-${m.firstRealNyDay}`} className={styles.disclaimerDetail}>
+            Before {when}, the chart uses <ProxyLink ticker="DFIV" hubBase={hubBase}>DFIV</ProxyLink> as
+            a proxy for international value stocks. From {when}, it uses COPY’s own returns.
+          </p>
+        )
+      }
       if (m.slotSymbol.toUpperCase() === 'ILS') {
         return (
           <p key={`ils-${m.firstRealNyDay}`} className={styles.disclaimerDetail}>

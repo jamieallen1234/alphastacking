@@ -36,6 +36,8 @@ const EXPOSURE_BY_TICKER: Record<string, ExposureModel> = {
   VIRT: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
   SPY: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
   XLE: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
+  DFIV: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
+  ENFR: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
   QQQ: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
   SPMO: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
   VFLO: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
@@ -91,6 +93,9 @@ const EXPOSURE_BY_TICKER: Record<string, ExposureModel> = {
 
   // Alternatives / macro / arb
   DBMF: { longEquityPct: 0, shortEquityPct: 0, alphaPct: 100 },
+  BNO: { longEquityPct: 0, shortEquityPct: 0, alphaPct: 100 },
+  GLD: { longEquityPct: 0, shortEquityPct: 0, alphaPct: 100 },
+  UUP: { longEquityPct: 0, shortEquityPct: 0, alphaPct: 100 },
   KMLM: { longEquityPct: 0, shortEquityPct: 0, alphaPct: 100 },
   FLSP: { longEquityPct: 0, shortEquityPct: 0, alphaPct: 100 },
   IALT: { longEquityPct: 0, shortEquityPct: 0, alphaPct: 100 },

@@ -72,6 +72,7 @@ export const CA_GRANDMAS_PORTFOLIO_PRESET_ID = 'ca-grandmas-portfolio-v2'
 export const CA_DIVIDENDS_PRESET_ID = 'ca-dividends-v2'
 export const CA_LOW_BETA_INCOME_PRESET_ID = 'ca-low-beta-income-v1'
 export const CA_LOW_CORRELATION_PRESET_ID = 'ca-low-correlation-v3'
+export const US_LOW_CORRELATION_PRESET_ID = 'us-low-correlation-v4'
 
 // -------------------- Holdings --------------------
 const catastropheBondBlurb =
@@ -364,11 +365,19 @@ export const caLowBetaIncomeHoldings: PresetHolding[] = [
   { ticker: 'HFR.TO', weightPct: 30, blurb: 'Ultra-short investment-grade corporate bonds with duration generally below one year.' },
 ]
 
+export const usLowCorrelationHoldings: PresetHolding[] = [
+  { ticker: 'KMLM', weightPct: 25, blurb: 'Trend following across commodity, currency and bond futures.' },
+  { ticker: 'DBMF', weightPct: 25, blurb: 'Replicates managed futures positions across stocks, bonds, currencies and commodities.' },
+  { ticker: 'XLE', weightPct: 25, blurb: 'U.S. energy producers give the portfolio exposure to oil and gas prices.' },
+  { ticker: 'GDMN', weightPct: 7.5, blurb: 'Gold - miners and futures' },
+  { ticker: 'ORR', weightPct: 17.5, blurb: 'Global long/short equity pairs long positions in undervalued stocks with shorts in companies the manager expects to lag.' },
+]
+
 export const caLowCorrelationHoldings: PresetHolding[] = [
   { ticker: 'KMLM', weightPct: 25, blurb: 'Trend following across commodity, currency and bond futures.' },
   { ticker: 'DBMF', weightPct: 25, blurb: 'Replicates managed futures positions across stocks, bonds, currencies and commodities.' },
   { ticker: 'XLE', weightPct: 25, blurb: 'U.S. energy producers give the portfolio exposure to oil and gas prices.' },
-  { ticker: 'GDMN', weightPct: 5, blurb: 'Gold miners and gold futures add exposure to bullion prices. The futures amplify gains and losses.' },
+  { ticker: 'GDMN', weightPct: 5, blurb: 'Gold - miners and futures' },
   { ticker: 'ATSX.TO', weightPct: 20, blurb: 'Canadian long/short equity pairs 150% long exposure with 50% short exposure.' },
 ]
 
@@ -623,6 +632,14 @@ export const PRESET_DEFINITIONS: PresetDefinition[] = [
     estimatedDistributionYieldPct: 4.7,
     distributionYieldAsOf: 'September 10, 2026',
     extraCacheKeyTags: ['buy-hold', 'baaa-cvd-arb-eit-hfr-low-beta-income-v8'],
+  },
+  {
+    id: US_LOW_CORRELATION_PRESET_ID,
+    region: 'us',
+    cadDenominated: false,
+    rebalanceSchedule: 'annual',
+    holdings: usLowCorrelationHoldings,
+    extraCacheKeyTags: ['annual-rebal', 'kmlm-dbmf-xle-gdmn-orr-v4'],
   },
   {
     id: CA_LOW_CORRELATION_PRESET_ID,

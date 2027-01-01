@@ -219,6 +219,18 @@
 }
 
 @media (max-width: 700px) {
+  .metricsRow {
+    position: relative;
+  }
+
+  .metricTooltipHost {
+    position: static;
+  }
+
+  .metricTooltip {
+    width: min(20rem, 100%);
+  }
+
   .scorecardCols {
     grid-template-columns: 1fr;
   }

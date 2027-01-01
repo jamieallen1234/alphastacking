@@ -33,6 +33,7 @@ export default function PortfolioBuilder() {
   const [benchmarkValues, setBenchmarkValues] = useState<number[] | null>(null)
   const [totalReturn, setTotalReturn] = useState<number | null>(null)
   const [benchmarkReturn, setBenchmarkReturn] = useState<number | null>(null)
+  const [spyCorrelation, setSpyCorrelation] = useState<number | null>(null)
   const [maxDdPortfolio, setMaxDdPortfolio] = useState<number | null>(null)
   const [maxDdBenchmark, setMaxDdBenchmark] = useState<number | null>(null)
   const [asOf, setAsOf] = useState<string | null>(null)
@@ -76,6 +77,7 @@ export default function PortfolioBuilder() {
         timestamps?: number[]
         totalReturnPercent?: number | null
         benchmarkTotalReturnPercent?: number | null
+        spyCorrelation?: number | null
         excessAlphaPercent?: number | null
         maxDrawdownPortfolioPercent?: number | null
         maxDrawdownBenchmarkPercent?: number | null
@@ -123,6 +125,7 @@ export default function PortfolioBuilder() {
       setChartCurrency(data.chartCurrency ?? 'USD')
       setTotalReturn(data.totalReturnPercent ?? null)
       setBenchmarkReturn(data.benchmarkTotalReturnPercent ?? null)
+      setSpyCorrelation(data.spyCorrelation ?? null)
       setMaxDdPortfolio(data.maxDrawdownPortfolioPercent ?? null)
       setMaxDdBenchmark(data.maxDrawdownBenchmarkPercent ?? null)
       setAsOf(data.asOf ?? null)
@@ -181,6 +184,7 @@ export default function PortfolioBuilder() {
           benchmarkLabel,
           benchmarkValues,
           benchmarkTotalReturnPercent: benchmarkReturn,
+          spyCorrelation,
           excessAlphaPercent:
             totalReturn != null && benchmarkReturn != null
               ? totalReturn - benchmarkReturn

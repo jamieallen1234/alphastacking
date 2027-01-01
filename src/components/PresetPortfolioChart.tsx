@@ -32,6 +32,7 @@ import {
 } from '@/lib/syntheticChartConstants'
 import type { PortfolioUsEtfHubBase } from '@/lib/portfolioProxyEtfNav'
 import { getPortfolioProxyEtfNav } from '@/lib/portfolioProxyEtfNav'
+import { formatEtfMetric } from '@/lib/etfPageFormat'
 import styles from './PresetPortfolioChart.module.css'
 
 function formatCalendarDate(isoYmd: string): string {
@@ -581,6 +582,17 @@ function PortfolioMetricsAndScorecard({
             </div>
           </>
         ) : null}
+        <div className={styles.metricTooltipHost} tabIndex={0}>
+          <div className={styles.metricBig}>
+            {payload.spyCorrelation == null ? 'N/A' : formatEtfMetric(payload.spyCorrelation)}
+          </div>
+          <div className={styles.metricSub}>SPY correlation</div>
+          <span className={styles.metricTooltip} role="tooltip">
+            Correlation of portfolio and SPY returns in {payload.chartCurrency} over the selected range.
+            A value of 1 means they move together, 0 means no linear relationship and −1 means they move in opposite directions.
+            At least 20 matched returns are required.
+          </span>
+        </div>
         <div className={styles.metricTooltipHost} tabIndex={0}>
           <div className={`${styles.metricBig} ${sharpeRatio != null && sharpeRatio >= 0 ? styles.metricBigPos : sharpeRatio != null ? styles.metricBigNeg : ''}`}>
             {sharpeRatio != null ? sharpeRatio.toFixed(2) : '—'}

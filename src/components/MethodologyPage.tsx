@@ -54,6 +54,11 @@ export default function MethodologyPage({ edition }: { edition: 'us' | 'ca' }) {
             a more suitable stated benchmark, such as XBB.TO for bonds, retain that benchmark.
           </p>
           <p>
+            Portfolio correlation measures how closely daily returns move with SPY. We use the same
+            currency for both series, converting SPY to CAD for Canadian portfolios. Charts use the
+            selected range and require at least 20 matched returns.
+          </p>
+          <p>
             We measure each fund’s beta against SPY over the past year. For Canadian listings, we
             convert SPY to Canadian dollars. For U.S. listings, we use U.S. dollars. We match returns
             between trading dates and skip zero-volume sessions. Both editions use the same beta

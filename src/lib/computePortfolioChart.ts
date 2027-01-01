@@ -12,6 +12,7 @@ import {
   totalReturnPercentFromValues,
 } from '@/lib/portfolioMath'
 import { buildIaltMergedDailySeries, ialtSyntheticOverlapFirstTradeSec } from '@/lib/ialtSyntheticSeries'
+import { comparisonCloses, matchedReturnStats } from '@/lib/etfDailyReturns'
 import {
   buildNtsdMergedDailySeries,
   ntsdSyntheticOverlapFirstTradeSec,
@@ -106,6 +107,8 @@ export interface PortfolioChartPayload {
   /** Max peak-to-trough drawdown on the charted window (same Yahoo `range` as the series). */
   maxDrawdownPortfolioPercent: number | null
   maxDrawdownBenchmarkPercent: number | null
+  /** Correlation of matched portfolio and SPY returns over the chart window. */
+  spyCorrelation: number | null
   limitingSymbol: string
   limitingFirstTradeDate: string
   chartStartDate: string | null
@@ -252,8 +255,6 @@ export async function computePortfolioChart(params: {
   const slotFirstTradeSec = [...initialFirstTrades]
   const portfolioOverlapStartSec = Math.max(...slotFirstTradeSec)
 
-  const needExtraSpy = ntsdIdx >= 0 && benchmarkFetchSymbol.toUpperCase() !== 'SPY'
-
   const needHeqt = heqlIdx >= 0
   const needZqq = qqqlIdx >= 0
 
@@ -264,7 +265,12 @@ export async function computePortfolioChart(params: {
     ...symbols.map((s) => () => fetchDailySeries(s, range, maxWindow)),
     () => fetchDailySeries(benchmarkFetchSymbol, range, maxWindow),
     () => (ntsdIdx >= 0 ? fetchDailySeries('EFA', range, maxWindow) : Promise.resolve(null)),
-    () => (needExtraSpy ? fetchDailySeries('SPY', range, maxWindow) : Promise.resolve(null)),
+    () => {
+      if (benchmarkFetchSymbol === 'SPY') return Promise.resolve(null)
+      const spy = fetchDailySeries('SPY', range, maxWindow)
+      // NTSD needs SPY for its history. Otherwise a missing comparison must not break the chart.
+      return ntsdIdx >= 0 ? spy : spy.catch(() => null)
+    },
     () => (needHeqt ? fetchDailySeries('HEQT.TO', range, maxWindow) : Promise.resolve(null)),
     () => (needZqq ? fetchDailySeries(CAD_UNHEDGED_NASDAQ_PROXY_SYMBOL, range, maxWindow) : Promise.resolve(null)),
     () => (needIaltFlspProxy ? fetchDailySeries('FLSP', range, maxWindow) : Promise.resolve(null)),
@@ -297,7 +303,7 @@ export async function computePortfolioChart(params: {
 
   let seriesMut = series
   const efaMut = efaExtra
-  const spyMut = spyExtra
+  const spySeries = benchmarkFetchSymbol === 'SPY' ? benchSeries : spyExtra
   const zqqMut = zqqExtra
   const ialtFlspMut: typeof ialtFlspExtra = ialtFlspExtra
   const ialtDbmfMut: typeof ialtDbmfExtra = ialtDbmfExtra
@@ -397,12 +403,10 @@ export async function computePortfolioChart(params: {
     }
   }
 
-  if (ntsdIdx >= 0 && efaMut != null) {
-    const spyForNtsd =
-      benchmarkFetchSymbol.toUpperCase() === 'SPY' ? benchSeries : spyMut!
+  if (ntsdIdx >= 0 && efaMut != null && spySeries != null) {
     const { series: mergedNtsd, modeling } = buildNtsdMergedDailySeries(
       seriesMut[ntsdIdx]!,
-      spyForNtsd,
+      spySeries,
       efaMut
     )
     seriesMut[ntsdIdx] = mergedNtsd
@@ -592,6 +596,11 @@ export async function computePortfolioChart(params: {
       : null
 
   const valueLine = points.map((p) => p.value * CHART_NOTIONAL_START_USD)
+  const spyInChartCurrency = spySeries && cadDenominated ? seriesInCad('SPY', spySeries) : spySeries
+  const portfolioCloses = new Map(dayKeys.map((day, i) => [day, valueLine[i]!]))
+  const spyCorrelation = spyInChartCurrency
+    ? matchedReturnStats(portfolioCloses, comparisonCloses(spyInChartCurrency))?.correlation ?? null
+    : null
   const benchLine = benchmarkValues.map((v) => v * CHART_NOTIONAL_START_USD)
   const maxDrawdownPortfolioPercent = maxDrawdownPercentFromLevels(valueLine)
   const maxDrawdownBenchmarkPercent = maxDrawdownPercentFromLevels(benchLine)
@@ -617,6 +626,7 @@ export async function computePortfolioChart(params: {
     excessAlphaPercent,
     maxDrawdownPortfolioPercent,
     maxDrawdownBenchmarkPercent,
+    spyCorrelation,
     limitingSymbol,
     limitingFirstTradeDate,
     chartStartDate,
@@ -649,6 +659,7 @@ export function emptyPortfolioChartPayload(chartCurrency: 'USD' | 'CAD'): Portfo
     excessAlphaPercent: null,
     maxDrawdownPortfolioPercent: null,
     maxDrawdownBenchmarkPercent: null,
+    spyCorrelation: null,
     limitingSymbol: '',
     limitingFirstTradeDate: '',
     chartStartDate: null,

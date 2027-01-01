@@ -37,6 +37,8 @@ export type EtfDynamicDef = {
   description: string
   lede: string
   strategyParas: string[]
+  /** Dated positions reported by the issuer, separate from modeled sleeve weights. */
+  topHoldings?: { asOf: string; items: { name: string; pct: number }[] }
   pedigreeParas: string[]
   outperfParas: string[]
   officialUrl: string
@@ -70,6 +72,4 @@ export type EtfDynamicDef = {
   alphaBucketExposurePct?: number
   /** True when both sleeves are equity risk and should be treated as capital (not alpha) for capital efficiency. */
   allEquityStack?: boolean
-  /** Optional beta benchmark symbol; defaults by market (e.g. `.TO` → `XSP.TO` CAD-hedged S&P proxy, US → `SPY`). */
-  betaBenchmarkSymbol?: string
 }

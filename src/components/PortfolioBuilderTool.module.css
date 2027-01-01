@@ -152,6 +152,131 @@
 
 .holdingCellSleeve {
   position: relative;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.pairingButton {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--color-gold);
+  cursor: pointer;
+}
+
+.pairingIcon {
+  display: flex;
+  align-items: center;
+  transform: rotate(-35deg) scale(0.85);
+  background: linear-gradient(currentColor, currentColor) center / 10px 2px no-repeat;
+}
+
+.pairingIcon::before,
+.pairingIcon::after {
+  content: '';
+  width: 12px;
+  height: 9px;
+  border: 2px solid currentColor;
+  border-radius: 6px;
+}
+
+.pairingIcon::before {
+  border-right-color: transparent;
+}
+
+.pairingIcon::after {
+  margin-left: -4px;
+  border-left-color: transparent;
+}
+
+.pairingButton:hover,
+.pairingButton:focus-visible,
+.pairings:has(:popover-open) .pairingButton {
+  background: var(--color-gold-dim);
+  color: var(--color-gold-hover);
+}
+
+.pairingPanel {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100dvh - 16px);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: var(--color-bg-elevated);
+  color: var(--color-text);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pairingPanel table {
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.pairingPanel caption {
+  text-align: left;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+}
+
+.pairingPanel th,
+.pairingPanel td {
+  padding: 0.3rem 0.4rem;
+  border-bottom: 1px solid var(--color-border-faint);
+  text-align: right;
+}
+
+.pairingPanel th:first-child {
+  text-align: left;
+}
+
+.pairingPanel thead th {
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.pairingPanel tbody th {
+  color: var(--color-gold);
+  font-weight: 500;
+}
+
+.pairingPanel td:last-child {
+  padding: 0.15rem 0 0.15rem 0.4rem;
+}
+
+.pairingPanel .addPairing {
+  color: var(--color-gold);
+  font-size: 16px;
+}
+
+.addPairing:enabled:hover,
+.addPairing:focus-visible {
+  border-color: var(--color-gold);
+  background: var(--color-gold-dim);
+}
+
+@media (max-width: 420px) {
+  .pairingPanel {
+    padding-inline: 0.45rem;
+  }
+
+  .pairingPanel th,
+  .pairingPanel td {
+    padding-inline: 0.2rem;
+  }
+}
+
+.pairingPanel tr:last-child > :is(td, th[scope="row"]) {
+  border-bottom: 0;
 }
 
 .holdingCellGrow {
@@ -315,6 +440,7 @@
 /** ETF picker: full page title in label — allow wrap; pin chevron top-right. */
 .selectEtfTrigger {
   white-space: normal;
+  overflow-wrap: anywhere;
   line-height: 1.35;
   min-height: 2.75rem;
   padding-top: 0.45rem;
@@ -636,7 +762,7 @@
   .holdingHeadInner .holdingRow,
   .holding .holdingRow,
   .totalHolding .holdingRow {
-    min-width: 34rem;
+    min-width: 41rem;
   }
 
   .holdingSideRail {

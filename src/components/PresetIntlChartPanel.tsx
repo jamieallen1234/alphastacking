@@ -47,7 +47,7 @@ interface PresetIntlChartPanelProps {
   /** First session where every holding overlaps (youngest listing), YYYY-MM-DD — not the first day of the current chart window. */
   overlapInceptionYmd: string
   /** Weighted holdings beta used by scorecard in the chart panel. */
-  weightedBeta: number
+  weightedBeta: number | null
   exposureSummary?: {
     grossLongEquityPct: number
     grossShortEquityPct: number

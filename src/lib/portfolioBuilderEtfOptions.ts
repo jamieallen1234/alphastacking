@@ -9,12 +9,6 @@ import {
 } from '@/lib/etfStackExposureBySlug'
 import { mergeDynamicEtfEfficiencyWithPatch } from '@/lib/etfDynamicEfficiencyBySlug'
 import { getCachedMonthlyEfficiencyPatchForSlug } from '@/lib/getCachedMonthlyEtfEfficiencyGrades'
-import {
-  computeBetaVsBenchmark,
-  defaultBetaBenchmarkForSymbol,
-} from '@/lib/getCachedEtfChart'
-import { fetchDailySeries, type PriceSeries } from '@/lib/yahooFinance'
-
 export type PortfolioBuilderEfficiencyGrade = EtfEfficiencyGrade
 
 const LETF_SYMBOLS = new Set([
@@ -78,7 +72,7 @@ export type PortfolioBuilderEtfOption = {
   capitalGrade: PortfolioBuilderEfficiencyGrade | null
   alphaGrade: PortfolioBuilderEfficiencyGrade | null
   stackedGrade: PortfolioBuilderEfficiencyGrade | null
-  /** Same 1y regression beta as the ETF detail chart (listing benchmark). */
+  /** Beta shown on the ETF page. */
   beta: number | null
   /** Net listed equity notional (long − short) for long/short sleeves; null if unknown. */
   netEquityPct: number | null
@@ -90,29 +84,9 @@ export type PortfolioBuilderEtfOption = {
 
 async function buildOptionsForUniverse(universe: 'us' | 'ca'): Promise<PortfolioBuilderEtfOption[]> {
   const registry = universe === 'us' ? US_ETF_DYNAMIC_REGISTRY : CA_ETF_DYNAMIC_REGISTRY
-  /** De-dupe benchmark fetches when many tickers share SPY or XSP.TO (CAD default). */
-  const benchmarkLoads = new Map<string, Promise<PriceSeries | null>>()
-  function loadBenchmark1y(benchmark: string): Promise<PriceSeries | null> {
-    const k = benchmark.trim().toUpperCase()
-    let p = benchmarkLoads.get(k)
-    if (!p) {
-      p = fetchDailySeries(k, '1y').catch(() => null)
-      benchmarkLoads.set(k, p)
-    }
-    return p
-  }
-
   const rows = await Promise.all(
     Object.entries(registry).map(async ([slug, def]) => {
-      const benchmark = (
-        def.betaBenchmarkSymbol?.trim() || defaultBetaBenchmarkForSymbol(def.yahooSymbol)
-      ).toUpperCase()
-      const [patch, etf1y, bench1y] = await Promise.all([
-        getCachedMonthlyEfficiencyPatchForSlug(slug, universe).catch(() => null),
-        fetchDailySeries(def.yahooSymbol, '1y').catch(() => null),
-        loadBenchmark1y(benchmark),
-      ])
-      const beta = etf1y && bench1y ? computeBetaVsBenchmark(etf1y, bench1y) : null
+      const patch = await getCachedMonthlyEfficiencyPatchForSlug(slug, universe).catch(() => null)
       const merged = mergeDynamicEtfEfficiencyWithPatch(def, slug, universe, patch)
       const stackLines = stackExposureLineAvailability(slug)
       const allowAlphaByCategory = def.hubCategoryId === 'global-macro'
@@ -142,7 +116,7 @@ async function buildOptionsForUniverse(universe: 'us' | 'ca'): Promise<Portfolio
         capitalGrade,
         alphaGrade,
         stackedGrade,
-        beta,
+        beta: null,
         netEquityPct,
         hasCryptoExposure,
         hasPreciousMetalsExposure,
@@ -151,27 +125,18 @@ async function buildOptionsForUniverse(universe: 'us' | 'ca'): Promise<Portfolio
   )
   if (universe === 'us') return rows.sort((a, b) => a.displayTicker.localeCompare(b.displayTicker))
 
-  const supplementalRows = await Promise.all(
-    CA_PORTFOLIO_SUPPLEMENTAL_OPTIONS.map(async (def) => {
-      const benchmark = defaultBetaBenchmarkForSymbol(def.symbol)
-      const [etf1y, bench1y] = await Promise.all([
-        fetchDailySeries(def.symbol, '1y').catch(() => null),
-        loadBenchmark1y(benchmark),
-      ])
-      return {
-        ...def,
-        universe: 'ca' as const,
-        stackedEligible: false,
-        capitalGrade: null,
-        alphaGrade: null,
-        stackedGrade: null,
-        beta: etf1y && bench1y ? computeBetaVsBenchmark(etf1y, bench1y) : null,
-        netEquityPct: netListedEquityPctForTicker(def.symbol),
-        hasCryptoExposure: false,
-        hasPreciousMetalsExposure: false,
-      } satisfies PortfolioBuilderEtfOption
-    })
-  )
+  const supplementalRows = CA_PORTFOLIO_SUPPLEMENTAL_OPTIONS.map(def => ({
+    ...def,
+    universe: 'ca' as const,
+    stackedEligible: false,
+    capitalGrade: null,
+    alphaGrade: null,
+    stackedGrade: null,
+    beta: null,
+    netEquityPct: netListedEquityPctForTicker(def.symbol),
+    hasCryptoExposure: false,
+    hasPreciousMetalsExposure: false,
+  } satisfies PortfolioBuilderEtfOption))
 
   return [...rows, ...supplementalRows].sort((a, b) => a.displayTicker.localeCompare(b.displayTicker))
 }
@@ -180,7 +145,7 @@ const DAY = 86400
 
 export const getCachedPortfolioBuilderOptionsUs = unstable_cache(
   async () => buildOptionsForUniverse('us'),
-  ['portfolio-builder-options-v22-canadian-tickers', 'us'],
+  ['portfolio-builder-options-v23', 'us'],
   { revalidate: DAY }
 )
 
@@ -192,6 +157,6 @@ export const getCachedPortfolioBuilderOptionsCa = unstable_cache(
     ])
     return [...ca, ...us].sort((a, b) => a.displayTicker.localeCompare(b.displayTicker))
   },
-  ['portfolio-builder-options-v24-qqql-benchmark', 'ca'],
+  ['portfolio-builder-options-v27', 'ca'],
   { revalidate: DAY }
 )

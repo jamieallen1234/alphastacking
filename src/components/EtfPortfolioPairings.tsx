@@ -6,12 +6,19 @@ import styles from './EtfPageTemplate.module.css'
 
 export default async function EtfPortfolioPairings({ symbol, isCa }: { symbol: string; isCa: boolean }) {
   const pairings = await getEtfPairings(isCa ? 'ca' : 'us').catch(() => null)
-  const partners = pairings?.[symbol]
-  if (!partners?.length) return null
+  const comparison = pairings?.pairings[symbol]
+  if (!comparison?.partners.length) return null
 
   return (
     <section className={styles.bodySection} aria-labelledby="portfolio-pairings">
       <h2 id="portfolio-pairings">Recommended portfolio pairings</h2>
+      <p>
+        {symbol} has a one-year beta of{' '}
+        <strong>{formatEtfMetric(comparison.beta)}</strong>.
+        {comparison.beta === 1
+          ? ' These partners keep beta close to 1.00.'
+          : ` These partners can bring it ${comparison.beta > 1 ? 'down' : 'up'} toward 1.00.`}
+      </p>
       <div className={styles.similarEtfTableWrap}>
         <table className={`${styles.similarEtfTable} ${styles.pairingTable}`} aria-labelledby="portfolio-pairings">
           <thead>
@@ -20,11 +27,11 @@ export default async function EtfPortfolioPairings({ symbol, isCa }: { symbol: s
               <th scope="col">Name</th>
               <th scope="col">Score</th>
               <th scope="col">Correlation (1Y)</th>
-              <th scope="col">Beta vs {isCa ? 'XSP.TO' : 'SPY'} (1Y)</th>
+              <th scope="col">Beta</th>
             </tr>
           </thead>
           <tbody>
-            {partners.map(partner => {
+            {comparison.partners.map(partner => {
               const base = partner.universe === 'ca' ? '/ca/etfs' : usEtfHubPath(isCa)
               return (
                 <tr key={partner.slug}>

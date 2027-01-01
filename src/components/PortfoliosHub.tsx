@@ -46,8 +46,8 @@ function formatHubAlpha(pct: number): string {
 }
 
 function resolveGrade(route: PortfolioRouteDef, data: PortfolioHubSlugData | undefined): PortfolioLetterGrade | null {
-  if (!data || route.weightedBeta == null) return null
-  return computeBlendedGrade(data.payload1y, data.payloadMax, route.weightedBeta)
+  if (!data || data.weightedBeta == null) return null
+  return computeBlendedGrade(data.payload1y, data.payloadMax, data.weightedBeta)
 }
 
 function benchmarkLabel(

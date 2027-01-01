@@ -117,7 +117,7 @@ export const ETF_SIMILARITY_TAGS_BY_SLUG_US: Record<string, EtfSimilarityTagBund
   orr: bundle(['global', 'long_short'], [], 'manual'),
   wtls: bundle(['us', 'large_cap', 'long_short'], ['long_short'], 'sleeve'),
   mrgr: bundle(['arbitrage'], [], 'seeded'),
-  mema: bundle(['emerging_markets', 'managed_futures'], ['managed_futures'], 'seeded'),
+  mema: bundle(['emerging_markets', 'long_short', 'active'], [], 'manual'),
   cta: bundle([], ['managed_futures'], 'seeded', ['carry', 'equities', 'bonds', 'currencies', 'commodities']),
   dbmf: bundle([], ['managed_futures'], 'seeded', ['equities', 'bonds', 'currencies', 'commodities']),
   // KMLM (Mount Lucas index) trades commodity, currency, and global-bond futures only — no equities.
@@ -148,9 +148,10 @@ export const ETF_SIMILARITY_TAGS_BY_SLUG_CA: Record<string, EtfSimilarityTagBund
   eit: bundle(['canada', 'us', 'large_cap', 'active'], [], 'manual'),
   fcmo: bundle(['momentum', 'us', 'large_cap', 'passive'], [], 'manual'),
   fccm: bundle(['momentum', 'canada', 'large_cap', 'passive'], [], 'manual'),
-  finn: bundle(['momentum', 'concentrated', 'global', 'all_cap', 'active'], [], 'manual'),
+  finn: bundle(['momentum', 'technology', 'concentrated', 'global', 'all_cap', 'active'], [], 'manual'),
+  tec: bundle(['growth', 'technology', 'global', 'large_cap', 'mid_cap', 'passive'], [], 'manual'),
   /** Systematic multi-asset market-neutral; ~0 net directional bias. */
-  pmm: bundle(['global'], ['market_neutral'], 'seeded'),
+  pmm: bundle([], ['market_neutral'], 'manual', ['global', 'long_short']),
   atsx: bundle(['canada', 'long_short'], [], 'manual'),
   pfls: bundle(['global', 'long_short'], [], 'manual'),
   tgaf: bundle(['global', 'long_short'], [], 'manual'),
@@ -165,7 +166,7 @@ export const ETF_SIMILARITY_TAGS_BY_SLUG_CA: Record<string, EtfSimilarityTagBund
   /** Spot ether sleeve — pairs with BTCC-B via crypto-major matching (bitcoin vs ethereum). */
   ethxb: bundle(['ethereum'], [], 'seeded'),
   hdge: bundle(['us', 'large_cap', 'long_short'], [], 'manual'),
-  pfmn: bundle(['preferreds_credit'], ['credit'], 'seeded'),
+  pfmn: bundle([], ['market_neutral'], 'manual', ['equities', 'long_short']),
   arb: bundle(['arbitrage'], ['arbitrage'], 'seeded'),
   cvd: bundle([], ['convertible_bonds', 'credit'], 'manual'),
   /** Ultra-short investment-grade corporate credit with a duration hedge. */
@@ -194,6 +195,7 @@ export const ETF_TAG_DISPLAY_LABELS: Record<string, string> = {
   value: 'Value',
   momentum: 'Momentum',
   growth: 'Growth',
+  technology: 'Technology',
   quality: 'Quality',
   low_volatility: 'Low volatility',
   // Sub-factor
@@ -282,7 +284,7 @@ const TAG_DISPLAY_GROUPS: readonly (readonly string[])[] = [
   ['large_cap', 'mid_cap', 'small_cap', 'all_cap'],
   // Asset (base exposure / overlay asset)
   [
-    'gold', 'silver', 'bitcoin', 'ethereum', 'gold_miners', 'metals_miners', 'base_metals',
+    'technology', 'gold', 'silver', 'bitcoin', 'ethereum', 'gold_miners', 'metals_miners', 'base_metals',
     'commodities', 'commodity_energy', 'treasuries', 'bonds', 'inflation_linked_bonds',
     'short_duration', 'medium_duration', 'long_duration', 'aaa_clo', 'floating_rate_credit',
     'investment_grade_credit', 'catastrophe_bonds', 'preferreds_credit', 'credit',

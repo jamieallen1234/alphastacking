@@ -4,7 +4,8 @@ import { mergeDynamicEtfEfficiencyWithPatch } from '@/lib/etfDynamicEfficiencyBy
 import { getCachedMonthlyEfficiencyPatchForSlug } from '@/lib/getCachedMonthlyEtfEfficiencyGrades'
 import { getEtfComparisonPrices } from '@/lib/getCachedEtfChart'
 import { similarEtfSlugsFor, type EtfSimilarityUniverse } from '@/lib/etfSimilarityTags'
-import { dailyReturnStats, dailyReturns } from '@/lib/etfDailyReturns'
+import { matchedReturnStats, comparisonCloses } from '@/lib/etfDailyReturns'
+import { etfListingTicker } from '@/lib/etfPageFormat'
 
 export type SimilarEtfRow = {
   slug: string
@@ -42,7 +43,7 @@ export function selectSimilarityDisplayGrade(
  */
 export function buildPrimarySimilarityHeadline(def: EtfDynamicDef): PrimarySimilarityHeadline {
   const eff = def.efficiency
-  const shortTicker = def.displayTicker.split('/')[0]!.trim()
+  const shortTicker = etfListingTicker(def.yahooSymbol, def.displayTicker)
   const s = eff?.stacked?.grade?.trim()
   if (s && s !== 'N/A') {
     return { shortTicker, scoreLabel: 'Stacked efficiency score', grade: s }
@@ -62,9 +63,9 @@ function registryForUniverse(universe: EtfSimilarityUniverse) {
   return universe === 'us' ? US_ETF_DYNAMIC_REGISTRY : CA_ETF_DYNAMIC_REGISTRY
 }
 
-async function loadDailyReturns(symbol: string) {
+async function loadComparisonCloses(symbol: string) {
   const series = await getEtfComparisonPrices(symbol)
-  return series ? dailyReturns(series) : null
+  return series ? comparisonCloses(series) : null
 }
 
 /**
@@ -80,7 +81,7 @@ export async function loadSimilarEtfRows(
 
   const primary = registry[slug]
   if (!primary) return []
-  const primaryReturns = loadDailyReturns(primary.yahooSymbol)
+  const primaryReturns = loadComparisonCloses(primary.yahooSymbol)
   const rows = await Promise.all(
     peerSlugs.map(async (s) => {
       const raw = registry[s]
@@ -88,15 +89,15 @@ export async function loadSimilarEtfRows(
       const [patch, subject, peer] = await Promise.all([
         getCachedMonthlyEfficiencyPatchForSlug(s, listing).catch(() => null),
         primaryReturns,
-        loadDailyReturns(raw.yahooSymbol),
+        loadComparisonCloses(raw.yahooSymbol),
       ])
       const merged = mergeDynamicEtfEfficiencyWithPatch(raw, s, listing, patch)
       return {
         slug: s,
-        ticker: merged.displayTicker.split('/')[0]!.trim(),
+        ticker: etfListingTicker(merged.yahooSymbol, merged.displayTicker),
         name: merged.h1Title,
         displayScore: selectSimilarityDisplayGrade(merged.efficiency),
-        correlation1y: subject && peer ? dailyReturnStats(subject, peer)?.correlation ?? null : null,
+        correlation1y: subject && peer ? matchedReturnStats(subject, peer)?.correlation ?? null : null,
         mer: merged.mer,
         aum: merged.aum,
       } satisfies SimilarEtfRow

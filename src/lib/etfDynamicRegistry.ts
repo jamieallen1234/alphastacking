@@ -4,6 +4,7 @@
  */
 
 import * as fb from '@/lib/etfFeaturedRegistryBodies'
+import { RETURN_STACKED_15_TO_18_TITLE } from '@/lib/etfCategories'
 import {
   alphaEfficiencyStackedTooltip,
   alphaEfficiencyUnstackedTooltip,
@@ -300,7 +301,7 @@ export const US_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
   ntsd: {
     yahooSymbol: 'NTSD',
     hubCategoryId: 'return-stacked-lt-2x',
-    badge: 'Return Stacked - Lower Leverage',
+    badge: RETURN_STACKED_15_TO_18_TITLE,
     allEquityStack: true,
     h1Title: 'NTSD — WisdomTree Efficient U.S. Plus International Equity Fund',
     displayTicker: 'NTSD',
@@ -338,7 +339,7 @@ export const US_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
   gde: {
     yahooSymbol: 'GDE',
     hubCategoryId: 'return-stacked-lt-2x',
-    badge: 'Return Stacked - Lower Leverage',
+    badge: RETURN_STACKED_15_TO_18_TITLE,
     h1Title: 'GDE — WisdomTree Efficient Gold Plus Equity Strategy Fund',
     displayTicker: 'GDE',
     issuer: 'WisdomTree',
@@ -371,7 +372,7 @@ export const US_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
   wdig: {
     yahooSymbol: 'WDIG',
     hubCategoryId: 'return-stacked-lt-2x',
-    badge: 'Return Stacked - Lower Leverage',
+    badge: RETURN_STACKED_15_TO_18_TITLE,
     h1Title: 'WDIG — WisdomTree Efficient Rare Earth Plus Strategic Metals Fund',
     displayTicker: 'WDIG',
     issuer: 'WisdomTree',
@@ -403,7 +404,7 @@ export const US_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
   gdmn: {
     yahooSymbol: 'GDMN',
     hubCategoryId: 'return-stacked-lt-2x',
-    badge: 'Return Stacked - Lower Leverage',
+    badge: RETURN_STACKED_15_TO_18_TITLE,
     h1Title: 'GDMN — WisdomTree Efficient Gold Plus Gold Miners Strategy Fund',
     displayTicker: 'GDMN',
     issuer: 'WisdomTree',
@@ -614,7 +615,6 @@ export const US_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
     description:
       'Corgi All World 2x Daily ETF (WX): 2x daily leverage on Vanguard Total World Stock ETF (VT).',
     contentFormat: 'html',
-    betaBenchmarkSymbol: 'VT',
     lede:
       'WX targets <strong>2× daily global equity exposure</strong> by seeking twice the daily return of the Vanguard Total World Stock ETF (VT), which spans U.S., developed-market, and emerging-market stocks.',
     strategyParas: [
@@ -1347,7 +1347,8 @@ export const US_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
 
   mema: {
     yahooSymbol: 'MEMA',
-    betaBenchmarkSymbol: 'EEM',
+    // The comparison group includes US and global funds with different regional exposure.
+    useSimilarEtfProxy: false,
     hubCategoryId: 'long-short',
     badge: 'Long/short',
     h1Title: 'MEMA — Man Active Emerging Markets Alternative ETF',
@@ -1842,7 +1843,7 @@ export const US_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
   gdt: {
     yahooSymbol: 'GDT',
     hubCategoryId: 'return-stacked-lt-2x',
-    badge: 'Return Stacked - Lower Leverage',
+    badge: RETURN_STACKED_15_TO_18_TITLE,
     h1Title: 'GDT — WisdomTree Efficient TIPS Plus Gold Fund',
     displayTicker: 'GDT',
     issuer: 'WisdomTree',
@@ -1885,7 +1886,7 @@ export const US_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
   ntsx: {
     yahooSymbol: 'NTSX',
     hubCategoryId: 'return-stacked-lt-2x',
-    badge: 'Return Stacked - Lower Leverage',
+    badge: RETURN_STACKED_15_TO_18_TITLE,
     h1Title: 'NTSX — WisdomTree U.S. Efficient Core Fund',
     displayTicker: 'NTSX',
     issuer: 'WisdomTree',
@@ -1928,7 +1929,7 @@ export const US_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
   ntsi: {
     yahooSymbol: 'NTSI',
     hubCategoryId: 'return-stacked-lt-2x',
-    badge: 'Return Stacked - Lower Leverage',
+    badge: RETURN_STACKED_15_TO_18_TITLE,
     h1Title: 'NTSI — WisdomTree International Efficient Core Fund',
     displayTicker: 'NTSI',
     issuer: 'WisdomTree',
@@ -1971,7 +1972,7 @@ export const US_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
   ntse: {
     yahooSymbol: 'NTSE',
     hubCategoryId: 'return-stacked-lt-2x',
-    badge: 'Return Stacked - Lower Leverage',
+    badge: RETURN_STACKED_15_TO_18_TITLE,
     h1Title: 'NTSE — WisdomTree Emerging Markets Efficient Core Fund',
     displayTicker: 'NTSE',
     issuer: 'WisdomTree',
@@ -2172,7 +2173,7 @@ export const US_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
   hold: {
     yahooSymbol: 'HOLD',
     hubCategoryId: 'return-stacked-lt-2x',
-    badge: 'Return Stacked - Lower Leverage',
+    badge: RETURN_STACKED_15_TO_18_TITLE,
     h1Title: 'HOLD — Harbor Alpha Layering ETF',
     displayTicker: 'HOLD',
     issuer: 'Harbor Capital / PanAgora',
@@ -2534,9 +2535,8 @@ export const CA_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
 
   mgeg: {
     yahooSymbol: 'MGEG.TO',
-    betaBenchmarkSymbol: 'XWD.TO',
     hubCategoryId: 'return-stacked',
-    badge: 'Return Stacked - Lower Leverage',
+    badge: RETURN_STACKED_15_TO_18_TITLE,
     h1Title: 'MGEG.TO - Mackenzie Global Equity & Gold Overlay ETF',
     displayTicker: 'MGEG',
     issuer: 'Mackenzie Investments',
@@ -2640,7 +2640,6 @@ export const CA_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
 
   pmm: {
     yahooSymbol: 'PMM.TO',
-    betaBenchmarkSymbol: 'XSP.TO',
     hubCategoryId: 'premia-systematic-alternatives',
     badge: 'Premia and systematic alternatives',
     h1Title: 'PMM.TO - Purpose Multi-Strategy Market Neutral Fund',
@@ -2674,7 +2673,6 @@ export const CA_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
 
   pfae: {
     yahooSymbol: 'PFAE.TO',
-    betaBenchmarkSymbol: 'XSP.TO',
     hubCategoryId: 'long-short',
     badge: 'Long/short',
     h1Title: 'PFAE.TO - PICTON Long Short Equity (130/30) Alternative Fund ETF',
@@ -2693,7 +2691,7 @@ export const CA_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
       'PFAE is a Canadian <strong>130% long / 30% short</strong> equity ETF: about <strong>100% net</strong> market exposure with extra long positions partly funded by a short book, in one listed fund from Picton Mahoney.',
     strategyParas: [
       'The fund runs an active extension on Canadian stocks: more long notional than a broad market core, with shorts to help fund it, while keeping net exposure close to a full equity allocation. Current limits, concentration, and fees are in the ETF Facts and prospectus on the issuer site.',
-      'Shorting adds borrow cost, dividend effects, and squeeze risk when the market moves together. There is a management fee plus a performance fee above a hurdle. The chart on this page uses <strong>XSP.TO</strong> (CAD-hedged S&amp;P 500) only as a beta benchmark, not as a match for Canadian stock selection.',
+      'Shorting adds borrow cost, dividend effects, and squeeze risk when the market moves together. There is a management fee plus a performance fee above a hurdle. The fund’s beta measures its sensitivity to <strong>SPY in Canadian dollars</strong>.',
     ],
     pedigreeParas: fb.PICTON_MAHONEY_PEDIGREE_PARAS_HTML,
     outperfParas: [
@@ -2714,7 +2712,6 @@ export const CA_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
 
   zlb: {
     yahooSymbol: 'ZLB.TO',
-    betaBenchmarkSymbol: 'XSP.TO',
     hubCategoryId: 'factor',
     badge: 'Factor',
     h1Title: 'ZLB.TO - BMO Low Volatility Canadian Equity ETF',
@@ -2748,7 +2745,6 @@ export const CA_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
 
   eit: {
     yahooSymbol: 'EIT-UN.TO',
-    betaBenchmarkSymbol: 'XSP.TO',
     hubCategoryId: 'factor-active',
     badge: 'Active income',
     h1Title: 'EIT.UN.TO - Canoe EIT Income Fund',
@@ -2791,7 +2787,6 @@ export const CA_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
 
   fcmo: {
     yahooSymbol: 'FCMO.NE',
-    betaBenchmarkSymbol: 'XSP.TO',
     hubCategoryId: 'factor',
     badge: 'Factor',
     h1Title: 'FCMO.NE - Fidelity U.S. Momentum ETF',
@@ -2825,7 +2820,6 @@ export const CA_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
 
   fccm: {
     yahooSymbol: 'FCCM.NE',
-    betaBenchmarkSymbol: 'XSP.TO',
     hubCategoryId: 'factor',
     badge: 'Factor',
     h1Title: 'FCCM.NE - Fidelity Canadian Momentum ETF',
@@ -2859,7 +2853,6 @@ export const CA_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
 
   finn: {
     yahooSymbol: 'FINN.NE',
-    betaBenchmarkSymbol: 'XSP.TO',
     hubCategoryId: 'factor-momentum',
     badge: 'Factor',
     h1Title: 'FINN.NE - Fidelity Global Innovators ETF',
@@ -2894,43 +2887,66 @@ export const CA_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
 
   tec: {
     yahooSymbol: 'TEC.TO',
-    betaBenchmarkSymbol: 'XSP.TO',
     hubCategoryId: 'factor-momentum',
     badge: 'Factor',
     h1Title: 'TEC.TO - TD Global Technology Leaders Index ETF',
-    displayTicker: 'TEC',
+    displayTicker: 'TEC.TO',
     issuer: 'TD Asset Management',
     inception: 'May 7, 2019',
     addedToSite: '2026-08-26',
     structure: 'Global technology sector equity index ETF',
     mer: '0.39%',
-    aum: '~$5.0B CAD',
-    pageTitle: 'TEC.TO ETF - Alpha Stacking',
+    aum: '~$5.24B CAD',
+    pageTitle: 'TEC.TO ETF | TD Global Technology Leaders | Alpha Stacking',
     description:
-      'TD Global Technology Leaders Index ETF (TEC.TO): Canadian-listed global technology equity exposure.',
+      'Compare TEC.TO with FINN.NE and leveraged Nasdaq ETFs. See TEC’s largest holdings, returns, beta and one-year correlations.',
     contentFormat: 'html',
     lede:
-      'TEC is a Canadian-listed <strong>global technology equity</strong> ETF. It is a concentrated sector-beta sleeve, not a broad-market core: U.S. mega-cap technology is the center of gravity.',
+      'TEC.TO gives Canadian investors <strong>global technology equity</strong> exposure through a <strong>passive index</strong>. Four companies accounted for 39% of the fund at June 30, 2026.',
     strategyParas: [
-      'TEC tracks the Solactive Global Technology Leaders Index, holding global mid- and large-cap companies tied to technology. It owns a broad set of names, but the economic bet remains concentrated in technology earnings, AI capital expenditure, semiconductor cycles, and long-duration growth multiples.',
-      'The CAD trading line does not turn this into a Canadian equity fund. TD reports that the portfolio is predominantly U.S. equity, with a smaller international allocation. That makes TEC useful when you deliberately want global technology leadership, but it overlaps heavily with the largest growth companies already present in broad U.S. and global equity funds.',
+      'TEC tracks the Solactive Global Technology Leaders Index. It holds mid- and large-cap companies that build or use technology, including chipmakers, software companies and online retailers. Semiconductors and equipment made up 34.6% of the portfolio at June 30, 2026.',
+      'TEC trades in Canadian dollars. U.S. companies accounted for 89.3% of assets at midyear, so a stronger Canadian dollar can reduce returns on those positions.',
+      'TEC and <a href="/ca/etfs/finn">FINN.NE</a> share major holdings including NVIDIA, Apple, Alphabet and Microsoft. FINN’s manager can shift capital into other industries. Our Canadian portfolio charts use TEC as a proxy for FINN before its May 2023 launch.',
     ],
+    topHoldings: {
+      asOf: 'June 30, 2026',
+      items: [
+        { name: 'NVIDIA', pct: 11.8 },
+        { name: 'Apple', pct: 10.5 },
+        { name: 'Alphabet', pct: 9.8 },
+        { name: 'Microsoft', pct: 6.9 },
+        { name: 'Amazon', pct: 5.8 },
+        { name: 'Broadcom', pct: 4.4 },
+        { name: 'Tesla', pct: 3.5 },
+        { name: 'Micron Technology', pct: 3.3 },
+        { name: 'Meta Platforms', pct: 3.1 },
+        { name: 'Advanced Micro Devices', pct: 2.4 },
+      ],
+    },
     pedigreeParas: ped(
-      'TD Asset Management runs TEC as a passive index mandate. The fund launched in 2019, has roughly $5.0B CAD in assets, and is managed within TDAM\'s passive-investing platform rather than by a single-stock manager.',
-      'The listed Canadian wrapper offers CAD trading and registered-account eligibility, but the underlying exposure is global technology equities. The relevant implementation risks are sector concentration, valuation sensitivity, and trading costs, not manager discretion.'
+      'TD Asset Management launched the Canadian-dollar units in May 2019. Solactive calculates the index. TD can hold the full index or sample its constituents to track returns after trading costs.'
     ),
     outperfParas: [
-      'Favorable tape: <strong>persistent technology leadership</strong>, where AI investment, semiconductor demand, and platform-company earnings keep compounding faster than the broad market. In that environment, TEC\'s structural concentration is an advantage rather than a diversification problem.',
-      'Hostile tape: <strong>a sharp duration-led reversal</strong>, where real yields rise, growth multiples compress, or leadership rotates toward value, energy, and financials. The same mega-cap clustering that drives upside can make TEC fall with the rest of the technology complex.',
+      'Favorable tape. <strong>Technology earnings lead</strong> as demand for chips, cloud services and software lifts profits at the largest holdings.',
+      'Hostile tape. <strong>Technology earnings lag</strong> when chip orders slow or cloud spending falls. A handful of companies can drive a large drawdown.',
     ],
     officialUrl:
       'https://www.td.com/ca/en/asset-management/funds/solutions/etfs/fundcard?fundId=7113',
     officialLabel: 'TD Asset Management (TEC)',
+    sources: [
+      {
+        label: 'TD interim report and holdings at June 30, 2026',
+        url: 'https://www.td.com/content/dam/tdam/ca/en/pdf/mftmrfpgbltechetfse-en.pdf',
+      },
+      {
+        label: 'Fidelity Global Innovators ETF holdings',
+        url: 'https://www.fidelity.ca/en/products/etfs/finn/',
+      },
+    ],
   },
 
   atsx: {
     yahooSymbol: 'ATSX.TO',
-    betaBenchmarkSymbol: 'XSP.TO',
     hubCategoryId: 'long-short',
     badge: 'Long/short',
     h1Title: 'ATSX.TO - Accelerate Canadian Long Short Equity Fund',
@@ -3091,7 +3107,6 @@ export const CA_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
 
   hsu: {
     yahooSymbol: 'SPXU.TO',
-    betaBenchmarkSymbol: 'XSP.TO',
     hubCategoryId: 'leveraged-equity',
     badge: 'Leveraged equity ETFs (advanced)',
     h1Title: 'SPXU.TO - BetaPro S&P 500 2x Daily Bull ETF',
@@ -3123,7 +3138,6 @@ export const CA_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
   hqu: {
     // HQU was renamed to QQU on the TSX. Yahoo keeps the current QQU.TO series.
     yahooSymbol: 'QQU.TO',
-    betaBenchmarkSymbol: 'QQQ',
     hubCategoryId: 'leveraged-equity',
     badge: 'Leveraged equity ETFs (advanced)',
     h1Title: 'QQU.TO - BetaPro NASDAQ-100 2x Daily Bull ETF',
@@ -3154,7 +3168,6 @@ export const CA_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
 
   ussl: {
     yahooSymbol: 'USSL.TO',
-    betaBenchmarkSymbol: 'SPY',
     hubCategoryId: 'leveraged-equity',
     badge: 'Leveraged equity ETFs (advanced)',
     h1Title: 'USSL.TO - Global X Enhanced S&P 500 Index ETF',
@@ -3185,7 +3198,6 @@ export const CA_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
 
   qqql: {
     yahooSymbol: 'QQQL.TO',
-    betaBenchmarkSymbol: 'XSP.TO',
     hubCategoryId: 'leveraged-equity',
     badge: 'Leveraged equity ETFs (advanced)',
     h1Title: 'QQQL.TO - Global X Enhanced NASDAQ-100 Index ETF',

@@ -1,16 +1,17 @@
+import { loadRatedHoldings } from '@/lib/getListingBeta'
 import Link from 'next/link'
 import { portfoliosPath, learnPath, usEtfHubPath, portfolioBuilderPath } from '@/lib/siteRegion'
 import { WHAT_IS_ALPHA_SLUG, learnArticlePath } from '@/lib/learnArticles'
 import { caAlphaStackHoldings, usAdvancedHoldings, weightedBeta } from '@/lib/presets'
 import styles from './LearnArticle.module.css'
 
-export default function HowToBuildAlphaStackingArticle({ edition }: { edition: 'us' | 'ca' }) {
+export default async function HowToBuildAlphaStackingArticle({ edition }: { edition: 'us' | 'ca' }) {
   const isCa = edition === 'ca'
   const portfoliosHref = portfoliosPath(isCa)
   const learnHref = learnPath(isCa)
   const builderHref = portfolioBuilderPath(isCa)
   const etfHref = isCa ? '/ca/etfs' : usEtfHubPath(false)
-  const holdings = isCa ? caAlphaStackHoldings : usAdvancedHoldings
+  const holdings = await loadRatedHoldings(isCa ? caAlphaStackHoldings : usAdvancedHoldings)
   const modelName = isCa ? 'Canadian Alpha Stack' : 'US Alpha Stack'
   const modelSlug = isCa ? 'ca-alpha-stack' : 'us-advanced'
   const currency = isCa ? 'C$' : '$'
@@ -26,7 +27,7 @@ export default function HowToBuildAlphaStackingArticle({ edition }: { edition: '
         <h1 className={styles.title}>How to build an alpha stacking portfolio{isCa && ' in Canada'}</h1>
         <p className={styles.deck}>
           {isCa
-            ? 'Start with C$10,000 and five Canadian-listed ETFs. See how U.S. stocks, global macro and market-neutral equity contribute to portfolio beta in Canadian dollars.'
+            ? 'Start with C$10,000 and five Canadian-listed ETFs. See how U.S. stocks, global macro and market-neutral equity contribute to portfolio beta.'
             : 'Start with $10,000 and eight ETFs. See how much equity exposure you get from leveraged funds and how much capital is left for other strategies.'}
         </p>
       </header>
@@ -123,9 +124,7 @@ export default function HowToBuildAlphaStackingArticle({ edition }: { edition: '
           each fund’s beta by its share of the portfolio and add the results.
         </p>
         <p className={styles.body}>
-          {isCa
-            ? 'A 35% position in USSL.TO with a beta of 1.25 contributes 0.35 × 1.25 = 0.4375. You trade it in Canadian dollars, but its U.S. holdings still expose you to currency moves.'
-            : 'A 12.5% position in SSO with a beta of 2 contributes 0.125 × 2 = 0.25. A 7.5% position in UPRO adds 0.075 × 3 = 0.225. Together they use 20% of the capital and contribute 0.475 to beta.'}
+          A 25% position in a fund with a beta of 1.20 contributes 0.25 × 1.20 = 0.30 to portfolio beta.
         </p>
       </section>
 
@@ -135,7 +134,7 @@ export default function HowToBuildAlphaStackingArticle({ edition }: { edition: '
         </h2>
         <p className={styles.body}>
           The <Link href={`${portfoliosHref}/${modelSlug}`} className={styles.inlineLink}>{modelName}</Link>{' '}
-          model uses the target weights and beta estimates below.
+          model uses the target weights below. Each beta comes from the fund’s ETF page.
         </p>
         <div className={styles.allocationTable}>
           <table className={styles.comparisonTable} aria-labelledby="s4">
@@ -154,8 +153,8 @@ export default function HowToBuildAlphaStackingArticle({ edition }: { edition: '
                   <th scope="row">{ticker}</th>
                   <td>{weightPct}%</td>
                   <td>{currency}{(weightPct * 100).toLocaleString('en-US')}</td>
-                  <td>{beta.toFixed(2)}</td>
-                  <td>{(weightPct * beta / 100).toFixed(4)}</td>
+                  <td>{beta?.toFixed(2) ?? 'N/A'}</td>
+                  <td>{beta == null ? 'N/A' : (weightPct * beta / 100).toFixed(4)}</td>
                 </tr>
               ))}
             </tbody>
@@ -165,7 +164,7 @@ export default function HowToBuildAlphaStackingArticle({ edition }: { edition: '
                 <td>100%</td>
                 <td>{currency}10,000</td>
                 <td />
-                <td><strong>{weightedBeta(holdings).toFixed(5)}</strong></td>
+                <td><strong>{weightedBeta(holdings)?.toFixed(5) ?? 'N/A'}</strong></td>
               </tr>
             </tfoot>
           </table>

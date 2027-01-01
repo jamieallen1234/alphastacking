@@ -13,6 +13,7 @@ import {
   getCachedPortfolioBuilderOptionsUs,
 } from '@/lib/portfolioBuilderEtfOptions'
 import type { PortfolioPrefillHolding } from '@/lib/portfolioBuilderPrefill'
+import { getEtfPairings } from '@/lib/getEtfPairings'
 import styles from '@/app/portfolios/PortfoliosPage.module.css'
 
 export default async function PortfolioBuilderPage({
@@ -22,10 +23,18 @@ export default async function PortfolioBuilderPage({
   edition: 'us' | 'ca'
   initialPrefill?: PortfolioPrefillHolding[] | null
 }) {
-  const options =
-    edition === 'ca'
-      ? await getCachedPortfolioBuilderOptionsCa()
-      : await getCachedPortfolioBuilderOptionsUs()
+  const [options, comparisons] = await Promise.all([
+    edition === 'ca' ? getCachedPortfolioBuilderOptionsCa() : getCachedPortfolioBuilderOptionsUs(),
+    getEtfPairings(edition).catch(() => null),
+  ])
+  // Use the ETF page beta for both the weighted total and the recommendations.
+  const builderOptions = options.map(option => ({
+    ...option,
+    beta: comparisons?.betas[option.symbol] ?? option.beta,
+  }))
+  const pairings = Object.fromEntries(
+    Object.entries(comparisons?.pairings ?? {}).map(([symbol, comparison]) => [symbol, comparison.partners])
+  )
   const isCa = edition === 'ca'
   const learn101 = learnArticlePath(isCa, ETF_PAGES_BUILDER_101_SLUG)
   const learnGrades = learnArticlePath(isCa, EFFICIENCY_GRADES_SLUG)
@@ -42,7 +51,12 @@ export default async function PortfolioBuilderPage({
           Pick tickers, set weights to 100%, and generate a return chart. The chart shows {isCa ? 'CAD' : 'USD'} total return
           versus {isCa ? 'XSP.TO (S&P 500 CAD-hedged)' : 'SPY'} and max drawdown for any date range with available history.
         </p>
-        <PortfolioBuilderTool edition={edition} options={options} initialPrefill={initialPrefill ?? null} />
+        <PortfolioBuilderTool
+          edition={edition}
+          options={builderOptions}
+          pairings={pairings}
+          initialPrefill={initialPrefill ?? null}
+        />
         <div className={styles.builderPostToolDivider} aria-hidden />
         <div className={styles.builderPostToolBlock}>
           <p className={styles.builderCue}>

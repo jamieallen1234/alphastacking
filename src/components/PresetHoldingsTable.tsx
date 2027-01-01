@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import type { PresetHolding } from '@/lib/presets'
+import type { RatedHolding } from '@/lib/presets'
 import {
   getPortfolioProxyEtfNav,
   type PortfolioUsEtfHubBase,
@@ -7,9 +7,9 @@ import {
 import styles from './PresetHoldingsTable.module.css'
 
 interface PresetHoldingsTableProps {
-  holdings: PresetHolding[]
+  holdings: RatedHolding[]
   portfolioPath: string
-  weightedBeta: number
+  weightedBeta: number | null
   estimatedDistributionYieldPct?: number
   distributionYieldAsOf?: string
   /** When set, shows “Copy portfolio to builder” on the same row as weighted beta, right-aligned. */
@@ -66,7 +66,7 @@ export default function PresetHoldingsTable({
                   )}
                 </td>
                 <td>{h.weightPct}%</td>
-                <td>{h.beta}</td>
+                <td>{h.beta?.toFixed(2) ?? 'N/A'}</td>
                 <td className={styles.blurb}>{h.blurb}</td>
               </tr>
             )
@@ -76,7 +76,7 @@ export default function PresetHoldingsTable({
       <div className={styles.summaryRow}>
         <div className={styles.summaryText}>
           <p className={styles.betaRowText}>
-            Weighted portfolio beta (approx.): <strong>{weightedBeta.toFixed(2)}</strong>
+            Weighted portfolio beta (approx.): <strong>{weightedBeta?.toFixed(2) ?? 'N/A'}</strong>
           </p>
           {estimatedDistributionYieldPct != null ? (
             <p className={styles.betaRowText}>

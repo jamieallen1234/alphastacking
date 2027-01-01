@@ -95,6 +95,11 @@ export const ETF_CHART_SYMBOLS = [
   'COPY',
   'GARP',
   'SFLO',
+  // Portfolio holdings without dedicated ETF pages.
+  'QQQ',
+  'XLE',
+  'ZROZ',
+  'HPR.TO',
 ] as const
 
 export type EtfChartYahooSymbol = (typeof ETF_CHART_SYMBOLS)[number]

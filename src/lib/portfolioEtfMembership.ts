@@ -1,3 +1,4 @@
+import { loadPresetBeta } from '@/lib/getListingBeta'
 import { getPresetById } from '@/lib/presets'
 import { HUB_SLUG_TO_PRESET_ID } from '@/lib/loadPortfolioHubAlpha'
 import { getCachedPresetChart1y, getCachedPresetChartMax } from '@/lib/getCachedPresetChart'
@@ -40,16 +41,18 @@ async function loadRating(route: PortfolioRouteDef): Promise<{
   ratingScore: number | null
 }> {
   const presetId = HUB_SLUG_TO_PRESET_ID[route.slug]
-  if (presetId == null || route.weightedBeta == null) return { grade: null, ratingScore: null }
+  if (presetId == null) return { grade: null, ratingScore: null }
 
   try {
-    const [payload1y, payloadMax] = await Promise.all([
+    const [weightedBeta, payload1y, payloadMax] = await Promise.all([
+      loadPresetBeta(presetId),
       getCachedPresetChart1y(presetId),
       getCachedPresetChartMax(presetId),
     ])
+    if (weightedBeta == null) return { grade: null, ratingScore: null }
     return {
-      grade: computeBlendedGrade(payload1y, payloadMax, route.weightedBeta),
-      ratingScore: computeBlendedScore(payload1y, payloadMax, route.weightedBeta),
+      grade: computeBlendedGrade(payload1y, payloadMax, weightedBeta),
+      ratingScore: computeBlendedScore(payload1y, payloadMax, weightedBeta),
     }
   } catch {
     return { grade: null, ratingScore: null }

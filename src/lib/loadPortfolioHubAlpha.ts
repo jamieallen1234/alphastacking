@@ -1,3 +1,4 @@
+import { loadPresetBeta } from '@/lib/getListingBeta'
 import { getCachedPresetChart1y, getCachedPresetChartMax } from '@/lib/getCachedPresetChart'
 import {
   CA_ALPHA_STACK_PRESET_ID,
@@ -31,6 +32,7 @@ import {
 import type { ScorecardPayload } from '@/lib/portfolioHubGrade'
 
 export interface PortfolioHubSlugData {
+  weightedBeta: number | null
   excessAlphaPercent: number | null
   benchmarkLabel: string
   payload1y: ScorecardPayload
@@ -92,11 +94,13 @@ export async function loadPortfolioHubAlphaBySlug(): Promise<Record<string, Port
   const entries = await Promise.all(
     Object.entries(HUB_SLUG_TO_PRESET_ID).map(async ([slug, presetId]) => {
       try {
-        const [p1y, pMax] = await Promise.all([
+        const [weightedBeta, p1y, pMax] = await Promise.all([
+          loadPresetBeta(presetId),
           getCachedPresetChart1y(presetId),
           getCachedPresetChartMax(presetId),
         ])
         const data: PortfolioHubSlugData = {
+          weightedBeta,
           excessAlphaPercent: p1y.excessAlphaPercent ?? null,
           benchmarkLabel: p1y.benchmarkLabel,
           payload1y: toScorecardPayload(p1y),

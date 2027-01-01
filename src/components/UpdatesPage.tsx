@@ -17,10 +17,10 @@ function ratingForEntry(
   etfRatings: EtfHubOverallRatings
 ): EtfEfficiencyGrade | null {
   if (entry.kind === 'etf') return etfRatings[entry.slug] ?? null
-  if (entry.kind !== 'portfolio' || entry.weightedBeta == null) return null
+  if (entry.kind !== 'portfolio') return null
   const data = portfolioDataBySlug[entry.slug]
-  if (!data) return null
-  return computeBlendedGrade(data.payload1y, data.payloadMax, entry.weightedBeta)
+  if (data?.weightedBeta == null) return null
+  return computeBlendedGrade(data.payload1y, data.payloadMax, data.weightedBeta)
 }
 
 export default async function UpdatesPage({ edition }: { edition: UpdatesPageEdition }) {

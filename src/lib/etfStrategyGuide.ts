@@ -12,6 +12,7 @@ const GUIDE_BY_CATEGORY: Readonly<Record<string, StrategyGuide>> = {
   'factor-value': { slug: 'factor-investing', label: 'factor investing' },
   'factor-active': { slug: 'factor-investing', label: 'factor investing' },
   'managed-futures': { slug: 'managed-futures', label: 'managed futures' },
+  'single-asset-managed-futures': { slug: 'managed-futures', label: 'managed futures' },
   'long-short': { slug: 'long-short-equity', label: 'long/short equity' },
   'global-macro': { slug: 'global-macro', label: 'global macro' },
   arbitrage: { slug: 'merger-arbitrage', label: 'merger arbitrage' },

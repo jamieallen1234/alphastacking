@@ -114,18 +114,14 @@ function buildEfficiencyMetaExtras(def: EtfDynamicDef, chart: EtfChartPayload, s
   return <EtfEfficiencyMetaExtras lines={lines} notes={eff.notes} />
 }
 
-/** Per-sleeve holdings table from the stack map. Returns undefined for unmapped funds. */
-function buildHoldingsSection(slug?: string): ReactNode {
+function buildHoldingsSection(def: EtfDynamicDef, slug?: string): ReactNode {
   const cfg = slug ? ETF_STACK_EXPOSURE_BY_SLUG[slug] : undefined
-  if (!cfg || cfg.components.length === 0) return undefined
-
-  const capital = cfg.components.filter((c) => c.bucket === 'capital')
-  const alpha = cfg.components.filter((c) => c.bucket === 'alpha')
-
-  const groups = [
-    { label: 'Base sleeve', items: capital },
-    { label: 'Stacked sleeve', items: alpha },
-  ].filter((g) => g.items.length > 0)
+  const groups = def.topHoldings
+    ? [{ label: `Top holdings as of ${def.topHoldings.asOf}`, items: def.topHoldings.items }]
+    : [
+        { label: 'Base sleeve', items: cfg?.components.filter(c => c.bucket === 'capital') ?? [] },
+        { label: 'Stacked sleeve', items: cfg?.components.filter(c => c.bucket === 'alpha') ?? [] },
+      ].filter(g => g.items.length > 0)
 
   if (groups.length === 0) return undefined
 
@@ -324,7 +320,7 @@ export default function EtfDynamicPageLayout({
       </div>
 
       {(() => {
-        const holdings = buildHoldingsSection(slug)
+        const holdings = buildHoldingsSection(def, slug)
         return holdings ? (
           <div className={styles.bodySection}>
             <h2>Holdings</h2>
@@ -379,7 +375,7 @@ export default function EtfDynamicPageLayout({
         <div className={styles.bodySection}>
           <h2>Similar ETFs</h2>
           <p>
-            Correlation compares each ETF’s daily returns with {def.displayTicker} over the past year.
+            Correlation compares returns over matching trading intervals with {primarySimilarityHeadline?.shortTicker ?? def.displayTicker} over the past year.
             It requires at least 20 matching returns.
             {def.yahooSymbol === 'GATR' || similarEtfs.some(item => item.ticker === 'GATR')
               ? ' GATR includes its predecessor mutual fund, GATRX, before December 14, 2026.'

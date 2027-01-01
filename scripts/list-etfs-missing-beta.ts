@@ -1,50 +1,26 @@
 /**
- * Lists registry ETFs where portfolio-builder beta is null (same logic as
- * `buildOptionsForUniverse` in portfolioBuilderEtfOptions.ts).
+ * Lists registry ETFs with no one-year beta on their ETF page.
  *
  * Usage: npx tsx scripts/list-etfs-missing-beta.ts
  */
 import { CA_ETF_DYNAMIC_REGISTRY, US_ETF_DYNAMIC_REGISTRY } from '../src/lib/etfDynamicRegistry'
-import { computeBetaVsBenchmark, defaultBetaBenchmarkForSymbol } from '../src/lib/getCachedEtfChart'
-import { fetchDailySeries, type PriceSeries } from '../src/lib/yahooFinance'
+import { getListingBeta } from '../src/lib/getListingBeta'
 
 type Universe = 'us' | 'ca'
 
 async function missingForUniverse(universe: Universe) {
   const registry = universe === 'us' ? US_ETF_DYNAMIC_REGISTRY : CA_ETF_DYNAMIC_REGISTRY
-  const benchmarkLoads = new Map<string, Promise<PriceSeries | null>>()
-  function loadBenchmark1y(benchmark: string): Promise<PriceSeries | null> {
-    const k = benchmark.trim().toUpperCase()
-    let p = benchmarkLoads.get(k)
-    if (!p) {
-      p = fetchDailySeries(k, '1y').catch(() => null)
-      benchmarkLoads.set(k, p)
-    }
-    return p
-  }
-
   const out: { universe: Universe; slug: string; yahoo: string; ticker: string; reason: string }[] = []
 
   for (const [slug, def] of Object.entries(registry)) {
-    const benchmark = (
-      def.betaBenchmarkSymbol?.trim() || defaultBetaBenchmarkForSymbol(def.yahooSymbol)
-    ).toUpperCase()
-    const etf1y = await fetchDailySeries(def.yahooSymbol, '1y').catch(() => null)
-    const bench1y = await loadBenchmark1y(benchmark)
-    let reason: string
-    if (!etf1y || etf1y.timestamps.length === 0) reason = 'ETF 1y series missing'
-    else if (!bench1y || bench1y.timestamps.length === 0) reason = `Benchmark ${benchmark} 1y missing`
-    else {
-      const beta = computeBetaVsBenchmark(etf1y, bench1y)
-      if (beta != null) continue
-      reason = 'Regression null (<20 aligned returns or zero benchmark variance)'
-    }
+    const beta = await getListingBeta(def.yahooSymbol)
+    if (beta != null) continue
     out.push({
       universe,
       slug,
       yahoo: def.yahooSymbol,
       ticker: def.displayTicker,
-      reason,
+      reason: 'Missing price history or insufficient matched returns against SPY',
     })
   }
   return out.sort((a, b) => a.ticker.localeCompare(b.ticker))

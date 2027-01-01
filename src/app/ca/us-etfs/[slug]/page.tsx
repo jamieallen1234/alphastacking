@@ -44,7 +44,7 @@ export default async function CaUsEtfDynamicPage({
     monthlyPatch = null
   }
   const def = mergeDynamicEtfEfficiencyWithPatch(raw, slug, 'us', monthlyPatch)
-  const chart = await getCachedEtfChart(def.yahooSymbol, '1y', def.betaBenchmarkSymbol)
+  const chart = await getCachedEtfChart(def.yahooSymbol)
   const similarEtfs = await loadSimilarEtfRows(slug, 'us')
   const primarySimilarityHeadline =
     similarEtfs.length > 0 ? buildPrimarySimilarityHeadline(def) : undefined

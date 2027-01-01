@@ -1,4 +1,4 @@
-import { dailyReturnStats } from '@/lib/etfDailyReturns'
+import { matchedReturnStats } from '@/lib/etfDailyReturns'
 import { etfGradeRank, type EtfEfficiencyGrade } from '@/lib/etfEfficiencyGrade'
 
 export type PairingFund = {
@@ -9,23 +9,25 @@ export type PairingFund = {
   universe: 'us' | 'ca'
   grade: EtfEfficiencyGrade | null
   beta: number
-  returns: Map<string, number>
+  closes: Map<string, number>
 }
 
 export function rankEtfPairings(subject: PairingFund, funds: PairingFund[]) {
   const candidates = []
   for (const fund of funds) {
     if (fund.symbol === subject.symbol || !fund.grade || etfGradeRank(fund.grade) > etfGradeRank('B')) continue
-    if (subject.beta !== 1 && (1 - subject.beta) * (fund.beta - subject.beta) <= 0) continue
+    // A mix can reach beta 1 only when the two betas bracket it.
+    if ((subject.beta - 1) * (fund.beta - 1) > 0) continue
 
-    const correlation = dailyReturnStats(subject.returns, fund.returns)?.correlation
+    const correlation = matchedReturnStats(subject.closes, fund.closes)?.correlation
     if (correlation == null) continue
 
     // When the subject is already at 1.0, prefer partners that keep it there.
     const betaGap = subject.beta === 1 ? Math.abs(1 - fund.beta) : 0
     const cost = Math.abs(correlation) + betaGap + 0.05 * etfGradeRank(fund.grade)
-    const { ticker, name, slug, universe, grade, beta } = fund
-    candidates.push({ cost, partner: { ticker, name, slug, universe, grade, beta, correlation } })
+    const { symbol, ticker, name, slug, universe, grade, beta } = fund
+    const partner = { symbol, ticker, name, slug, universe, grade, beta, correlation }
+    candidates.push({ cost, partner })
   }
   // Select the five best fits first, then display them by efficiency grade.
   return candidates

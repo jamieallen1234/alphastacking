@@ -13,7 +13,7 @@ const DAY = 86400
  * tag by hand.
  */
 function presetHoldingsSignature(preset: PresetDefinition): string {
-  const holdingsKey = preset.holdings.map((h) => `${h.ticker}:${h.weightPct}:${h.beta}`).join(',')
+  const holdingsKey = preset.holdings.map((h) => `${h.ticker}:${h.weightPct}`).join(',')
   return [
     holdingsKey,
     preset.extraCacheKeyTags.join(','),

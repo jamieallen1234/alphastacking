@@ -112,7 +112,7 @@ export default function EfficiencyGradesArticle({ edition }: { edition: 'us' | '
         </p>
         <p className={styles.body}>
           A fund that beats its hurdle earns up to 2 extra points as its beta approaches zero. Negative beta
-          earns an additional bonus. The formula uses daily returns over the grading period to estimate beta.
+          earns an additional bonus. The formula uses the one-year beta against SPY shown on the ETF page.
         </p>
       </section>
 

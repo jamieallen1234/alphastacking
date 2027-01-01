@@ -16,6 +16,8 @@ import { buildExposureSummaryFromWeightedTickers } from '@/lib/exposureSummary'
 import type { YahooRange } from '@/lib/yahooFinance'
 import { shouldPrefillNewRowWeightForPortfolioTutorial } from '@/lib/portfolioBuilderTutorialNewRow'
 import PortfolioBuilderTour from '@/components/PortfolioBuilderTour'
+import BuilderEtfPairings from '@/components/BuilderEtfPairings'
+import type { rankEtfPairings } from '@/lib/etfPairings'
 import styles from './PortfolioBuilderTool.module.css'
 
 type EfficiencyKind = 'capital' | 'alpha' | 'stacked' | 'all'
@@ -310,7 +312,7 @@ function weightedPortfolioBeta(
     if (pct == null || pct <= 0 || !r.symbol.trim()) continue
     const eligible = rowEligibleOptions(options, r)
     const o = eligible.find((x) => x.symbol === r.symbol)
-    if (!o || o.beta == null) continue
+    if (!o || o.beta == null) return null
     const b = typeof o.beta === 'number' ? o.beta : Number(o.beta)
     if (!Number.isFinite(b)) continue
     usedAny = true
@@ -332,6 +334,8 @@ function usePortfolioSlot(
 ) {
   const [rows, setRows] = useState<BuilderRow[]>(initialRows)
   const [nextId, setNextId] = useState(initialNextId)
+  const [focusRowId, setFocusRowId] = useState<string | null>(null)
+  const allocationInput = useRef<HTMLInputElement>(null)
   const [rebalanceSchedule, setRebalanceSchedule] = useState<RebalanceSchedule>('none')
   const [payload, setPayload] = useState<PortfolioChartPayload | null>(null)
   const [activeRange, setActiveRange] = useState<YahooRange>('1y')
@@ -384,15 +388,21 @@ function usePortfolioSlot(
     [buildRequestBody]
   )
 
-  const addRow = useCallback(() => {
+  useEffect(() => {
+    if (!focusRowId) return
+    allocationInput.current?.focus()
+    allocationInput.current?.select()
+  }, [focusRowId])
+
+  const addRow = useCallback((symbol = '') => {
+    const row = newRow(nextId)
+    const tourPrefill = !symbol && shouldPrefillNewRowWeightForPortfolioTutorial(edition)
+    if (symbol) setFocusRowId(row.id)
     setRows((prev) => {
-      if (prev.length >= MAX_ROWS) return prev
-      const tourPrefill = shouldPrefillNewRowWeightForPortfolioTutorial(edition)
-      const allocation = tourPrefill ? '50' : '0'
-      const efficiencyKind: EfficiencyKind = tourPrefill ? 'alpha' : 'all'
+      if (prev.length >= MAX_ROWS || (symbol && prev.some(r => r.symbol === symbol))) return prev
       return [
         ...prev,
-        { ...newRow(nextId), allocation, efficiencyKind, category: 'all', symbol: '' },
+        { ...row, allocation: tourPrefill ? '50' : '0', efficiencyKind: tourPrefill ? 'alpha' : 'all', symbol },
       ]
     })
     setNextId((n) => n + 1)
@@ -409,6 +419,7 @@ function usePortfolioSlot(
   const resetAll = useCallback(() => {
     setRows(defaultRows())
     setNextId(2)
+    setFocusRowId(null)
     setPayload(null)
     setError(null)
     setActiveRange('1y')
@@ -425,6 +436,8 @@ function usePortfolioSlot(
     error,
     loadChart,
     addRow,
+    focusRowId,
+    allocationInput,
     updateRow,
     removeRow,
     resetAll,
@@ -434,10 +447,12 @@ function usePortfolioSlot(
 export default function PortfolioBuilderTool({
   edition,
   options,
+  pairings,
   initialPrefill,
 }: {
   edition: BuilderEdition
   options: PortfolioBuilderEtfOption[]
+  pairings: Record<string, ReturnType<typeof rankEtfPairings>>
   initialPrefill?: PortfolioPrefillHolding[] | null
 }) {
   const initialRowsA = useMemo(
@@ -627,7 +642,7 @@ export default function PortfolioBuilderTool({
                 className={`${styles.colHead} ${styles.colHeadBeta}`}
                 id={tourIds ? 'portfolio-builder-h-beta' : undefined}
               >
-                1Y BETA
+                Beta
               </div>
             </div>
           </div>
@@ -641,6 +656,7 @@ export default function PortfolioBuilderTool({
             row.category === 'all' || categoryOptions.some((o) => o.value === row.category)
           const eligible = rowEligibleOptions(options, row)
           const isSymbolStillValid = row.symbol && eligible.some((o) => o.symbol === row.symbol)
+          const partners = isSymbolStillValid ? pairings[row.symbol] : undefined
           const rowBetaText = formatRowBeta(row, options)
           const rowBetaMuted = rowBetaText === ''
           const efficiencyCategoryCells = (
@@ -688,6 +704,7 @@ export default function PortfolioBuilderTool({
                 <div className={styles.holdingRow}>
                   <div className={styles.holdingCell}>
                     <input
+                      ref={slot.focusRowId === row.id ? slot.allocationInput : undefined}
                       id={
                         tourIds && isFirstRow
                           ? 'portfolio-builder-tour-first-alloc'
@@ -751,6 +768,16 @@ export default function PortfolioBuilderTool({
                       onChange={(symbol) => slot.updateRow(row.id, { symbol })}
                       disabled={eligible.length === 0}
                     />
+                    {partners?.length ? (
+                      <BuilderEtfPairings
+                        key={row.symbol}
+                        symbol={row.symbol}
+                        partners={partners}
+                        onAdd={slot.addRow}
+                        selectedSymbols={slot.rows.map(r => r.symbol)}
+                        atLimit={slot.rows.length >= MAX_ROWS}
+                      />
+                    ) : null}
                   </div>
 
                   <div className={`${styles.holdingCell} ${styles.holdingCellBeta}`}>
@@ -820,7 +847,7 @@ export default function PortfolioBuilderTool({
                 id={tourIds ? 'portfolio-builder-tour-add-row' : undefined}
                 type="button"
                 className={`${styles.btn} ${styles.btnSquareIcon}`}
-                onClick={slot.addRow}
+                onClick={() => slot.addRow()}
                 disabled={slot.rows.length >= MAX_ROWS}
                 aria-label="Add row"
                 title="Add row"

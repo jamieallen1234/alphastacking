@@ -758,7 +758,7 @@ export const CA_ETF_DYNAMIC_EFFICIENCY: Record<string, EtfDynamicEfficiencyDef> 
   atsx: {
     capital: {
       tooltip: capitalEfficiencyTooltip(
-        'ATSX runs a ~150% long / 50% short systematic book versus the S&P/TSX 60. On this site the listed beta and capital-efficiency line use a CAD-hedged S&P 500 proxy (XSP.TO) as the hurdle benchmark.'
+        'ATSX runs a ~150% long / 50% short systematic book versus the S&P/TSX 60. Capital efficiency uses XSP.TO as its return hurdle. Beta uses SPY in Canadian dollars.'
       ),
     },
   },
@@ -843,21 +843,21 @@ export const CA_ETF_DYNAMIC_EFFICIENCY: Record<string, EtfDynamicEfficiencyDef> 
   hdge: {
     alpha: {
       tooltip: alphaEfficiencyUnstackedTooltip(
-        "HDGE.TO is Accelerate's long/short equity fund running a diversified book of individual stock longs and shorts across North American equities. XSP.TO measures equity beta. The return hurdle is the average U.S. Treasury bill yield."
+        "HDGE.TO is Accelerate's long/short equity fund running a diversified book of individual stock longs and shorts across North American equities. Beta uses SPY in Canadian dollars. The return hurdle is the average U.S. Treasury bill yield."
       ),
     },
   },
   pfmn: {
     alpha: {
       tooltip: alphaEfficiencyUnstackedTooltip(
-        'PFMN runs a systematic market-neutral long/short equity book by Picton Mahoney, targeting near-zero net beta. XSP.TO measures equity beta. The return hurdle is the average U.S. Treasury bill yield.'
+        'PFMN runs a systematic market-neutral long/short equity book by Picton Mahoney, targeting near-zero net beta. Beta uses SPY in Canadian dollars. The return hurdle is the average U.S. Treasury bill yield.'
       ),
     },
   },
   arb: {
     alpha: {
       tooltip: alphaEfficiencyUnstackedTooltip(
-        "ARB.TO is Accelerate's merger and SPAC arbitrage fund: long announced deal targets against deal terms, with short positions in the acquirer when applicable. XSP.TO measures equity beta. The return hurdle is the average U.S. Treasury bill yield."
+        "ARB.TO is Accelerate's merger and SPAC arbitrage fund: long announced deal targets against deal terms, with short positions in the acquirer when applicable. Beta uses SPY in Canadian dollars. The return hurdle is the average U.S. Treasury bill yield."
       ),
     },
   },

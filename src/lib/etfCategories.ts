@@ -1,3 +1,5 @@
+export const RETURN_STACKED_15_TO_18_TITLE = 'Return Stacked - 1.5-1.8x Leverage'
+
 /** ETF hub groupings. US uses split return-stacked rows; CA collapses those into one "Return Stacked" section (see `getEtfHubCategoryRows`). */
 export const ETF_CATEGORY_ROWS = [
   {
@@ -8,9 +10,9 @@ export const ETF_CATEGORY_ROWS = [
   },
   {
     id: 'return-stacked-lt-2x',
-    title: 'Return Stacked — Lower Leverage',
+    title: RETURN_STACKED_15_TO_18_TITLE,
     subtitle:
-      'Similar to the 2× category but with a smaller alternative overlay relative to the equity sleeve — total notional is between 1× and 2×.',
+      'These ETFs target $150 to $180 of combined exposure for every $100 invested. NTSX pairs $90 in U.S. stocks with $60 in Treasury futures.',
   },
   {
     id: 'premia-systematic-alternatives',
@@ -102,7 +104,7 @@ const CA_FACTOR_ROW: EtfCategoryRow = {
     'Equity ETFs that tilt toward specific stock characteristics (momentum, value, quality, small-cap) that have historically outperformed the broad market over long periods.',
 }
 
-/** Hub section list: US keeps "Return Stacked - 2x" and "Lower Leverage" plus the split factor sections; CA collapses both. */
+/** The Canadian hub combines the return-stacked sections and the factor sections. */
 export function getEtfHubCategoryRows(variant: 'us' | 'ca'): EtfCategoryRow[] {
   if (variant === 'us') {
     return ETF_CATEGORY_ROWS.map((r) =>

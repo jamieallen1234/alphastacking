@@ -1,26 +1,30 @@
-import { seriesToNyDayPriceMap } from '@/lib/portfolioMath'
+import { nyTradingDayKey } from '@/lib/portfolioMath'
 import type { PriceSeries } from '@/lib/yahooFinance'
 
-/** Match both ends of each return interval so a missing close cannot shift a comparison. */
-export function dailyReturns(series: PriceSeries): Map<string, number> {
-  const returns = new Map<string, number>()
-  let previous: { day: string; price: number } | undefined
-  for (const [day, price] of seriesToNyDayPriceMap(series)) {
-    if (previous) returns.set(`${previous.day}/${day}`, price / previous.price - 1)
-    previous = { day, price }
+/** A carried quote on a session with no trades is not a new observation. */
+export function comparisonCloses(series: PriceSeries): Map<string, number> {
+  const closes = new Map<string, number>()
+  const hasVolume = series.volumes?.some(volume => volume != null && volume > 0)
+  for (const [i, price] of series.prices.entries()) {
+    if (hasVolume && series.volumes?.[i] === 0) continue
+    if (Number.isFinite(price) && price > 0) closes.set(nyTradingDayKey(series.timestamps[i]!), price)
   }
-  return returns
+  return closes
 }
 
-export function dailyReturnStats(
+/** Use the same start and end dates for both returns, including gaps between trades. */
+export function matchedReturnStats(
   primary: Map<string, number>,
   peer: Map<string, number>,
   minimum = 20
 ) {
   const pairs: [number, number][] = []
-  for (const [interval, x] of primary) {
-    const y = peer.get(interval)
-    if (y != null && Number.isFinite(x) && Number.isFinite(y)) pairs.push([x, y])
+  let previous: [number, number] | undefined
+  for (const [day, price] of primary) {
+    const other = peer.get(day)
+    if (other == null) continue
+    if (previous) pairs.push([price / previous[0] - 1, other / previous[1] - 1])
+    previous = [price, other]
   }
   if (pairs.length < minimum) return null
   const [firstX, firstY] = pairs[0]!

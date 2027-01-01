@@ -1,3 +1,4 @@
+import { getListingBeta } from '@/lib/getListingBeta'
 import { alphaLetterFromScorePp, capitalLetterFromScorePp, provisionalEtfGrade } from '@/lib/etfEfficiencyGrade'
 import type { EtfDynamicDef, EtfDynamicEfficiencyDef } from '@/lib/etfDynamicRegistryTypes'
 import { CAD_SPY_PROXY_SYMBOL, isCadListedSymbol } from '@/lib/cadUsdConversion'
@@ -81,33 +82,6 @@ function cagrFromCloses(closes: number[]): number | null {
   if (first <= 0 || last <= 0) return null
   const years = tradingIntervals / 252
   return (last / first) ** (1 / years) - 1
-}
-
-function betaFromAlignedCloses(etfCloses: number[], benchCloses: number[]): number | null {
-  if (etfCloses.length !== benchCloses.length || etfCloses.length < 20) return null
-  const etfRet: number[] = []
-  const benchRet: number[] = []
-  for (let i = 1; i < etfCloses.length; i++) {
-    const e0 = etfCloses[i - 1]
-    const e1 = etfCloses[i]
-    const b0 = benchCloses[i - 1]
-    const b1 = benchCloses[i]
-    if (!e0 || !e1 || !b0 || !b1 || e0 <= 0 || b0 <= 0) continue
-    etfRet.push(e1 / e0 - 1)
-    benchRet.push(b1 / b0 - 1)
-  }
-  if (etfRet.length < 20 || etfRet.length !== benchRet.length) return null
-  const meanE = etfRet.reduce((s, x) => s + x, 0) / etfRet.length
-  const meanB = benchRet.reduce((s, x) => s + x, 0) / benchRet.length
-  let cov = 0
-  let varB = 0
-  for (let i = 0; i < etfRet.length; i++) {
-    cov += (etfRet[i]! - meanE) * (benchRet[i]! - meanB)
-    varB += (benchRet[i]! - meanB) ** 2
-  }
-  if (varB <= 0) return null
-  const beta = cov / varB
-  return beta === 0 ? 0.01 : beta
 }
 
 function monthsBefore(end: number, months: number): number {
@@ -258,7 +232,7 @@ async function getEquityOnlyStackedCoreBenchmarkSeries(
   return fetchDailySeries(benchSymbol, '5y')
 }
 
-/** Non–equity-only stacks: anchor series for beta / hurdle path (e.g. crypto blend). */
+/** Non–equity-only stacks: anchor series for hurdle path (e.g. crypto blend). */
 async function getMappedNonEquityBenchmarkSeries(
   mapped: EtfStackExposureConfig,
   spyShared?: PriceSeries
@@ -384,7 +358,7 @@ export async function computeMonthlyEfficiencyPatchForSlug(
   const { timestamps } = aligned
   const first = timestamps[0]!
   const last = timestamps[timestamps.length - 1]!
-  const beta = betaFromAlignedCloses(aligned.etf, aligned.bench)
+  const beta = await getListingBeta(sym)
   if (equityOnlyByCategory && beta != null) {
     hasAlpha = beta < 0.8
     hasCapital = !hasAlpha

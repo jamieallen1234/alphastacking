@@ -68,6 +68,7 @@ export function convertUsdPricesToCad(usSeries: PriceSeries, usdCad: PriceSeries
   const fxDays = [...fxMap.keys()].sort()
   const timestamps: number[] = []
   const prices: number[] = []
+  const volumes: (number | null)[] = []
   for (let i = 0; i < usSeries.timestamps.length; i++) {
     const day = nyTradingDayKey(usSeries.timestamps[i]!)
     const fx = cadPerUsdForNyDay(fxDays, fxMap, day)
@@ -75,7 +76,8 @@ export function convertUsdPricesToCad(usSeries: PriceSeries, usdCad: PriceSeries
     if (fx != null && p > 0) {
       timestamps.push(usSeries.timestamps[i]!)
       prices.push(p * fx)
+      if (usSeries.volumes) volumes.push(usSeries.volumes[i] ?? null)
     }
   }
-  return { symbol: usSeries.symbol, timestamps, prices }
+  return { symbol: usSeries.symbol, timestamps, prices, ...(usSeries.volumes ? { volumes } : {}) }
 }

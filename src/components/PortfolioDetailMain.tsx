@@ -1,3 +1,4 @@
+import { loadRatedHoldings } from '@/lib/getListingBeta'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Nav from '@/components/Nav'
@@ -168,7 +169,8 @@ async function LiveLayout({
     cadDenominated: preset.cadDenominated,
   })
   const chartHeading = `Total return (vs ${chart?.benchmarkLabel ?? fallbackBenchmark.benchmarkLabel})`
-  const wb = weightedBeta(preset.holdings)
+  const holdings = await loadRatedHoldings(preset.holdings)
+  const wb = weightedBeta(holdings)
   const exposureSummary = buildExposureSummaryFromPresetHoldings(preset.holdings)
   const builderCopyHref = buildPortfolioBuilderPrefillHref(
     portfolioBuilderPath(siteIsCa),
@@ -190,7 +192,7 @@ async function LiveLayout({
         {siteIsCa ? <PortfolioDetailContextualCue slug={def.slug} /> : null}
 
         <PresetHoldingsTable
-          holdings={preset.holdings}
+          holdings={holdings}
           portfolioPath={`${backHref}/${def.slug}`}
           weightedBeta={wb}
           estimatedDistributionYieldPct={preset.estimatedDistributionYieldPct}
@@ -213,8 +215,7 @@ async function LiveLayout({
           />
         ) : (
           <p className={styles.pageChartDisclaimer}>
-            Educational model only — not investment advice. Betas in the holdings table are weighted to
-            the listed names and weights; they may be updated if holdings or methodology change.
+            Educational model only — not investment advice. Portfolio beta is the weighted average of the values in the holdings table.
           </p>
         )}
 

@@ -20,6 +20,8 @@ export interface PriceSeries {
    * `close` only when adj. is missing (rare for liquid listings).
    */
   prices: number[]
+  /** Reported share volume aligned with prices, when supplied by Yahoo. */
+  volumes?: (number | null)[]
 }
 
 const YAHOO_UA =
@@ -138,7 +140,7 @@ export async function fetchDailySeries(
           timestamp: number[]
           indicators?: {
             adjclose?: Array<{ adjclose?: Array<number | null> }>
-            quote?: Array<{ close?: Array<number | null> }>
+            quote?: Array<{ close?: Array<number | null>; volume?: Array<number | null> }>
           }
         }>
       }
@@ -155,6 +157,8 @@ export async function fetchDailySeries(
     const ts = result.timestamp
     const adj = result.indicators?.adjclose?.[0]?.adjclose
     const close = result.indicators?.quote?.[0]?.close
+    const volume = result.indicators?.quote?.[0]?.volume
+    const volumes: (number | null)[] = []
 
     const prices: number[] = []
     const timestamps: number[] = []
@@ -169,6 +173,7 @@ export async function fetchDailySeries(
       if (p != null && p > 0) {
         timestamps.push(ts[i]!)
         prices.push(p)
+        if (volume) volumes.push(volume[i] ?? null)
       }
     }
 
@@ -176,7 +181,7 @@ export async function fetchDailySeries(
       throw new Error(`No usable closes for ${symbol}`)
     }
 
-    return { symbol, timestamps, prices }
+    return { symbol, timestamps, prices, ...(volume ? { volumes } : {}) }
   })
 }
 

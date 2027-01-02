@@ -120,6 +120,7 @@ const ALPHA_PHRASE: Record<string, string> = {
   'Premia/carry': 'systematic premia / carry',
   'Managed futures': 'managed futures (trend)',
   'Market making': 'equity market making',
+  'Tail risk': 'S&P 500 options',
   'Catastrophe bonds': 'catastrophe bonds and insurance-linked securities',
   'Floating-rate credit': 'AAA floating-rate CLOs',
   'Global macro': 'global macro',
@@ -218,6 +219,8 @@ export function buildPairedSlices(holdings: HoldingInput[], slug?: string): Stra
       add('Managed futures', w, { growthFund: t, alphaFund: t, index: 'Global' })
     } else if (t === 'VIRT') {
       add('Market making', w, { alphaFund: t })
+    } else if (t === 'CAOS') {
+      add('Tail risk', w, { alphaFund: t })
     } else if (STACK_SPLIT[t]) {
       const [index, category] = STACK_SPLIT[t]
       add(category, w, { growthFund: index ? t : undefined, alphaFund: t, index })

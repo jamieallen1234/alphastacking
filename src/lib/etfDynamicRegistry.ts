@@ -579,13 +579,13 @@ export const US_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
     mer: '0.89%',
     aum: '~$7.5B',
     pageTitle: 'SSO ETF | 2× S&P 500 | Portfolio Weights and Returns',
-    description: 'See how US Alpha Stack combines 12.5% SSO with 7.5% UPRO. Compare portfolio weights and chart the total return of ProShares Ultra S&P 500.',
+    description: 'See how US Alpha Stack combines 12.5% SSO with 5% UPRO. Compare portfolio weights and chart the total return of ProShares Ultra S&P 500.',
     chartHeadingLabel: 'total return',
     contentFormat: 'html',
     lede:
       'SSO targets <strong>2× the daily S&P 500 return</strong> before fees and expenses. A 12.5% allocation gives a portfolio roughly 25% S&P 500 exposure at the daily reset.',
     strategyParas: [
-      'US Alpha Stack pairs 12.5% SSO with 7.5% <a href="./upro">UPRO</a>. Together they use 20% of the capital for about <strong>47.5% S&P 500 exposure</strong> at the daily reset. The rest of the portfolio includes long/short equity, managed futures and systematic premia.',
+      'US Alpha Stack pairs 12.5% SSO with 5% <a href="./upro">UPRO</a>. Together they use 17.5% of the capital for about <strong>40% S&P 500 exposure</strong> at the daily reset. The rest of the portfolio includes long/short equity, managed futures and tail risk hedging.',
       'SSO resets its exposure each day. If the index falls 10% and then rises 11.11%, it finishes roughly flat. SSO would fall 20% and then gain 22.22%, leaving it down about 2.2% before fees and tracking differences.',
     ],
     pedigreeParas: [
@@ -646,13 +646,13 @@ export const US_ETF_DYNAMIC_REGISTRY: Record<string, EtfDynamicDef> = {
     mer: '0.91%',
     aum: '~$5.0B',
     pageTitle: 'UPRO ETF | 3× S&P 500 | Portfolio Weights and Returns',
-    description: 'See how US Alpha Stack uses 7.5% UPRO alongside SSO. Compare daily leverage and track the total return of ProShares UltraPro S&P 500.',
+    description: 'See how US Alpha Stack uses 5% UPRO alongside SSO. Compare daily leverage and track the total return of ProShares UltraPro S&P 500.',
     chartHeadingLabel: 'total return',
     contentFormat: 'html',
     lede:
-      'UPRO targets <strong>3× the daily S&P 500 return</strong> before fees and expenses. In US Alpha Stack, a 7.5% position adds about 22.5% of the portfolio’s value in S&P 500 exposure.',
+      'UPRO targets <strong>3× the daily S&P 500 return</strong> before fees and expenses. In US Alpha Stack, a 5% position adds about 15% of the portfolio’s value in S&P 500 exposure.',
     strategyParas: [
-      'In a $10,000 portfolio, $750 in UPRO targets <strong>$2,250 of S&P 500 exposure</strong> at the daily reset. The same exposure would take $1,125 in <a href="./sso">SSO</a>. US Alpha Stack holds both funds and rebalances annually.',
+      'In a $10,000 portfolio, $500 in UPRO targets <strong>$1,500 of S&P 500 exposure</strong> at the daily reset. The same exposure would take $750 in <a href="./sso">SSO</a>. US Alpha Stack holds both funds and rebalances annually.',
       'The fund resets daily. If the S&P 500 falls 5% and then gains 5%, the index ends down 0.25%. A fund hitting UPRO’s daily target would lose 15% and then gain 15%, ending down 2.25% before costs.',
     ],
     pedigreeParas: [

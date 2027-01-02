@@ -92,13 +92,14 @@ export const usInternationalHoldings: PresetHolding[] = [
 
 export const usAdvancedHoldings: PresetHolding[] = [
   { ticker: 'NTSD', weightPct: 10, blurb: '90/60 U.S. large-cap + EAFE-style intl (capital-efficient core).' },
-  { ticker: 'UPRO', weightPct: 7.5, blurb: '3× daily S&P 500 (reset path risk).' },
+  { ticker: 'UPRO', weightPct: 5, blurb: '3× daily S&P 500 (reset path risk).' },
   { ticker: 'SSO', weightPct: 12.5, blurb: '2× S&P 500 — leveraged core beta.' },
   { ticker: 'MATE', weightPct: 12.5, blurb: 'Managed futures sleeve (charts may proxy pre-history with RSST).' },
-  { ticker: 'RSSY', weightPct: 5, blurb: 'Systematic futures yield (carry) sleeve.' },
+  { ticker: 'RSSY', weightPct: 2.5, blurb: 'Systematic futures yield (carry) sleeve.' },
   { ticker: 'ORR', weightPct: 27.5, blurb: 'Fundamental stock selection across global long and short positions.' },
   { ticker: 'FLSP', weightPct: 12.5, blurb: 'Risk premia sleeve.' },
   { ticker: 'IALT', weightPct: 12.5, blurb: 'Multi-strategy alternatives sleeve.' },
+  { ticker: 'CAOS', weightPct: 5, blurb: 'S&P 500 options can offset losses during sharp equity sell-offs.' },
 ]
 
 export const usCoreBuyHoldHoldings: PresetHolding[] = [

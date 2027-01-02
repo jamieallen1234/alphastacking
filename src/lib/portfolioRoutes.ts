@@ -124,7 +124,7 @@ export const usPortfolioRoutes: PortfolioRouteDef[] = [
     title: 'US Alpha Stack',
     badge: 'Advanced',
     description:
-      'Leveraged U.S. stocks make room for long/short equity, trend following and systematic alternatives. The portfolio targets beta near 1.0.',
+      'Leveraged U.S. stocks make room for long/short equity and trend following. A 5% allocation to tail risk hedging helps cushion sharp equity sell-offs.',
     addedAt: '2026-04-20',
   },
   {

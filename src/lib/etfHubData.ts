@@ -431,7 +431,7 @@ export const ETF_HUB_US: Record<EtfHubCategoryId, EtfHubListItem[]> = {
     us(
       'upro',
       'UPRO — ProShares UltraPro S&P 500',
-      'Targets 3× the daily S&P 500 return. US Alpha Stack holds 7.5% in UPRO.',
+      'Targets 3× the daily S&P 500 return. US Alpha Stack holds 5% in UPRO.',
       usPath('upro')
     ),
     us(

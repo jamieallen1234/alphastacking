@@ -28,7 +28,7 @@ export default async function HowToBuildAlphaStackingArticle({ edition }: { edit
         <p className={styles.deck}>
           {isCa
             ? 'Start with C$10,000 and five Canadian-listed ETFs. See how U.S. stocks, global macro and market-neutral equity contribute to portfolio beta.'
-            : 'Start with $10,000 and eight ETFs. See how much equity exposure you get from leveraged funds and how much capital is left for other strategies.'}
+            : 'Start with $10,000 and nine ETFs. See how much equity exposure you get from leveraged funds and how much capital is left for other strategies.'}
         </p>
       </header>
 
@@ -172,7 +172,7 @@ export default async function HowToBuildAlphaStackingArticle({ edition }: { edit
         <p className={styles.body}>
           {isCa
             ? 'USSL.TO, QQQL.TO and FINN.NE put 70% of the capital in equities. DGLM.TO trades across markets and PFMN.TO pairs long and short stock positions. A trend reversal can hurt DGLM.TO, and PFMN.TO can lose money when its short positions outperform its long positions. Compare the portfolio with XSP.TO in Canadian dollars. XSP.TO hedges currency exposure, so exchange rates can affect the gap between the two returns.'
-            : 'ORR takes long and short stock positions. MATE adds trend following and RSSY adds futures carry. The daily resets in SSO and UPRO can compound losses in a volatile market. Annual rebalancing restores the weights, but the funds’ betas can change between reviews.'}
+            : 'ORR takes long and short stock positions. MATE adds trend following and RSSY adds futures carry. CAOS uses options to hedge sharp stock market declines. The cost of those options can drag on returns in calm markets. The daily resets in SSO and UPRO can compound losses in a volatile market. Annual rebalancing restores the weights, but the funds’ betas can change between reviews.'}
         </p>
         <p className={styles.body}>
           Use the <Link href={builderHref} className={styles.inlineLink}>portfolio builder</Link>{' '}

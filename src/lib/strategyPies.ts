@@ -346,6 +346,31 @@ const CUSTOM_PIE_CONFIG: Record<string, PieConfig> = {
  * category pie from its holdings, so new portfolios get a pie automatically.
  */
 export function pieConfigForPreset(slug: string, holdings: HoldingInput[]): PieConfig {
+  if (slug === 'us-limit-drawdowns' || slug === 'ca-limit-drawdowns') {
+    const labels: Record<string, string> = {
+      ORR: 'Global long/short equity',
+      'ATSX.TO': 'Canadian long/short equity',
+      FLSP: 'Style premia',
+      'PFMN.TO': 'Market-neutral equity',
+      ILS: 'Catastrophe bonds',
+      XLE: 'U.S. energy',
+      'ZXLE.TO': 'U.S. energy',
+      KMLM: 'Managed futures',
+      DBMF: 'Managed futures',
+      GLD: 'Physical gold',
+      GDMN: 'Gold miners and futures',
+    }
+    return {
+      centerLabel: 'Limit Drawdowns',
+      centerSubLabel: 'Target mix',
+      slices: holdings.map(({ ticker, weightPct }, index) => ({
+        label: labels[ticker] ?? ticker,
+        weightPct,
+        color: SLICE_PALETTE[index],
+        description: ticker,
+      })),
+    }
+  }
   if (slug === 'ca-low-correlation' || slug === 'us-low-correlation') {
     const strategies = [
       { label: 'Managed futures', tickers: ['KMLM', 'DBMF'] },

@@ -28,12 +28,12 @@ export const US_PORTFOLIO_CATEGORIES: PortfolioHubCategoryDef[] = [
   { id: 'trend', title: 'Trend / CTA', subtitle: 'Managed futures strategies that follow trends across markets.' },
   { id: 'long-short', title: 'Long/Short', subtitle: 'Stock selection across long and short positions in U.S. and global markets.' },
   { id: 'retirement', title: 'Retirement', subtitle: 'Income portfolios, bond alternatives and balanced strategies.' },
-  { id: 'low-correlation', title: 'Uncorrelated', subtitle: 'Portfolios that seek lower correlation with SPY in U.S. dollars.' },
+  { id: 'low-correlation', title: 'Uncorrelated', subtitle: 'Buy-and-hold portfolios that aim to beat the S&P 500 in U.S. dollars while limiting correlation or drawdowns.' },
 ]
 
 export const CA_PORTFOLIO_CATEGORIES: PortfolioHubCategoryDef[] = [
   ...US_PORTFOLIO_CATEGORIES.map((category) => category.id === 'low-correlation'
-    ? { ...category, subtitle: 'Portfolios that target a five-year correlation below 0.20 with SPY in Canadian dollars.' }
+    ? { ...category, subtitle: 'Buy-and-hold portfolios that aim to beat the S&P 500 in Canadian dollars while limiting correlation or drawdowns.' }
     : category),
 ]
 
@@ -59,13 +59,25 @@ export interface PortfolioRouteDef {
 /** Curated routes for US (`/portfolios/...`) */
 export const usPortfolioRoutes: PortfolioRouteDef[] = [
   {
-    slug: 'us-low-correlation',
+    slug: 'us-limit-drawdowns',
+    hubOrder: 2,
     region: 'us',
     kind: 'live',
     hubSection: 'low-correlation',
-    rebalance: 'annual',
+    rebalance: 'none',
+    title: 'Limit Drawdowns',
+    description: 'This buy-and-hold portfolio aims to beat the S&P 500 while keeping drawdowns low. Global long/short equity and U.S. energy stocks drive returns. Gold, catastrophe bonds, managed futures and style premia help cushion losses.',
+    addedAt: '2027-01-01',
+  },
+  {
+    slug: 'us-low-correlation',
+    hubOrder: 1,
+    region: 'us',
+    kind: 'live',
+    hubSection: 'low-correlation',
+    rebalance: 'none',
     title: 'Uncorrelated Alpha',
-    description: 'Half the portfolio tracks managed futures. U.S. energy stocks, global long/short equity, gold miners and gold futures make up the rest. The portfolio rebalances annually and targets five-year correlation below 0.20 with SPY in USD.',
+    description: 'This buy-and-hold portfolio aims to beat the S&P 500 while keeping correlation with the index low. It starts with 50% in managed futures alongside U.S. energy stocks, global long/short equity, gold miners and gold futures.',
     addedAt: '2027-01-01',
   },
   {
@@ -226,13 +238,25 @@ export const usPortfolioRoutes: PortfolioRouteDef[] = [
 /** Curated routes for Canada (`/ca/portfolios/...`) */
 export const caPortfolioRoutes: PortfolioRouteDef[] = [
   {
-    slug: 'ca-low-correlation',
+    slug: 'ca-limit-drawdowns',
+    hubOrder: 2,
     region: 'ca',
     kind: 'live',
     hubSection: 'low-correlation',
-    rebalance: 'annual',
+    rebalance: 'none',
+    title: 'Limit Drawdowns',
+    description: 'This buy-and-hold portfolio aims to beat the S&P 500 in CAD while keeping drawdowns low. Global and Canadian long/short equity start at 40%. Market-neutral equity, style premia and managed futures help cushion losses alongside U.S. energy stocks and gold.',
+    addedAt: '2027-01-01',
+  },
+  {
+    slug: 'ca-low-correlation',
+    hubOrder: 1,
+    region: 'ca',
+    kind: 'live',
+    hubSection: 'low-correlation',
+    rebalance: 'none',
     title: 'Uncorrelated Alpha',
-    description: 'Managed futures and U.S. energy stocks each make up 25% of the portfolio. Global macro, Canadian long/short equity, market-neutral stocks, equity income and gold diversify the mix. The portfolio rebalances annually with a 25% cap per fund.',
+    description: 'This buy-and-hold portfolio aims to beat the S&P 500 in CAD while keeping correlation with the index low. Managed futures and U.S. energy stocks each start at 25%. Global macro, Canadian long/short equity, market-neutral stocks, equity income and gold diversify the mix.',
     addedAt: '2027-01-01',
   },
   {
@@ -444,7 +468,7 @@ export const HUB_SECTION_LABEL: Record<
   },
   'low-correlation': {
     heading: 'Uncorrelated',
-    blurb: 'Portfolios that target a five-year correlation below 0.20 with SPY in the portfolio currency.',
+    blurb: 'Buy-and-hold portfolios that aim to beat the S&P 500 while limiting correlation or drawdowns.',
   },
   'retirement': {
     heading: 'Retirement',

@@ -71,8 +71,10 @@ export const CA_GRANDMAS_PORTFOLIO_PRESET_ID = 'ca-grandmas-portfolio-v2'
 // Bump when the holdings change so every range gets a distinct preset-chart cache entry.
 export const CA_DIVIDENDS_PRESET_ID = 'ca-dividends-v2'
 export const CA_LOW_BETA_INCOME_PRESET_ID = 'ca-low-beta-income-v1'
-export const CA_LOW_CORRELATION_PRESET_ID = 'ca-low-correlation-v6'
-export const US_LOW_CORRELATION_PRESET_ID = 'us-low-correlation-v4'
+export const CA_LOW_CORRELATION_PRESET_ID = 'ca-low-correlation-v7'
+export const US_LOW_CORRELATION_PRESET_ID = 'us-low-correlation-v5'
+export const US_LIMIT_DRAWDOWNS_PRESET_ID = 'us-limit-drawdowns-v2'
+export const CA_LIMIT_DRAWDOWNS_PRESET_ID = 'ca-limit-drawdowns-v2'
 
 // -------------------- Holdings --------------------
 const catastropheBondBlurb =
@@ -365,6 +367,25 @@ export const caLowBetaIncomeHoldings: PresetHolding[] = [
   { ticker: 'HFR.TO', weightPct: 30, blurb: 'Ultra-short investment-grade corporate bonds with duration generally below one year.' },
 ]
 
+export const usLimitDrawdownsHoldings: PresetHolding[] = [
+  { ticker: 'ORR', weightPct: 45, blurb: 'Global long/short equity. Short positions offset part of the market exposure from the long book.' },
+  { ticker: 'FLSP', weightPct: 10, blurb: 'Systematic long/short positions target value, momentum and carry across markets.' },
+  { ticker: 'ILS', weightPct: 10, blurb: 'Catastrophe bonds earn insurance premiums. Covered events can trigger principal losses.' },
+  { ticker: 'XLE', weightPct: 20, blurb: 'U.S. energy producers give the portfolio exposure to oil and gas prices.' },
+  { ticker: 'KMLM', weightPct: 5, blurb: 'Trend following across commodity, currency and bond futures.' },
+  { ticker: 'GLD', weightPct: 10, blurb: 'Physical gold tracks bullion prices less fund expenses.' },
+]
+
+export const caLimitDrawdownsHoldings: PresetHolding[] = [
+  { ticker: 'ORR', weightPct: 25, blurb: 'Global long/short equity. Short positions offset part of the market exposure from the long book.' },
+  { ticker: 'ATSX.TO', weightPct: 15, blurb: 'Canadian long/short equity pairs 150% long exposure with 50% short exposure.' },
+  { ticker: 'FLSP', weightPct: 10, blurb: 'Systematic long/short positions target value, momentum and carry across markets.' },
+  { ticker: 'PFMN.TO', weightPct: 10, blurb: 'Market-neutral long/short equity.' },
+  { ticker: 'ZXLE.TO', weightPct: 20, blurb: 'U.S. energy stocks through a Canadian-listed ETF with unhedged U.S. dollar exposure.' },
+  { ticker: 'DBMF', weightPct: 15, blurb: 'Replicates managed futures positions across stocks, bonds, currencies and commodities.' },
+  { ticker: 'GDMN', weightPct: 5, blurb: 'Gold - miners and futures' },
+]
+
 export const usLowCorrelationHoldings: PresetHolding[] = [
   { ticker: 'KMLM', weightPct: 25, blurb: 'Trend following across commodity, currency and bond futures.' },
   { ticker: 'DBMF', weightPct: 25, blurb: 'Replicates managed futures positions across stocks, bonds, currencies and commodities.' },
@@ -637,20 +658,36 @@ export const PRESET_DEFINITIONS: PresetDefinition[] = [
     extraCacheKeyTags: ['buy-hold', 'baaa-cvd-arb-eit-hfr-low-beta-income-v8'],
   },
   {
+    id: US_LIMIT_DRAWDOWNS_PRESET_ID,
+    region: 'us',
+    cadDenominated: false,
+    rebalanceSchedule: 'none',
+    holdings: usLimitDrawdownsHoldings,
+    extraCacheKeyTags: ['buy-hold', 'orr-flsp-ils-xle-kmlm-gld-v2'],
+  },
+  {
+    id: CA_LIMIT_DRAWDOWNS_PRESET_ID,
+    region: 'ca',
+    cadDenominated: true,
+    rebalanceSchedule: 'none',
+    holdings: caLimitDrawdownsHoldings,
+    extraCacheKeyTags: ['buy-hold', 'orr-atsx-flsp-pfmn-zxle-dbmf-gdmn-v2'],
+  },
+  {
     id: US_LOW_CORRELATION_PRESET_ID,
     region: 'us',
     cadDenominated: false,
-    rebalanceSchedule: 'annual',
+    rebalanceSchedule: 'none',
     holdings: usLowCorrelationHoldings,
-    extraCacheKeyTags: ['annual-rebal', 'kmlm-dbmf-xle-gdmn-orr-v4'],
+    extraCacheKeyTags: ['buy-hold', 'kmlm-dbmf-xle-gdmn-orr-v5'],
   },
   {
     id: CA_LOW_CORRELATION_PRESET_ID,
     region: 'ca',
     cadDenominated: true,
-    rebalanceSchedule: 'annual',
+    rebalanceSchedule: 'none',
     holdings: caLowCorrelationHoldings,
-    extraCacheKeyTags: ['annual-rebal', 'kmlm-dbmf-dglm-zxle-gdmn-atsx-eit-pfmn-v6'],
+    extraCacheKeyTags: ['buy-hold', 'kmlm-dbmf-dglm-zxle-gdmn-atsx-eit-pfmn-v7'],
   },
 ]
 

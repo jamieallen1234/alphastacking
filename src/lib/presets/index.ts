@@ -71,7 +71,7 @@ export const CA_GRANDMAS_PORTFOLIO_PRESET_ID = 'ca-grandmas-portfolio-v2'
 // Bump when the holdings change so every range gets a distinct preset-chart cache entry.
 export const CA_DIVIDENDS_PRESET_ID = 'ca-dividends-v2'
 export const CA_LOW_BETA_INCOME_PRESET_ID = 'ca-low-beta-income-v1'
-export const CA_LOW_CORRELATION_PRESET_ID = 'ca-low-correlation-v3'
+export const CA_LOW_CORRELATION_PRESET_ID = 'ca-low-correlation-v6'
 export const US_LOW_CORRELATION_PRESET_ID = 'us-low-correlation-v4'
 
 // -------------------- Holdings --------------------
@@ -374,11 +374,14 @@ export const usLowCorrelationHoldings: PresetHolding[] = [
 ]
 
 export const caLowCorrelationHoldings: PresetHolding[] = [
-  { ticker: 'KMLM', weightPct: 25, blurb: 'Trend following across commodity, currency and bond futures.' },
-  { ticker: 'DBMF', weightPct: 25, blurb: 'Replicates managed futures positions across stocks, bonds, currencies and commodities.' },
-  { ticker: 'XLE', weightPct: 25, blurb: 'U.S. energy producers give the portfolio exposure to oil and gas prices.' },
+  { ticker: 'KMLM', weightPct: 15, blurb: 'Trend following across commodity, currency and bond futures.' },
+  { ticker: 'DBMF', weightPct: 10, blurb: 'Replicates managed futures positions across stocks, bonds, currencies and commodities.' },
+  { ticker: 'DGLM.TO', weightPct: 10, blurb: 'Systematic global macro across stocks, interest rates, currencies and commodities.' },
+  { ticker: 'ZXLE.TO', weightPct: 25, blurb: 'U.S. energy stocks through a Canadian-listed ETF with unhedged U.S. dollar exposure.' },
   { ticker: 'GDMN', weightPct: 5, blurb: 'Gold - miners and futures' },
-  { ticker: 'ATSX.TO', weightPct: 20, blurb: 'Canadian long/short equity pairs 150% long exposure with 50% short exposure.' },
+  { ticker: 'ATSX.TO', weightPct: 15, blurb: 'Canadian long/short equity pairs 150% long exposure with 50% short exposure.' },
+  { ticker: 'EIT-UN.TO', weightPct: 10, blurb: 'Canoe EIT Income Fund, a closed-end fund with monthly distributions.' },
+  { ticker: 'PFMN.TO', weightPct: 10, blurb: 'Market-neutral long/short equity.' },
 ]
 
 // -------------------- Registry --------------------
@@ -647,7 +650,7 @@ export const PRESET_DEFINITIONS: PresetDefinition[] = [
     cadDenominated: true,
     rebalanceSchedule: 'annual',
     holdings: caLowCorrelationHoldings,
-    extraCacheKeyTags: ['annual-rebal', 'kmlm-dbmf-xle-gdmn-atsx-v3'],
+    extraCacheKeyTags: ['annual-rebal', 'kmlm-dbmf-dglm-zxle-gdmn-atsx-eit-pfmn-v6'],
   },
 ]
 

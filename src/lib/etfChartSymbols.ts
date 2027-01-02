@@ -103,6 +103,7 @@ export const ETF_CHART_SYMBOLS = [
   'ENFR',
   'QQQ',
   'XLE',
+  'ZXLE.TO',
   'ZROZ',
   'HPR.TO',
 ] as const

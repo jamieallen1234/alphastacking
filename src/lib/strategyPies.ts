@@ -349,11 +349,18 @@ export function pieConfigForPreset(slug: string, holdings: HoldingInput[]): PieC
   if (slug === 'ca-low-correlation' || slug === 'us-low-correlation') {
     const strategies = [
       { label: 'Managed futures', tickers: ['KMLM', 'DBMF'] },
-      { label: 'U.S. energy', tickers: ['XLE'] },
+      ...(slug === 'ca-low-correlation' ? [{ label: 'Global macro', tickers: ['DGLM.TO'] }] : []),
+      { label: 'U.S. energy', tickers: [slug === 'us-low-correlation' ? 'XLE' : 'ZXLE.TO'] },
       { label: 'Gold miners and futures', tickers: ['GDMN'] },
       slug === 'us-low-correlation'
         ? { label: 'Global long/short equity', tickers: ['ORR'] }
         : { label: 'Canadian long/short equity', tickers: ['ATSX.TO'] },
+      ...(slug === 'ca-low-correlation'
+        ? [
+            { label: 'Equity income', tickers: ['EIT-UN.TO'] },
+            { label: 'Market-neutral equity', tickers: ['PFMN.TO'] },
+          ]
+        : []),
     ]
     return {
       centerLabel: 'Low correlation',

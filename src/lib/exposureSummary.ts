@@ -36,6 +36,7 @@ const EXPOSURE_BY_TICKER: Record<string, ExposureModel> = {
   VIRT: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
   SPY: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
   XLE: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
+  'ZXLE.TO': { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
   DFIV: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
   ENFR: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },
   QQQ: { longEquityPct: 100, shortEquityPct: 0, alphaPct: 0 },

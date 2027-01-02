@@ -90,6 +90,16 @@ const PORTFOLIO_SUPPLEMENTAL_OPTIONS = [
   },
   {
     universe: 'ca',
+    slug: 'zxle',
+    symbol: 'ZXLE.TO',
+    displayTicker: 'ZXLE.TO',
+    title: 'BMO SPDR Energy Select Sector Index ETF',
+    category: 'Energy',
+    capitalEligible: true,
+    alphaEligible: false,
+  },
+  {
+    universe: 'ca',
     slug: 'hpr-preferred-share',
     symbol: 'HPR.TO',
     displayTicker: 'HPR',
@@ -215,6 +225,6 @@ export const getCachedPortfolioBuilderOptionsCa = unstable_cache(
     ])
     return [...ca, ...us].sort((a, b) => a.displayTicker.localeCompare(b.displayTicker))
   },
-  ['portfolio-builder-options-v31', 'ca'],
+  ['portfolio-builder-options-v32', 'ca'],
   { revalidate: DAY }
 )

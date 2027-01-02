@@ -20,7 +20,7 @@ async function buildPairings(edition: SiteRegion, betas: Record<string, number>)
     const { symbol, slug, universe, displayTicker, stackedGrade, capitalGrade, alphaGrade } = option
     const beta = betas[symbol]
     if (beta == null) return
-    if (symbol === 'VIRT' || symbol === 'HPR.TO' || symbol === 'XLE' || symbol === 'DFIV' ||
+    if (symbol === 'VIRT' || symbol === 'HPR.TO' || symbol === 'XLE' || symbol === 'ZXLE.TO' || symbol === 'DFIV' ||
       symbol === 'BNO' || symbol === 'UUP' || symbol === 'ENFR' || symbol === 'GLD' || (isCa && !fx)) return
     const prices = await getEtfComparisonPrices(symbol)
     if (!prices) return

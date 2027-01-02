@@ -107,6 +107,8 @@ export const CHART_STACK_PRODUCT_PROXY_LEGS: Record<string, ProxyDef> = {
   'ARB.TO': { legs: ['MRGR'] },
   /** Pre-listing: US-listed AAA CLO ETF, used to extend BAAA.TO's floating-rate credit sleeve. */
   'BAAA.TO': { legs: ['JAAA'] },
+  /** The unhedged Canadian wrapper holds XLE. The CAD chart converts the proxy once. */
+  'ZXLE.TO': { legs: ['XLE'], grossExposurePct: 100 },
   /** Pre-listing: Victory Pioneer CAT Bond Fund Class Y, a dedicated catastrophe-bond mutual fund. */
   ILS: { legs: ['CBYYX'], grossExposurePct: 100 },
   /** Pre-listing: use international value equity returns until COPY begins trading. */

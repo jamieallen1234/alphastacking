@@ -236,6 +236,15 @@ function SyntheticModelingLine({
           </p>
         )
       }
+      if (ticker === 'ZXLE.TO') {
+        if (!m.stackedProxySpliced) return null
+        return (
+          <p key={`zxle-${m.firstRealNyDay}`} className={styles.disclaimerDetail}>
+            Before {when}, the chart uses <ProxyLink ticker="XLE" hubBase={hubBase}>XLE</ProxyLink> returns
+            in Canadian dollars. From {when}, it uses ZXLE.TO’s own returns.
+          </p>
+        )
+      }
       if (ticker === 'COPY') {
         if (!m.stackedProxySpliced) return null
         return (

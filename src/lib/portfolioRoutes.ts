@@ -28,7 +28,7 @@ export const US_PORTFOLIO_CATEGORIES: PortfolioHubCategoryDef[] = [
   { id: 'trend', title: 'Trend / CTA', subtitle: 'Managed futures strategies that follow trends across markets.' },
   { id: 'long-short', title: 'Long/Short', subtitle: 'Stock selection across long and short positions in U.S. and global markets.' },
   { id: 'retirement', title: 'Retirement', subtitle: 'Income portfolios, bond alternatives and balanced strategies.' },
-  { id: 'low-correlation', title: 'Low Correlation', subtitle: 'Portfolios that seek lower correlation with SPY in U.S. dollars.' },
+  { id: 'low-correlation', title: 'Uncorrelated', subtitle: 'Portfolios that seek lower correlation with SPY in U.S. dollars.' },
 ]
 
 export const CA_PORTFOLIO_CATEGORIES: PortfolioHubCategoryDef[] = [
@@ -64,7 +64,7 @@ export const usPortfolioRoutes: PortfolioRouteDef[] = [
     kind: 'live',
     hubSection: 'low-correlation',
     rebalance: 'annual',
-    title: 'Trend, Energy, Gold & Long/Short',
+    title: 'Uncorrelated Alpha',
     description: 'Half the portfolio tracks managed futures. U.S. energy stocks, global long/short equity, gold miners and gold futures make up the rest. The portfolio rebalances annually and targets five-year correlation below 0.20 with SPY in USD.',
     addedAt: '2027-01-01',
   },
@@ -231,8 +231,8 @@ export const caPortfolioRoutes: PortfolioRouteDef[] = [
     kind: 'live',
     hubSection: 'low-correlation',
     rebalance: 'annual',
-    title: 'Trend, Energy & Gold',
-    description: 'Half the portfolio tracks managed futures. U.S. energy stocks, Canadian long/short equity and a small gold allocation make up the rest. The portfolio targets five-year correlation below 0.20 with SPY in CAD. Each fund has a 25% cap at annual rebalancing.',
+    title: 'Uncorrelated Alpha',
+    description: 'Managed futures and U.S. energy stocks each make up 25% of the portfolio. Global macro, Canadian long/short equity, market-neutral stocks, equity income and gold diversify the mix. The portfolio rebalances annually with a 25% cap per fund.',
     addedAt: '2027-01-01',
   },
   {
@@ -443,7 +443,7 @@ export const HUB_SECTION_LABEL: Record<
     blurb: 'Net-long long/short equity across US and global markets.',
   },
   'low-correlation': {
-    heading: 'Low Correlation',
+    heading: 'Uncorrelated',
     blurb: 'Portfolios that target a five-year correlation below 0.20 with SPY in the portfolio currency.',
   },
   'retirement': {

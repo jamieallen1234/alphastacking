@@ -2,6 +2,8 @@ export type PortfolioLetterGrade = 'A+' | 'A' | 'B+' | 'B' | 'C' | 'D'
 
 export const GRADE_ORDER: PortfolioLetterGrade[] = ['A+', 'A', 'B+', 'B', 'C', 'D']
 
+export const PORTFOLIO_SCORE_WEIGHTS = { returns: 55, drawdown: 30, beta: 15 } as const
+
 export function pointsToLetter(points: number): PortfolioLetterGrade {
   if (points >= 4.5) return 'A+'
   if (points >= 3.5) return 'A'
@@ -46,6 +48,11 @@ export function betaPoints(betaEdge: number): number {
   return 0
 }
 
+export function weightedPortfolioScore(alphaEdge: number, drawdownEdge: number, betaEdge: number): number {
+  const { returns, drawdown, beta } = PORTFOLIO_SCORE_WEIGHTS
+  return (alphaPoints(alphaEdge) * returns + drawdownPoints(drawdownEdge) * drawdown + betaPoints(betaEdge) * beta) / 100
+}
+
 export interface ScorecardPayload {
   totalReturnPercent: number | null
   benchmarkTotalReturnPercent: number | null
@@ -75,8 +82,7 @@ export function scorePayload(
 
   if (alphaEdge == null || drawdownEdge == null) return null
 
-  const betaEdge = 1 - weightedBeta
-  return alphaPoints(alphaEdge) * 0.5 + drawdownPoints(drawdownEdge) * 0.3 + betaPoints(betaEdge) * 0.2
+  return weightedPortfolioScore(alphaEdge, drawdownEdge, 1 - weightedBeta)
 }
 
 function underOneYear(limitingFirstTradeDate: string): boolean {

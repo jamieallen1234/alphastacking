@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { portfoliosPath, learnPath } from '@/lib/siteRegion'
+import { PORTFOLIO_SCORE_WEIGHTS } from '@/lib/portfolioHubGrade'
 import styles from './LearnArticle.module.css'
 
 export default function PortfolioScoreArticle({ edition }: { edition: 'us' | 'ca' }) {
@@ -26,15 +27,13 @@ export default function PortfolioScoreArticle({ edition }: { edition: 'us' | 'ca
           What the score is
         </h2>
         <p className={styles.body}>
-          Every model portfolio shows a letter grade: A+, A, B+, B, C, or D. It is a single number
-          that summarises how that portfolio has performed against the S&amp;P 500 across three
-          things: how much it returned, how far it fell in its worst period, and how much market
-          risk it carries. SPY scores around B. That is the baseline.
+          Every model portfolio earns a grade from A+ to D. The score compares the portfolio’s
+          return and largest peak-to-trough loss with its benchmark. It also rewards lower
+          sensitivity to the stock market.
         </p>
         <p className={styles.body}>
-          A portfolio that has meaningfully beaten SPY with similar or smaller drawdowns will score
-          A or A+. One that has roughly matched SPY will score B. One that has lagged or had a
-          worse drawdown than SPY will score C or D.
+          Each factor earns up to five points. The weighted average determines the grade.
+          A+ starts at 4.5 points and A starts at 3.5.
         </p>
       </section>
 
@@ -43,31 +42,30 @@ export default function PortfolioScoreArticle({ edition }: { edition: 'us' | 'ca
           Three factors, three weights
         </h2>
         <p className={styles.body}>
-          Three inputs feed the score, each with a fixed weight:
+          The score gives returns the most weight. Drawdown and beta measure different kinds of risk.
         </p>
         <div className={styles.principles}>
           <div className={styles.principle}>
-            <span className={styles.principleLabel}>Alpha — 50%</span>
+            <span className={styles.principleLabel}>Excess return ({PORTFOLIO_SCORE_WEIGHTS.returns}%)</span>
             <p className={styles.principleText}>
-              Did the portfolio beat the S&amp;P 500? Beating it by more than 25% over the window
-              earns the full points here. Lagging by more than 15% scores zero. Everything in
-              between is prorated.
+              The score compares total returns as a ratio. If the benchmark gains 10%, a portfolio
+              that gains 15% earns all five points because its return is 50% higher. A gain of
+              12.5% earns four points. A gain just above 10% earns three.
             </p>
           </div>
           <div className={styles.principle}>
-            <span className={styles.principleLabel}>Max drawdown — 30%</span>
+            <span className={styles.principleLabel}>Max drawdown ({PORTFOLIO_SCORE_WEIGHTS.drawdown}%)</span>
             <p className={styles.principleText}>
-              Did the portfolio fall less than the S&amp;P 500 in its worst period? A significantly
-              smaller drawdown earns the full 30%. A drawdown that is substantially worse than
-              SPY&apos;s earns nothing.
+              A drawdown at least 40% smaller than the benchmark’s earns five points.
+              If the benchmark falls 20% from peak to trough, a portfolio that falls 12%
+              earns all five points.
             </p>
           </div>
           <div className={styles.principle}>
-            <span className={styles.principleLabel}>Beta — 20%</span>
+            <span className={styles.principleLabel}>Beta ({PORTFOLIO_SCORE_WEIGHTS.beta}%)</span>
             <p className={styles.principleText}>
-              Does the portfolio carry less market sensitivity than 1.0? A weighted beta below 1.0
-              earns the full 20%. Above 1.0 loses points. This rewards portfolios that achieve
-              their returns without simply amplifying market exposure.
+              Beta measures sensitivity to SPY. A weighted beta of 0.50 or less earns five
+              points. A beta of 0.80 earns four and a beta of 1.0 earns three.
             </p>
           </div>
         </div>
@@ -78,8 +76,8 @@ export default function PortfolioScoreArticle({ edition }: { edition: 'us' | 'ca
           How the score blends over time
         </h2>
         <p className={styles.body}>
-          The score blends two time windows: the last 12 months (50%) and the full available
-          history (50%). Blending stops a single lucky or unlucky year from dominating.
+          The last 12 months and the full available history each count for half of the final
+          score. Both windows use the same portfolio beta.
         </p>
         <p className={styles.body}>
           If a portfolio is under one year old, only the full-history window is used. The final
@@ -99,8 +97,8 @@ export default function PortfolioScoreArticle({ edition }: { edition: 'us' | 'ca
           {([
             ['A+', 'Substantially beat SPY with a smaller drawdown. Strong returns and better downside protection across the measured window.'],
             ['A',  'Meaningfully beat SPY with a similar or smaller drawdown. The portfolio has earned its complexity over the measured period.'],
-            ['B+', 'Beat SPY modestly, or matched it with a clearly better drawdown. A step above the index baseline.'],
-            ['B',  'Roughly matched SPY in both return and drawdown. This is where SPY itself would score.'],
+            ['B+', 'Beat SPY modestly, or matched it with a clearly better drawdown. SPY itself scores B+ under this formula.'],
+            ['B',  'May have matched SPY on returns with a larger drawdown or higher beta.'],
             ['C',  'Lagged SPY or had a noticeably worse drawdown. Worth understanding why before investing.'],
             ['D',  'Both underperformed SPY and had a worse drawdown over the same period.'],
           ] as const).map(([grade, desc]) => (
@@ -117,7 +115,7 @@ export default function PortfolioScoreArticle({ edition }: { edition: 'us' | 'ca
           What the score does not tell you
         </h2>
         <p className={styles.body}>
-          The score is backward-looking and uses a single benchmark (SPY). A portfolio with a B
+          The score uses historical results against the benchmark shown on each portfolio chart. A portfolio with a B
           might suit your goals better than an A-rated one if the A relies on one specific market
           environment to shine.
         </p>

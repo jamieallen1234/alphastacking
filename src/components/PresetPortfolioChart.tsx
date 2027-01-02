@@ -5,10 +5,13 @@ import { useMemo, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import {
   computeBlendedGrade,
-  pointsToLetter as gradePointsToLetter,
-  downgradeOneLetter as gradeDowngradeOneLetter,
+  alphaPoints,
+  betaPoints,
+  drawdownPoints,
+  pointsToLetter,
+  downgradeOneLetter,
+  weightedPortfolioScore,
   type ScorecardPayload,
-  type PortfolioLetterGrade,
 } from '@/lib/portfolioHubGrade'
 import ReturnLineChart from '@/components/ReturnLineChart'
 import {
@@ -359,55 +362,6 @@ interface PresetPortfolioChartProps {
   comparisonHoldings?: Array<{ ticker: string; weightPct: number }>
 }
 
-type LetterGrade = PortfolioLetterGrade
-
-function pointsToLetter(points: number): LetterGrade {
-  return gradePointsToLetter(points)
-}
-
-function downgradeOneLetter(grade: LetterGrade): LetterGrade {
-  return gradeDowngradeOneLetter(grade)
-}
-
-/**
- * Relative return versus benchmark in percent:
- *   ((portfolioTR / benchmarkTR) - 1) * 100
- * Positive => earned more than benchmark; negative => earned less.
- * Benchmark baseline B around 0%, with A+ at +50% or better.
- */
-function alphaPoints(alphaVsBenchmarkPct: number): number {
-  if (alphaVsBenchmarkPct >= 50) return 5
-  if (alphaVsBenchmarkPct >= 25) return 4
-  if (alphaVsBenchmarkPct > 0) return 3
-  if (alphaVsBenchmarkPct > -15) return 2
-  if (alphaVsBenchmarkPct > -40) return 1
-  return 0
-}
-
-/**
- * Relative max-drawdown versus benchmark in percent:
- *   ((|portfolioDD| / |benchmarkDD|) - 1) * 100
- * Positive => worse drawdown than benchmark; negative => better.
- * Benchmark baseline B around 0%, with D at +40% or worse.
- */
-function drawdownPoints(drawdownVsBenchmarkPct: number): number {
-  if (drawdownVsBenchmarkPct <= -40) return 5
-  if (drawdownVsBenchmarkPct <= -20) return 4
-  if (drawdownVsBenchmarkPct < 0) return 3
-  if (drawdownVsBenchmarkPct < 15) return 2
-  if (drawdownVsBenchmarkPct < 40) return 1
-  return 0
-}
-
-function betaPoints(betaEdge: number): number {
-  if (betaEdge >= 0.5) return 5
-  if (betaEdge >= 0.2) return 4
-  if (betaEdge >= 0) return 3
-  if (betaEdge > -0.2) return 2
-  if (betaEdge > -0.5) return 1
-  return 0
-}
-
 function PortfolioMetricsAndScorecard({
   payload,
   portfolioLabel,
@@ -542,7 +496,7 @@ function PortfolioMetricsAndScorecard({
 
   const weightedScore =
     blendedAlphaEdge != null && blendedDrawdownEdge != null && betaEdge != null
-      ? alphaPoints(blendedAlphaEdge) * 0.5 + drawdownPoints(blendedDrawdownEdge) * 0.3 + betaPoints(betaEdge) * 0.2
+      ? weightedPortfolioScore(blendedAlphaEdge, blendedDrawdownEdge, betaEdge)
       : null
   const rawOverallGrade = weightedScore != null ? pointsToLetter(weightedScore) : null
   const rangeOverallGrade =
